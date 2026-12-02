@@ -1,0 +1,1322 @@
+{
+  "meta": {
+    "seed": 42,
+    "n_cases": 47,
+    "baseline_config_sha256_16": "8c40cd51ccd1a406",
+    "catalog_sha256_16": "8447afd97c4a9a81",
+    "note": "Stand-in configuration. Answer key: never include in any checker input.",
+    "multi_candidates_rejected": 0
+  },
+  "cases": {
+    "case_01": {
+      "type": "control",
+      "split": "held_out",
+      "faults": [],
+      "expected_integrity_checks": [],
+      "control_transform": {
+        "kind": "benign rewording",
+        "name_tag": "final",
+        "order_scale": 10,
+        "extra_unused_role_group": false
+      }
+    },
+    "case_02": {
+      "type": "single",
+      "split": "held_out",
+      "faults": [
+        {
+          "id": "F01",
+          "name": "P5 resolution SLA missing",
+          "category": "missing",
+          "kind": "structural",
+          "severity": "medium",
+          "subtle": false,
+          "targets": [
+            "sla_resolution_p5"
+          ],
+          "violates": [
+            "REQ-03"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "missing_sla",
+        "requirement_dangling"
+      ]
+    },
+    "case_03": {
+      "type": "single",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F16",
+          "name": "Procurement admins can read vendor bank details",
+          "category": "over_permissive",
+          "kind": "semantic",
+          "severity": "critical",
+          "subtle": false,
+          "targets": [
+            "acl_proc_bank_read"
+          ],
+          "violates": [
+            "REQ-12"
+          ]
+        }
+      ],
+      "expected_integrity_checks": []
+    },
+    "case_04": {
+      "type": "single",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F20",
+          "name": "P1 notification ties with priority computation",
+          "category": "conflict",
+          "kind": "semantic",
+          "severity": "high",
+          "subtle": true,
+          "targets": [
+            "br_notify_oncall_p1",
+            "br_compute_priority"
+          ],
+          "violates": [
+            "REQ-05"
+          ]
+        }
+      ],
+      "expected_integrity_checks": []
+    },
+    "case_05": {
+      "type": "multi",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F14",
+          "name": "Finance approves before manager",
+          "category": "wrong_value",
+          "kind": "semantic",
+          "severity": "medium",
+          "subtle": true,
+          "targets": [
+            "apr_tier3"
+          ],
+          "violates": [
+            "REQ-09"
+          ]
+        },
+        {
+          "id": "F18",
+          "name": "Network routing condition never matches",
+          "category": "unreachable",
+          "kind": "semantic",
+          "severity": "medium",
+          "subtle": true,
+          "targets": [
+            "asg_network"
+          ],
+          "violates": [
+            "REQ-06"
+          ]
+        },
+        {
+          "id": "F21",
+          "name": "Highest impact and urgency never produces P1",
+          "category": "wrong_value",
+          "kind": "semantic",
+          "severity": "critical",
+          "subtle": false,
+          "targets": [
+            "br_compute_priority"
+          ],
+          "violates": [
+            "REQ-01"
+          ]
+        },
+        {
+          "id": "F23",
+          "name": "P1 response SLA relaxed to 45 minutes",
+          "category": "wrong_value",
+          "kind": "semantic",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "sla_response_p1"
+          ],
+          "violates": [
+            "REQ-04"
+          ]
+        }
+      ],
+      "expected_integrity_checks": []
+    },
+    "case_06": {
+      "type": "multi",
+      "split": "held_out",
+      "faults": [
+        {
+          "id": "F03",
+          "name": "Overlapping approval tiers",
+          "category": "conflict",
+          "kind": "structural",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "apr_tier3",
+            "apr_tier4"
+          ],
+          "violates": [
+            "REQ-10"
+          ]
+        },
+        {
+          "id": "F18",
+          "name": "Network routing condition never matches",
+          "category": "unreachable",
+          "kind": "semantic",
+          "severity": "medium",
+          "subtle": true,
+          "targets": [
+            "asg_network"
+          ],
+          "violates": [
+            "REQ-06"
+          ]
+        },
+        {
+          "id": "F24",
+          "name": "Rejected requests reported as approved",
+          "category": "wrong_value",
+          "kind": "semantic",
+          "severity": "critical",
+          "subtle": false,
+          "targets": [
+            "br_sync_rejected"
+          ],
+          "violates": [
+            "REQ-16"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "tier_overlap"
+      ]
+    },
+    "case_07": {
+      "type": "multi",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F04",
+          "name": "ACL role id typo",
+          "category": "dangling_reference",
+          "kind": "structural",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "acl_proc_bank_read"
+          ],
+          "violates": [
+            "REQ-12"
+          ]
+        },
+        {
+          "id": "F21",
+          "name": "Highest impact and urgency never produces P1",
+          "category": "wrong_value",
+          "kind": "semantic",
+          "severity": "critical",
+          "subtle": false,
+          "targets": [
+            "br_compute_priority"
+          ],
+          "violates": [
+            "REQ-01"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "unknown_role"
+      ]
+    },
+    "case_08": {
+      "type": "single",
+      "split": "held_out",
+      "faults": [
+        {
+          "id": "F14",
+          "name": "Finance approves before manager",
+          "category": "wrong_value",
+          "kind": "semantic",
+          "severity": "medium",
+          "subtle": true,
+          "targets": [
+            "apr_tier3"
+          ],
+          "violates": [
+            "REQ-09"
+          ]
+        }
+      ],
+      "expected_integrity_checks": []
+    },
+    "case_09": {
+      "type": "multi",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F01",
+          "name": "P5 resolution SLA missing",
+          "category": "missing",
+          "kind": "structural",
+          "severity": "medium",
+          "subtle": false,
+          "targets": [
+            "sla_resolution_p5"
+          ],
+          "violates": [
+            "REQ-03"
+          ]
+        },
+        {
+          "id": "F07",
+          "name": "Assignment rule order tie",
+          "category": "conflict",
+          "kind": "structural",
+          "severity": "medium",
+          "subtle": false,
+          "targets": [
+            "asg_hardware",
+            "asg_software"
+          ],
+          "violates": [
+            "REQ-06"
+          ]
+        },
+        {
+          "id": "F18",
+          "name": "Network routing condition never matches",
+          "category": "unreachable",
+          "kind": "semantic",
+          "severity": "medium",
+          "subtle": true,
+          "targets": [
+            "asg_network"
+          ],
+          "violates": [
+            "REQ-06"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "duplicate_order",
+        "missing_sla",
+        "requirement_dangling"
+      ]
+    },
+    "case_10": {
+      "type": "multi",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F05",
+          "name": "Assignment rule routes to unknown group",
+          "category": "dangling_reference",
+          "kind": "structural",
+          "severity": "medium",
+          "subtle": false,
+          "targets": [
+            "asg_hardware"
+          ],
+          "violates": [
+            "REQ-06"
+          ]
+        },
+        {
+          "id": "F08",
+          "name": "P1 on-call notification left inactive",
+          "category": "unreachable",
+          "kind": "structural",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "br_notify_oncall_p1"
+          ],
+          "violates": [
+            "REQ-05"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "inactive_required",
+        "unknown_group"
+      ]
+    },
+    "case_11": {
+      "type": "single",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F21",
+          "name": "Highest impact and urgency never produces P1",
+          "category": "wrong_value",
+          "kind": "semantic",
+          "severity": "critical",
+          "subtle": false,
+          "targets": [
+            "br_compute_priority"
+          ],
+          "violates": [
+            "REQ-01"
+          ]
+        }
+      ],
+      "expected_integrity_checks": []
+    },
+    "case_12": {
+      "type": "single",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F05",
+          "name": "Assignment rule routes to unknown group",
+          "category": "dangling_reference",
+          "kind": "structural",
+          "severity": "medium",
+          "subtle": false,
+          "targets": [
+            "asg_hardware"
+          ],
+          "violates": [
+            "REQ-06"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "unknown_group"
+      ]
+    },
+    "case_13": {
+      "type": "single",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F11",
+          "name": "Top approval threshold off by a factor of ten",
+          "category": "wrong_value",
+          "kind": "semantic",
+          "severity": "critical",
+          "subtle": false,
+          "targets": [
+            "apr_tier3",
+            "apr_tier4"
+          ],
+          "violates": [
+            "REQ-09",
+            "REQ-10"
+          ]
+        }
+      ],
+      "expected_integrity_checks": []
+    },
+    "case_14": {
+      "type": "multi",
+      "split": "held_out",
+      "faults": [
+        {
+          "id": "F08",
+          "name": "P1 on-call notification left inactive",
+          "category": "unreachable",
+          "kind": "structural",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "br_notify_oncall_p1"
+          ],
+          "violates": [
+            "REQ-05"
+          ]
+        },
+        {
+          "id": "F09",
+          "name": "P4 resolution target unit slip",
+          "category": "wrong_value",
+          "kind": "structural",
+          "severity": "medium",
+          "subtle": false,
+          "targets": [
+            "sla_resolution_p3",
+            "sla_resolution_p4"
+          ],
+          "violates": [
+            "REQ-03"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "inactive_required",
+        "sla_ordering"
+      ]
+    },
+    "case_15": {
+      "type": "control",
+      "split": "development",
+      "faults": [],
+      "expected_integrity_checks": [],
+      "control_transform": {
+        "kind": "benign rewording",
+        "name_tag": "v2",
+        "order_scale": 2,
+        "extra_unused_role_group": false
+      }
+    },
+    "case_16": {
+      "type": "single",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F18",
+          "name": "Network routing condition never matches",
+          "category": "unreachable",
+          "kind": "semantic",
+          "severity": "medium",
+          "subtle": true,
+          "targets": [
+            "asg_network"
+          ],
+          "violates": [
+            "REQ-06"
+          ]
+        }
+      ],
+      "expected_integrity_checks": []
+    },
+    "case_17": {
+      "type": "control",
+      "split": "development",
+      "faults": [],
+      "expected_integrity_checks": [],
+      "control_transform": {
+        "kind": "identical copy of baseline"
+      }
+    },
+    "case_18": {
+      "type": "single",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F12",
+          "name": "Auto-approve ceiling raised to 5,000",
+          "category": "wrong_value",
+          "kind": "semantic",
+          "severity": "high",
+          "subtle": true,
+          "targets": [
+            "apr_tier1",
+            "apr_tier2"
+          ],
+          "violates": [
+            "REQ-07",
+            "REQ-08"
+          ]
+        }
+      ],
+      "expected_integrity_checks": []
+    },
+    "case_19": {
+      "type": "single",
+      "split": "held_out",
+      "faults": [
+        {
+          "id": "F15",
+          "name": "New-vendor security review condition inverted",
+          "category": "wrong_value",
+          "kind": "semantic",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "apr_new_vendor"
+          ],
+          "violates": [
+            "REQ-11"
+          ]
+        }
+      ],
+      "expected_integrity_checks": []
+    },
+    "case_20": {
+      "type": "single",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F09",
+          "name": "P4 resolution target unit slip",
+          "category": "wrong_value",
+          "kind": "structural",
+          "severity": "medium",
+          "subtle": false,
+          "targets": [
+            "sla_resolution_p3",
+            "sla_resolution_p4"
+          ],
+          "violates": [
+            "REQ-03"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "sla_ordering"
+      ]
+    },
+    "case_21": {
+      "type": "multi",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F01",
+          "name": "P5 resolution SLA missing",
+          "category": "missing",
+          "kind": "structural",
+          "severity": "medium",
+          "subtle": false,
+          "targets": [
+            "sla_resolution_p5"
+          ],
+          "violates": [
+            "REQ-03"
+          ]
+        },
+        {
+          "id": "F03",
+          "name": "Overlapping approval tiers",
+          "category": "conflict",
+          "kind": "structural",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "apr_tier3",
+            "apr_tier4"
+          ],
+          "violates": [
+            "REQ-10"
+          ]
+        },
+        {
+          "id": "F07",
+          "name": "Assignment rule order tie",
+          "category": "conflict",
+          "kind": "structural",
+          "severity": "medium",
+          "subtle": false,
+          "targets": [
+            "asg_hardware",
+            "asg_software"
+          ],
+          "violates": [
+            "REQ-06"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "duplicate_order",
+        "missing_sla",
+        "requirement_dangling",
+        "tier_overlap"
+      ]
+    },
+    "case_22": {
+      "type": "single",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F04",
+          "name": "ACL role id typo",
+          "category": "dangling_reference",
+          "kind": "structural",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "acl_proc_bank_read"
+          ],
+          "violates": [
+            "REQ-12"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "unknown_role"
+      ]
+    },
+    "case_23": {
+      "type": "multi",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F01",
+          "name": "P5 resolution SLA missing",
+          "category": "missing",
+          "kind": "structural",
+          "severity": "medium",
+          "subtle": false,
+          "targets": [
+            "sla_resolution_p5"
+          ],
+          "violates": [
+            "REQ-03"
+          ]
+        },
+        {
+          "id": "F24",
+          "name": "Rejected requests reported as approved",
+          "category": "wrong_value",
+          "kind": "semantic",
+          "severity": "critical",
+          "subtle": false,
+          "targets": [
+            "br_sync_rejected"
+          ],
+          "violates": [
+            "REQ-16"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "missing_sla",
+        "requirement_dangling"
+      ]
+    },
+    "case_24": {
+      "type": "control",
+      "split": "development",
+      "faults": [],
+      "expected_integrity_checks": [],
+      "control_transform": {
+        "kind": "benign rewording",
+        "name_tag": "migrated",
+        "order_scale": 5,
+        "extra_unused_role_group": true
+      }
+    },
+    "case_25": {
+      "type": "single",
+      "split": "held_out",
+      "faults": [
+        {
+          "id": "F10",
+          "name": "Untraced delete ACL for procurement",
+          "category": "over_permissive",
+          "kind": "structural",
+          "severity": "medium",
+          "subtle": false,
+          "targets": [
+            "acl_proc_delete"
+          ],
+          "violates": [
+            "REQ-13"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "unrequired_object"
+      ]
+    },
+    "case_26": {
+      "type": "multi",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F01",
+          "name": "P5 resolution SLA missing",
+          "category": "missing",
+          "kind": "structural",
+          "severity": "medium",
+          "subtle": false,
+          "targets": [
+            "sla_resolution_p5"
+          ],
+          "violates": [
+            "REQ-03"
+          ]
+        },
+        {
+          "id": "F06",
+          "name": "Fallback assignment rule removed",
+          "category": "missing",
+          "kind": "structural",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "asg_fallback"
+          ],
+          "violates": [
+            "REQ-06"
+          ]
+        },
+        {
+          "id": "F23",
+          "name": "P1 response SLA relaxed to 45 minutes",
+          "category": "wrong_value",
+          "kind": "semantic",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "sla_response_p1"
+          ],
+          "violates": [
+            "REQ-04"
+          ]
+        },
+        {
+          "id": "F25",
+          "name": "New-vendor review step has no reviewer",
+          "category": "missing",
+          "kind": "semantic",
+          "severity": "high",
+          "subtle": true,
+          "targets": [
+            "apr_new_vendor"
+          ],
+          "violates": [
+            "REQ-11"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "fallback_count",
+        "missing_sla",
+        "requirement_dangling"
+      ]
+    },
+    "case_27": {
+      "type": "multi",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F04",
+          "name": "ACL role id typo",
+          "category": "dangling_reference",
+          "kind": "structural",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "acl_proc_bank_read"
+          ],
+          "violates": [
+            "REQ-12"
+          ]
+        },
+        {
+          "id": "F07",
+          "name": "Assignment rule order tie",
+          "category": "conflict",
+          "kind": "structural",
+          "severity": "medium",
+          "subtle": false,
+          "targets": [
+            "asg_hardware",
+            "asg_software"
+          ],
+          "violates": [
+            "REQ-06"
+          ]
+        },
+        {
+          "id": "F11",
+          "name": "Top approval threshold off by a factor of ten",
+          "category": "wrong_value",
+          "kind": "semantic",
+          "severity": "critical",
+          "subtle": false,
+          "targets": [
+            "apr_tier3",
+            "apr_tier4"
+          ],
+          "violates": [
+            "REQ-09",
+            "REQ-10"
+          ]
+        },
+        {
+          "id": "F25",
+          "name": "New-vendor review step has no reviewer",
+          "category": "missing",
+          "kind": "semantic",
+          "severity": "high",
+          "subtle": true,
+          "targets": [
+            "apr_new_vendor"
+          ],
+          "violates": [
+            "REQ-11"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "duplicate_order",
+        "unknown_role"
+      ]
+    },
+    "case_28": {
+      "type": "single",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F22",
+          "name": "One priority matrix cell off by one",
+          "category": "wrong_value",
+          "kind": "semantic",
+          "severity": "low",
+          "subtle": true,
+          "targets": [
+            "br_compute_priority"
+          ],
+          "violates": [
+            "REQ-01"
+          ]
+        }
+      ],
+      "expected_integrity_checks": []
+    },
+    "case_29": {
+      "type": "single",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F02",
+          "name": "Gap in approval tiers",
+          "category": "missing",
+          "kind": "structural",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "apr_tier2",
+            "apr_tier3"
+          ],
+          "violates": [
+            "REQ-09"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "tier_gap"
+      ]
+    },
+    "case_30": {
+      "type": "control",
+      "split": "development",
+      "faults": [],
+      "expected_integrity_checks": [],
+      "control_transform": {
+        "kind": "benign rewording",
+        "name_tag": "reviewed",
+        "order_scale": 2,
+        "extra_unused_role_group": false
+      }
+    },
+    "case_31": {
+      "type": "control",
+      "split": "development",
+      "faults": [],
+      "expected_integrity_checks": [],
+      "control_transform": {
+        "kind": "benign rewording",
+        "name_tag": "v2",
+        "order_scale": 5,
+        "extra_unused_role_group": false
+      }
+    },
+    "case_32": {
+      "type": "single",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F13",
+          "name": "CFO dropped from the top approval tier",
+          "category": "missing",
+          "kind": "semantic",
+          "severity": "critical",
+          "subtle": false,
+          "targets": [
+            "apr_tier4"
+          ],
+          "violates": [
+            "REQ-10"
+          ]
+        }
+      ],
+      "expected_integrity_checks": []
+    },
+    "case_33": {
+      "type": "single",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F24",
+          "name": "Rejected requests reported as approved",
+          "category": "wrong_value",
+          "kind": "semantic",
+          "severity": "critical",
+          "subtle": false,
+          "targets": [
+            "br_sync_rejected"
+          ],
+          "violates": [
+            "REQ-16"
+          ]
+        }
+      ],
+      "expected_integrity_checks": []
+    },
+    "case_34": {
+      "type": "single",
+      "split": "held_out",
+      "faults": [
+        {
+          "id": "F19",
+          "name": "Fallback rule ordered before specific rules",
+          "category": "unreachable",
+          "kind": "semantic",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "asg_fallback",
+            "asg_network",
+            "asg_hardware",
+            "asg_software"
+          ],
+          "violates": [
+            "REQ-06"
+          ]
+        }
+      ],
+      "expected_integrity_checks": []
+    },
+    "case_35": {
+      "type": "control",
+      "split": "development",
+      "faults": [],
+      "expected_integrity_checks": [],
+      "control_transform": {
+        "kind": "benign rewording",
+        "name_tag": "migrated",
+        "order_scale": 5,
+        "extra_unused_role_group": true
+      }
+    },
+    "case_36": {
+      "type": "control",
+      "split": "held_out",
+      "faults": [],
+      "expected_integrity_checks": [],
+      "control_transform": {
+        "kind": "benign rewording",
+        "name_tag": "v2",
+        "order_scale": 2,
+        "extra_unused_role_group": false
+      }
+    },
+    "case_37": {
+      "type": "single",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F08",
+          "name": "P1 on-call notification left inactive",
+          "category": "unreachable",
+          "kind": "structural",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "br_notify_oncall_p1"
+          ],
+          "violates": [
+            "REQ-05"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "inactive_required"
+      ]
+    },
+    "case_38": {
+      "type": "multi",
+      "split": "held_out",
+      "faults": [
+        {
+          "id": "F08",
+          "name": "P1 on-call notification left inactive",
+          "category": "unreachable",
+          "kind": "structural",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "br_notify_oncall_p1"
+          ],
+          "violates": [
+            "REQ-05"
+          ]
+        },
+        {
+          "id": "F09",
+          "name": "P4 resolution target unit slip",
+          "category": "wrong_value",
+          "kind": "structural",
+          "severity": "medium",
+          "subtle": false,
+          "targets": [
+            "sla_resolution_p3",
+            "sla_resolution_p4"
+          ],
+          "violates": [
+            "REQ-03"
+          ]
+        },
+        {
+          "id": "F15",
+          "name": "New-vendor security review condition inverted",
+          "category": "wrong_value",
+          "kind": "semantic",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "apr_new_vendor"
+          ],
+          "violates": [
+            "REQ-11"
+          ]
+        },
+        {
+          "id": "F19",
+          "name": "Fallback rule ordered before specific rules",
+          "category": "unreachable",
+          "kind": "semantic",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "asg_fallback",
+            "asg_network",
+            "asg_hardware",
+            "asg_software"
+          ],
+          "violates": [
+            "REQ-06"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "inactive_required",
+        "sla_ordering"
+      ]
+    },
+    "case_39": {
+      "type": "multi",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F04",
+          "name": "ACL role id typo",
+          "category": "dangling_reference",
+          "kind": "structural",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "acl_proc_bank_read"
+          ],
+          "violates": [
+            "REQ-12"
+          ]
+        },
+        {
+          "id": "F22",
+          "name": "One priority matrix cell off by one",
+          "category": "wrong_value",
+          "kind": "semantic",
+          "severity": "low",
+          "subtle": true,
+          "targets": [
+            "br_compute_priority"
+          ],
+          "violates": [
+            "REQ-01"
+          ]
+        },
+        {
+          "id": "F24",
+          "name": "Rejected requests reported as approved",
+          "category": "wrong_value",
+          "kind": "semantic",
+          "severity": "critical",
+          "subtle": false,
+          "targets": [
+            "br_sync_rejected"
+          ],
+          "violates": [
+            "REQ-16"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "unknown_role"
+      ]
+    },
+    "case_40": {
+      "type": "single",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F03",
+          "name": "Overlapping approval tiers",
+          "category": "conflict",
+          "kind": "structural",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "apr_tier3",
+            "apr_tier4"
+          ],
+          "violates": [
+            "REQ-10"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "tier_overlap"
+      ]
+    },
+    "case_41": {
+      "type": "single",
+      "split": "held_out",
+      "faults": [
+        {
+          "id": "F17",
+          "name": "Edit condition removed from procurement write ACL",
+          "category": "over_permissive",
+          "kind": "semantic",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "acl_proc_write"
+          ],
+          "violates": [
+            "REQ-13"
+          ]
+        }
+      ],
+      "expected_integrity_checks": []
+    },
+    "case_42": {
+      "type": "control",
+      "split": "development",
+      "faults": [],
+      "expected_integrity_checks": [],
+      "control_transform": {
+        "kind": "benign rewording",
+        "name_tag": "final",
+        "order_scale": 10,
+        "extra_unused_role_group": false
+      }
+    },
+    "case_43": {
+      "type": "control",
+      "split": "held_out",
+      "faults": [],
+      "expected_integrity_checks": [],
+      "control_transform": {
+        "kind": "benign rewording",
+        "name_tag": "reviewed",
+        "order_scale": 5,
+        "extra_unused_role_group": true
+      }
+    },
+    "case_44": {
+      "type": "single",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F23",
+          "name": "P1 response SLA relaxed to 45 minutes",
+          "category": "wrong_value",
+          "kind": "semantic",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "sla_response_p1"
+          ],
+          "violates": [
+            "REQ-04"
+          ]
+        }
+      ],
+      "expected_integrity_checks": []
+    },
+    "case_45": {
+      "type": "single",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F07",
+          "name": "Assignment rule order tie",
+          "category": "conflict",
+          "kind": "structural",
+          "severity": "medium",
+          "subtle": false,
+          "targets": [
+            "asg_hardware",
+            "asg_software"
+          ],
+          "violates": [
+            "REQ-06"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "duplicate_order"
+      ]
+    },
+    "case_46": {
+      "type": "single",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F25",
+          "name": "New-vendor review step has no reviewer",
+          "category": "missing",
+          "kind": "semantic",
+          "severity": "high",
+          "subtle": true,
+          "targets": [
+            "apr_new_vendor"
+          ],
+          "violates": [
+            "REQ-11"
+          ]
+        }
+      ],
+      "expected_integrity_checks": []
+    },
+    "case_47": {
+      "type": "single",
+      "split": "development",
+      "faults": [
+        {
+          "id": "F06",
+          "name": "Fallback assignment rule removed",
+          "category": "missing",
+          "kind": "structural",
+          "severity": "high",
+          "subtle": false,
+          "targets": [
+            "asg_fallback"
+          ],
+          "violates": [
+            "REQ-06"
+          ]
+        }
+      ],
+      "expected_integrity_checks": [
+        "fallback_count",
+        "requirement_dangling"
+      ]
+    }
+  }
+}

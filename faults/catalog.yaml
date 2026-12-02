@@ -1,0 +1,319 @@
+# Fault catalog for the STAND-IN baseline (see patching.py for the patch language).
+#
+# kind: structural -> integrity.py is expected to flag it; `integrity_checks` lists every check that fires.
+# kind: semantic   -> config stays internally consistent; integrity.py must NOT flag it (enforced by tests).
+# targets: object ids a finding may name to count as detecting the fault (patched object(s), plus the
+#          other member of a pair, or the id a deleted object had).
+# violates: requirement ids the fault breaks.  subtle: true = hard to spot by eye.
+faults:
+  # ------------------------------ structural (10) ------------------------------
+  - id: F01
+    name: P5 resolution SLA missing
+    category: missing
+    kind: structural
+    severity: medium
+    subtle: false
+    targets: [sla_resolution_p5]
+    patch: [{op: delete_object, id: sla_resolution_p5}]
+    violates: [REQ-03]
+    integrity_checks: [missing_sla, requirement_dangling]
+    realistic: Agent builds P1-P4 SLAs and stops; this is the gap Lab0's own demo shows being found.
+
+  - id: F02
+    name: Gap in approval tiers
+    category: missing
+    kind: structural
+    severity: high
+    subtle: false
+    targets: [apr_tier2, apr_tier3]
+    patch: [{op: set, id: apr_tier3, path: min_amount, value: 12000}]
+    violates: [REQ-09]
+    integrity_checks: [tier_gap]
+    realistic: Boundary edited on one tier only, leaving 10,000 to 12,000 with no approval rule.
+
+  - id: F03
+    name: Overlapping approval tiers
+    category: conflict
+    kind: structural
+    severity: high
+    subtle: false
+    targets: [apr_tier3, apr_tier4]
+    patch: [{op: set, id: apr_tier4, path: min_amount, value: 40000}]
+    violates: [REQ-10]
+    integrity_checks: [tier_overlap]
+    realistic: Top tier lowered without lowering the end of the tier below it, so two rules match 40,000 to 50,000.
+
+  - id: F04
+    name: ACL role id typo
+    category: dangling_reference
+    kind: structural
+    severity: high
+    subtle: false
+    targets: [acl_proc_bank_read]
+    patch: [{op: set, id: acl_proc_bank_read, path: roles, value: [finance_approvers]}]
+    violates: [REQ-12]
+    integrity_checks: [unknown_role]
+    realistic: Role names are easy to mistype; nobody can then read vendor bank details.
+
+  - id: F05
+    name: Assignment rule routes to unknown group
+    category: dangling_reference
+    kind: structural
+    severity: medium
+    subtle: false
+    targets: [asg_hardware]
+    patch: [{op: set, id: asg_hardware, path: group, value: hardware_tm}]
+    violates: [REQ-06]
+    integrity_checks: [unknown_group]
+    realistic: A group was renamed or mistyped and the rule still points at the old name.
+
+  - id: F06
+    name: Fallback assignment rule removed
+    category: missing
+    kind: structural
+    severity: high
+    subtle: false
+    targets: [asg_fallback]
+    patch: [{op: delete_object, id: asg_fallback}]
+    violates: [REQ-06]
+    integrity_checks: [fallback_count, requirement_dangling]
+    realistic: Cleanup of a catch-all rule that looked redundant; uncategorised incidents then go unassigned.
+
+  - id: F07
+    name: Assignment rule order tie
+    category: conflict
+    kind: structural
+    severity: medium
+    subtle: false
+    targets: [asg_hardware, asg_software]
+    patch: [{op: set, id: asg_software, path: order, value: 20}]
+    violates: [REQ-06]
+    integrity_checks: [duplicate_order]
+    realistic: A rule is copied and its order number is not updated.
+
+  - id: F08
+    name: P1 on-call notification left inactive
+    category: unreachable
+    kind: structural
+    severity: high
+    subtle: false
+    targets: [br_notify_oncall_p1]
+    patch: [{op: set, id: br_notify_oncall_p1, path: active, value: false}]
+    violates: [REQ-05]
+    integrity_checks: [inactive_required]
+    realistic: Rule disabled while testing and never re-enabled.
+
+  - id: F09
+    name: P4 resolution target unit slip
+    category: wrong_value
+    kind: structural
+    severity: medium
+    subtle: false
+    targets: [sla_resolution_p3, sla_resolution_p4]
+    patch: [{op: set, id: sla_resolution_p4, path: target_minutes, value: 720}]
+    violates: [REQ-03]
+    integrity_checks: [sla_ordering]
+    realistic: 72 hours entered as 720 minutes; P4 ends up with a shorter target than P3.
+
+  - id: F10
+    name: Untraced delete ACL for procurement
+    category: over_permissive
+    kind: structural
+    severity: medium
+    subtle: false
+    targets: [acl_proc_delete]
+    patch:
+      - op: add_object
+        type: acls
+        value: {id: acl_proc_delete, name: Delete procurement requests, table: procurement_request, field: null,
+                operation: delete, roles: [procurement_admin], condition: null, active: true}
+    violates: [REQ-13]
+    integrity_checks: [unrequired_object]
+    realistic: An extra permission added "just in case" that no requirement asks for.
+
+  # ------------------------------ semantic (15) ------------------------------
+  - id: F11
+    name: Top approval threshold off by a factor of ten
+    category: wrong_value
+    kind: semantic
+    severity: critical
+    subtle: false
+    targets: [apr_tier3, apr_tier4]
+    patch:
+      - {op: set, id: apr_tier3, path: max_amount, value: 500000}
+      - {op: set, id: apr_tier4, path: min_amount, value: 500000}
+    violates: [REQ-09, REQ-10]
+    integrity_checks: []
+    realistic: One extra zero in the CFO threshold, with the neighbouring tiers re-aligned so no structural check fires.
+
+  - id: F12
+    name: Auto-approve ceiling raised to 5,000
+    category: wrong_value
+    kind: semantic
+    severity: high
+    subtle: true
+    targets: [apr_tier1, apr_tier2]
+    patch:
+      - {op: set, id: apr_tier1, path: max_amount, value: 5000}
+      - {op: set, id: apr_tier2, path: min_amount, value: 5000}
+    violates: [REQ-07, REQ-08]
+    integrity_checks: []
+    realistic: A value from another process or an earlier draft is carried over; tiers stay contiguous.
+
+  - id: F13
+    name: CFO dropped from the top approval tier
+    category: missing
+    kind: semantic
+    severity: critical
+    subtle: false
+    targets: [apr_tier4]
+    patch: [{op: set, id: apr_tier4, path: approvers, value: [manager_approver, finance_approver]}]
+    violates: [REQ-10]
+    integrity_checks: []
+    realistic: Approver list copied from the tier below.
+
+  - id: F14
+    name: Finance approves before manager
+    category: wrong_value
+    kind: semantic
+    severity: medium
+    subtle: true
+    targets: [apr_tier3]
+    patch: [{op: set, id: apr_tier3, path: approvers, value: [finance_approver, manager_approver]}]
+    violates: [REQ-09]
+    integrity_checks: []
+    realistic: Right people, wrong sequence; looks fine in a quick read.
+
+  - id: F15
+    name: New-vendor security review condition inverted
+    category: wrong_value
+    kind: semantic
+    severity: high
+    subtle: false
+    targets: [apr_new_vendor]
+    patch: [{op: set, id: apr_new_vendor, path: condition.value, value: false}]
+    violates: [REQ-11]
+    integrity_checks: []
+    realistic: Boolean flipped, so existing vendors get security review and new ones do not.
+
+  - id: F16
+    name: Procurement admins can read vendor bank details
+    category: over_permissive
+    kind: semantic
+    severity: critical
+    subtle: false
+    targets: [acl_proc_bank_read]
+    patch: [{op: append, id: acl_proc_bank_read, path: roles, value: procurement_admin}]
+    violates: [REQ-12]
+    integrity_checks: []
+    realistic: Role added so admins can "troubleshoot"; the ACL stays valid.
+
+  - id: F17
+    name: Edit condition removed from procurement write ACL
+    category: over_permissive
+    kind: semantic
+    severity: high
+    subtle: false
+    targets: [acl_proc_write]
+    patch: [{op: set, id: acl_proc_write, path: condition, value: null}]
+    violates: [REQ-13]
+    integrity_checks: []
+    realistic: Condition dropped to fix an edit complaint; approved requests become editable.
+
+  - id: F18
+    name: Network routing condition never matches
+    category: unreachable
+    kind: semantic
+    severity: medium
+    subtle: true
+    targets: [asg_network]
+    patch: [{op: set, id: asg_network, path: condition.value, value: networking}]
+    violates: [REQ-06]
+    integrity_checks: []
+    realistic: Value typed from memory instead of picked from the choice list; network incidents fall through to the service desk.
+
+  - id: F19
+    name: Fallback rule ordered before specific rules
+    category: unreachable
+    kind: semantic
+    severity: high
+    subtle: false
+    targets: [asg_fallback, asg_network, asg_hardware, asg_software]
+    patch: [{op: set, id: asg_fallback, path: order, value: 5}]
+    violates: [REQ-06]
+    integrity_checks: []
+    realistic: Order reset to a low number; the catch-all matches first and shadows every category rule.
+
+  - id: F20
+    name: P1 notification ties with priority computation
+    category: conflict
+    kind: semantic
+    severity: high
+    subtle: true
+    targets: [br_notify_oncall_p1, br_compute_priority]
+    patch:
+      - {op: set, id: br_notify_oncall_p1, path: when, value: before}
+      - {op: set, id: br_notify_oncall_p1, path: order, value: 100}
+    violates: [REQ-05]
+    integrity_checks: []
+    realistic: Rule moved to before-insert with the same order as the priority rule, so it can run on a stale priority.
+
+  - id: F21
+    name: Highest impact and urgency never produces P1
+    category: wrong_value
+    kind: semantic
+    severity: critical
+    subtle: false
+    targets: [br_compute_priority]
+    patch: [{op: set, id: br_compute_priority, path: action.matrix.1-1, value: P2}]
+    violates: [REQ-01]
+    integrity_checks: []
+    realistic: One cell of the priority matrix wrong; P1 incidents are never created, so on-call is never paged.
+
+  - id: F22
+    name: One priority matrix cell off by one
+    category: wrong_value
+    kind: semantic
+    severity: low
+    subtle: true
+    targets: [br_compute_priority]
+    patch: [{op: set, id: br_compute_priority, path: action.matrix.2-3, value: P3}]
+    violates: [REQ-01]
+    integrity_checks: []
+    realistic: A neighbouring cell copied by mistake; only some impact/urgency combinations are affected.
+
+  - id: F23
+    name: P1 response SLA relaxed to 45 minutes
+    category: wrong_value
+    kind: semantic
+    severity: high
+    subtle: false
+    targets: [sla_response_p1]
+    patch: [{op: set, id: sla_response_p1, path: target_minutes, value: 45}]
+    violates: [REQ-04]
+    integrity_checks: []
+    realistic: Value copied from a different contract; still shorter than P2, so ordering holds.
+
+  - id: F24
+    name: Rejected requests reported as approved
+    category: wrong_value
+    kind: semantic
+    severity: critical
+    subtle: false
+    targets: [br_sync_rejected]
+    patch: [{op: set, id: br_sync_rejected, path: action.status, value: approved}]
+    violates: [REQ-16]
+    integrity_checks: []
+    realistic: Rule cloned from the approved one and only the condition edited.
+
+  - id: F25
+    name: New-vendor review step has no reviewer
+    category: missing
+    kind: semantic
+    severity: high
+    subtle: true
+    targets: [apr_new_vendor]
+    patch: [{op: set, id: apr_new_vendor, path: approvers, value: []}]
+    violates: [REQ-11]
+    integrity_checks: []
+    realistic: Rule exists and is active, but with an empty approver list it asks nobody.

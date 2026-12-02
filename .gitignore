@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# run outputs: added after the full run completes
+results/*
+!results/pilot_cases.txt
