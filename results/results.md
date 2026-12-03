@@ -1,6 +1,6 @@
 # Results: seeded-fault benchmark (stand-in configuration)
 
-> Stand-in ServiceNow-style configuration. Results describe the three checkers in this repository, not Lab0's product. Small sample: 25 single-fault cases, 12 multi-fault cases, 10 controls.
+> Stand-in ServiceNow-style configuration. Results describe only the three checkers in this repository. 47 cases: 25 single-fault, 12 multi-fault, 10 clean controls. LLM checkers: Claude Sonnet 5.5 (`claude-sonnet-5-5`), effort medium.
 
 ## 1. Detection and false alarms by checker
 
@@ -67,7 +67,7 @@ Object-level match unless marked strict (object and category). k = 3 runs per ca
 
 ## 4. Is a hit more than chance? (checks against the object-match rule)
 
-A finding counts as a hit if it names a target object of the fault. Findings from unrelated cases that happen to name the same target are counted as a chance baseline.
+Chance baseline: how often findings from unrelated cases name a fault's target objects.
 
 | Checker | Chance-level hit rate (other cases) | Mean findings per fault-case run | Mean findings per clean run |
 |---|---|---|---|
@@ -77,7 +77,7 @@ A finding counts as a hit if it names a target object of the fault. Findings fro
 
 ## 4b. Sensitivity: invalid runs counted as valid
 
-Runs were marked invalid when the CLI reported more than 2 turns (tools were disabled, and the raw output shows a normal structured answer, so the extra turn is probably harmless but cannot be proven from the JSON). Here those runs are scored with their findings (all 47 cases, object match).
+Runs with more than 2 CLI turns were marked invalid. Here they are scored with their findings (all 47 cases, object match).
 
 | Checker | Invalid runs | Detected, excluded (headline) | Detected, counted as valid | False alarms per clean run, excluded | False alarms per clean run, counted |
 |---|---|---|---|---|---|
@@ -86,16 +86,12 @@ Runs were marked invalid when the CLI reported more than 2 turns (tools were dis
 
 ## 5. Effect of the name fix
 
-Earlier run (object names restated values and intent) against this run, same labels, development + held-out.
+Earlier run (object names restated values) against this run. Same labels, all 47 cases.
 
 | Checker | Earlier: all faults | This run: all faults | Earlier: semantic | This run: semantic |
 |---|---|---|---|---|
 | LLM, config only | 153/183 (83.6%) | 124/180 (68.9%) | 93/96 (96.9%) | 63/95 (66.3%) |
 | LLM, config + requirements | 176/181 (97.2%) | 175/182 (96.2%) | 94/96 (97.9%) | 93/95 (97.9%) |
 
-## Reproduce
-
-```bash
-bash demo.sh
-```
+Reproduce: `bash demo.sh`
 

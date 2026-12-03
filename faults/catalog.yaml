@@ -17,7 +17,7 @@ faults:
     patch: [{op: delete_object, id: sla_resolution_p5}]
     violates: [REQ-03]
     integrity_checks: [missing_sla, requirement_dangling]
-    realistic: Agent builds P1-P4 SLAs and stops; this is the gap Lab0's own demo shows being found.
+    realistic: Agent builds P1-P4 SLAs and stops; the missing P5 deadline is easy to overlook.
 
   - id: F02
     name: Gap in approval tiers

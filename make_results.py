@@ -55,8 +55,8 @@ def main():
     out, L = {}, []
 
     L += ["# Results: seeded-fault benchmark (stand-in configuration)", "",
-          "> Stand-in ServiceNow-style configuration. Results describe the three checkers in this repository, "
-          "not Lab0's product. Small sample: 25 single-fault cases, 12 multi-fault cases, 10 controls.", ""]
+          "> Stand-in ServiceNow-style configuration. Results describe only the three checkers in this repository. "
+          "47 cases: 25 single-fault, 12 multi-fault, 10 clean controls. LLM checkers: Claude Sonnet 5.5 (`claude-sonnet-5-5`), effort medium.", ""]
 
     # headline table
     L += ["## 1. Detection and false alarms by checker", "",
@@ -118,8 +118,7 @@ def main():
 
     # chance-level and verbosity
     L += ["## 4. Is a hit more than chance? (checks against the object-match rule)", "",
-          "A finding counts as a hit if it names a target object of the fault. Findings from unrelated cases "
-          "that happen to name the same target are counted as a chance baseline.", "",
+          "Chance baseline: how often findings from unrelated cases name a fault's target objects.", "",
           "| Checker | Chance-level hit rate (other cases) | Mean findings per fault-case run | Mean findings per clean run |",
           "|---|---|---|---|"]
     for key, label in CHECKERS:
@@ -136,9 +135,8 @@ def main():
     raw_dir = Path(a.findings).parent / "raw"
     if raw_dir.exists():
         L += ["## 4b. Sensitivity: invalid runs counted as valid", "",
-              "Runs were marked invalid when the CLI reported more than 2 turns (tools were disabled, and the raw output "
-              "shows a normal structured answer, so the extra turn is probably harmless but cannot be proven from the JSON). "
-              "Here those runs are scored with their findings (all 47 cases, object match).", "",
+              "Runs with more than 2 CLI turns were marked invalid. Here they are scored with their findings "
+              "(all 47 cases, object match).", "",
               "| Checker | Invalid runs | Detected, excluded (headline) | Detected, counted as valid | False alarms per clean run, excluded | False alarms per clean run, counted |",
               "|---|---|---|---|---|---|"]
         for key, label in CHECKERS[1:]:
@@ -154,7 +152,7 @@ def main():
     # comparison with the earlier run (names leaked values)
     if a.compare:
         L += ["## 5. Effect of the name fix", "",
-              "Earlier run (object names restated values and intent) against this run, same labels, development + held-out.", "",
+              "Earlier run (object names restated values) against this run. Same labels, all 47 cases.", "",
               "| Checker | Earlier: all faults | This run: all faults | Earlier: semantic | This run: semantic |",
               "|---|---|---|---|---|"]
         for key, label in CHECKERS[1:]:
@@ -167,7 +165,7 @@ def main():
                      f"{pct(ng['kind=semantic']['obj'], ng['kind=semantic']['runs'])} |")
         L.append("")
 
-    L += ["## Reproduce", "", "```bash", "bash demo.sh", "```", ""]
+    L += ["Reproduce: `bash demo.sh`", ""]
     out_dir = Path(a.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "results.md").write_text("\n".join(L) + "\n")

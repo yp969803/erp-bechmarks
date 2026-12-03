@@ -1,4 +1,4 @@
-# STAND-IN configuration. Not a real ServiceNow export and not Lab0 data.
+# STAND-IN configuration. Not a real ServiceNow export.
 # Scenario: IT incident management + procurement intake from an upstream procurement tool.
 # 29 objects: 5 approval rules, 8 SLAs, 6 ACLs, 5 assignment rules, 5 business rules.
 meta:
