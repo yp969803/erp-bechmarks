@@ -6,7 +6,7 @@ Goal: measure what a validation step catches, what it misses and how often it ra
 - **Baseline:** 29 objects (5 approval rules, 8 SLAs, 6 ACLs, 5 assignment rules, 5 business rules) and 16 requirements tracing to every object. It passes all structural checks.
 - **Faults:** 25 in six categories (missing, wrong value, over-permissive, dangling reference, conflict, unreachable). 10 are structural, 15 semantic.
 - **Cases:** 47. 25 single-fault, 12 mixes of 2 to 4 faults, 10 clean. 12 are held out and were never tuned on.
-- **Checkers:** a linter, an LLM given the config only, an LLM given the config and requirements. LLM calls use `claude -p` with Claude Sonnet 5.5 (`claude-sonnet-5-5`, effort medium, tools off, empty directory), 3 runs per case. 282 calls, $4.62.
+- **Checkers:** a linter, an LLM given the config only, an LLM given the config and requirements. LLM calls use `claude -p` with Claude Sonnet 5.5 (`claude-sonnet-5-5`, effort medium, tools off, empty directory), 3 runs per case. 282 calls.
 - **Scoring:** a fault is found if a finding names one of its target objects (strict: and the right category). False alarms are counted on clean cases. pass^3 means found in all 3 runs.
 
 ## Results (object match)

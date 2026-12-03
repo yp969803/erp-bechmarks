@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Reproduce the benchmark pipeline. Stand-in configuration; see README.md.
 #   bash demo.sh            tests, baseline check, cases, rules checker, scores, results.md (no paid calls)
-#   RUN_LLM=1 bash demo.sh  also runs the two LLM checkers (282 calls to `claude -p`, about $5 at list price)
+#   RUN_LLM=1 bash demo.sh  also runs the two LLM checkers (282 calls to `claude -p`)
 set -euo pipefail
 cd "$(dirname "$0")"
 

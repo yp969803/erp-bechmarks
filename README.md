@@ -31,6 +31,6 @@ Structural: the config contradicts itself. Semantic: consistent but wrong (a thr
 
 Limits: stand-in config, my own checkers and mistakes, small sample. The linter's rules were written after the mistakes, so its semantic score is generous.
 
-Details: [TECHNICAL.md](TECHNICAL.md), [NOTE.md](NOTE.md), [results/results.md](results/results.md). `bash demo.sh` reproduces it without paid calls (the full run was 282 LLM calls, about $4.60).
+Details: [TECHNICAL.md](TECHNICAL.md), [NOTE.md](NOTE.md), [results/results.md](results/results.md). `bash demo.sh` reproduces it without paid calls.
 
 I can run the same mistakes against your validation step in a sandbox and give you a score by mistake type, including false alarms.

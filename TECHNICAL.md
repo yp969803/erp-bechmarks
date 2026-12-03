@@ -6,7 +6,7 @@ Stand-in configuration and checkers written by the author. Nothing here tests a 
 
 ```bash
 bash demo.sh              # tests, baseline check, regenerate cases, rules checker, score, results.md (no paid calls)
-RUN_LLM=1 bash demo.sh    # also re-runs both LLM checkers: 282 `claude -p` calls, about $5
+RUN_LLM=1 bash demo.sh    # also re-runs both LLM checkers (282 `claude -p` calls)
 ```
 
 Single steps:
