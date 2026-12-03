@@ -1,6 +1,8 @@
 # How good is ERP configuration validation? A test with planted mistakes
 
-An AI agent configures a customer's system, then validates its own work before sign-off. This repo measures that validation: plant known mistakes in a correct config, run a checker, score what it finds and what it falsely flags.
+An AI agent configures a customer's system, then validates its own work before sign-off. If that validation misses a mistake, the customer signs off on a broken system. If it cries wolf, people stop trusting it.
+
+**Goal:** find out how far you can trust an AI validation step, and what makes it more trustworthy. Plant known mistakes in a correct config, run a checker, score what it finds and what it falsely flags.
 
 It runs on a ServiceNow-style stand-in config with three checkers I wrote, so it proves the method, not any real product's numbers. The answer key and scorer are separate from the checkers, so a real validation step can be scored the same way.
 
