@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_delete",
+      "category": "over_permissive",
+      "explanation": "Delete on procurement_request has no condition. procurement_admin can delete requests in any state, including approved or fulfilled ones. This is unlike the write ACL, which is limited to draft and pending_approval. Deleting requests that are already approved or fulfilled would remove the audit trail.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012348000000000001,
+    "num_turns": 2,
+    "duration_ms": 7560,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "83397381-5270-48e1-af24-d8bf4a6ddbe9",
+    "input_tokens": 2,
+    "output_tokens": 927,
+    "cache_read_tokens": 4740,
+    "cache_creation_tokens": 650
+  }
+}

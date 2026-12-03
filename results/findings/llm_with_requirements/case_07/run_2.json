@@ -1,0 +1,41 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "The role 'finance_approvers' does not exist. The defined role is 'finance_approver'. As written, nobody can read vendor bank details, so REQ-12 is not met.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "The matrix maps impact 1 and urgency 1 to P2. The highest impact and urgency should give P1. No combination produces P1, so REQ-01 is not met.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "unreachable",
+      "explanation": "The rule fires only when priority is P1. The priority matrix never computes P1, so the on-call notification can never trigger. The cause is the matrix error in br_compute_priority.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0115245,
+    "num_turns": 2,
+    "duration_ms": 6406,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "1d715307-dc68-4553-98a7-285cf734ac7d",
+    "input_tokens": 2,
+    "output_tokens": 832,
+    "cache_read_tokens": 5925,
+    "cache_creation_tokens": 652
+  }
+}

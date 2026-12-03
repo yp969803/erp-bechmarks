@@ -1,0 +1,17 @@
+{
+  "findings": [
+    {
+      "object": "br_compute_priority",
+      "category": "conflict",
+      "explanation": "Business rules ['br_compute_priority', 'br_notify_oncall_p1'] on 'incident' run 'before' with the same order 100; execution order is undefined.",
+      "confidence": "medium"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "conflict",
+      "explanation": "Business rules ['br_compute_priority', 'br_notify_oncall_p1'] on 'incident' run 'before' with the same order 100; execution order is undefined.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false
+}

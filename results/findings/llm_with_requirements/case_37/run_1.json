@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "wrong_value",
+      "explanation": "The rule is active: false, so the P1 on-call group is never notified. REQ-05 requires that notification.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0301107,
+    "num_turns": 2,
+    "duration_ms": 5200,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "65b7195d-17bd-4cc0-aae6-2e0cb7709102",
+    "input_tokens": 2,
+    "output_tokens": 640,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5910
+  }
+}

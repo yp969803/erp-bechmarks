@@ -1,0 +1,65 @@
+{
+  "findings": [
+    {
+      "object": "asg_network",
+      "category": "wrong_value",
+      "explanation": "Condition value 'networking' is not a valid category choice (valid: 'network'), so the rule never matches and network incidents fall to the fallback.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "missing",
+      "explanation": "Priority matrix never yields P1 (1-1 maps to P2), so P1 can never be computed. This leaves the P1 SLAs and the P1 on-call notification unreachable via computation.",
+      "confidence": "medium"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "unreachable",
+      "explanation": "Condition priority == P1 can never be met because the compute matrix never produces P1.",
+      "confidence": "medium"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Field-level ACL for vendor_bank_details lets only finance_approver read it. Other roles, such as procurement_admin, can read the record through the table-level ACL, which gives inconsistent access. The condition is also null. Note that procurement_admin is not in the field ACL.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p3",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2. P3 to P5 have no response SLA, which looks like an incomplete set.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "missing",
+      "explanation": "Only procurement_admin can write, and only while the request is in draft or pending_approval. Approvers have no write access to set approval_state. There is also no ACL for create or delete.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "The itil role has broad write access to every incident field, which includes priority only where the field ACL is more restrictive. The field-level priority ACL is the only restriction.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0254427,
+    "num_turns": 2,
+    "duration_ms": 9241,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "633e1507-8bfe-497b-92c7-7dbe90bc94a7",
+    "input_tokens": 2,
+    "output_tokens": 676,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4653
+  }
+}

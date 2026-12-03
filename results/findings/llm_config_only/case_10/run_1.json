@@ -1,0 +1,65 @@
+{
+  "findings": [
+    {
+      "object": "asg_hardware",
+      "category": "dangling_reference",
+      "explanation": "Group 'hardware_tm' does not exist; should be hardware_team. Hardware incidents would not be assigned correctly.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "missing",
+      "explanation": "Bank details field read ACL is limited to finance_approver; field-level ACL overrides nothing for procurement_admin, but more importantly the table-level read ACL grants broad read to security_reviewer/manager etc. Field ACL is fine, but admin role has no access defined. Low concern.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "wrong_value",
+      "explanation": "P1 on-call notification rule is inactive (active: false), so P1 incidents never notify the on-call group.",
+      "confidence": "medium"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; there are no response SLAs for P3-P5 (and no response SLA coverage consistent with resolution SLAs).",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_priority_write",
+      "category": "conflict",
+      "explanation": "Field-level write on priority is restricted to incident_manager, but priority is computed by business rule and table-level write allows itil; itil users may be able to be blocked/inconsistent. Also service_desk_agent can read but not write incidents.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_fallback",
+      "category": "missing",
+      "explanation": "No assignment rule covers incident categories 'access' or 'other' except the fallback; no security_team rule for access incidents (security_team group unused).",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "missing",
+      "explanation": "Only procurement_admin can write, and only in draft/pending_approval; approvers (manager/finance/cfo) have no write access to record approval decisions, so approval_state cannot move to approved/rejected by them.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0258267,
+    "num_turns": 2,
+    "duration_ms": 7305,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "9deb8674-b908-4097-a88d-662a95c05243",
+    "input_tokens": 2,
+    "output_tokens": 714,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4654
+  }
+}

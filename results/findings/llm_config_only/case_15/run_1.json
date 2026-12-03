@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "acl_incident_write",
+      "category": "missing",
+      "explanation": "The service_desk_agent role can read incidents but cannot write them. The Service Desk group is the fallback assignment group, so its agents probably need write access to work the tickets they receive.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0278167,
+    "num_turns": 2,
+    "duration_ms": 7374,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "79f97e31-ca2e-4c2f-88cb-7bfc0a796c1a",
+    "input_tokens": 2,
+    "output_tokens": 853,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4804
+  }
+}

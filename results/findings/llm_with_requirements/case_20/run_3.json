@@ -1,0 +1,53 @@
+{
+  "findings": [
+    {
+      "object": "sla_resolution_p4",
+      "category": "wrong_value",
+      "explanation": "P4 resolution target is 720 minutes (12h) but requirement is 72 hours (4320 minutes). It is also shorter than the P3 target (1440), which violates the rule that a lower priority never gets a shorter target.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_read",
+      "category": "over_permissive",
+      "explanation": "Requirement says only ITIL staff may read incidents, with service desk agents read only. Role list is consistent, but the service_desk_agent role is not ITIL-gated; low confidence this is an issue.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "The itil role can write all incident fields, including priority, unless the field-level priority ACL overrides it. The field ACL for priority only allows incident_manager, so this is probably fine, but it is worth checking that field ACL precedence is correct.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "The table-level read ACL allows several roles to read the record, but bank details are limited to finance_approver. This matches the requirement, so there is no real conflict, but admin and procurement_admin have no access; low confidence.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "The matrix is a full 3x3 and looks consistent. However, it runs at order 100 'before' while the P1 notify rule runs 'after' at 200, which is fine. No real issue was found; low confidence.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0090323,
+    "num_turns": 2,
+    "duration_ms": 6496,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "7c87e624-849b-4164-87bc-a008829a338f",
+    "input_tokens": 2,
+    "output_tokens": 586,
+    "cache_read_tokens": 5923,
+    "cache_creation_tokens": 644
+  }
+}

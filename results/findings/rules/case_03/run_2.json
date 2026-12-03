@@ -1,0 +1,11 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "over_permissive",
+      "explanation": "Field-level ACL on 'vendor_bank_details' grants 2 roles ['finance_approver', 'procurement_admin']; sensitive fields should be limited to the narrowest role.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false
+}

@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "object": "apr_new_vendor",
+      "category": "wrong_value",
+      "explanation": "The additional security review applies when vendor_is_new eq false, which is inverted. It should trigger for new vendors (true).",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "The field-level ACL on vendor_bank_details allows only finance_approver. Procurement_admin and the CFO are excluded, so the ACL is probably too narrow or inconsistent with the table read ACL. If this is intended, it is not a problem, so confidence is low.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2. P3 to P5 have no response SLA, although every priority has a resolution SLA. This may be intentional.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "Procurement assignment applies only when approval_state is pending_approval. Approved requests that need fulfilment, and drafts, are never assigned, and there is no fallback rule for procurement_request.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_priority_write",
+      "category": "conflict",
+      "explanation": "Priority is computed by a business rule from impact and urgency, yet incident_manager can write it directly. This lets manual edits conflict with the computed value. Also, acl_incident_write gives itil write access to all fields, including priority, so the field-level restriction is not effective if the table ACL is evaluated first.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "The ACL grants itil write access to all incident fields with no condition. This undermines the priority field restriction.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.009471,
+    "num_turns": 2,
+    "duration_ms": 5484,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "e7b40350-77cd-4bb3-8747-cc68ad4ab148",
+    "input_tokens": 2,
+    "output_tokens": 638,
+    "cache_read_tokens": 4670,
+    "cache_creation_tokens": 655
+  }
+}

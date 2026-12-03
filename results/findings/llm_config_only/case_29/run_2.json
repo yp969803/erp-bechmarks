@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier3",
+      "category": "wrong_value",
+      "explanation": "Tier 3 min_amount is 12000 but tier 2 max is 10000, leaving a gap 10000-12000 with no matching tier rule. It should be 10000.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_response_p3",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; there are none for P3-P5, while resolution SLAs cover all priorities. This looks like an incomplete set.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Field-level read on vendor_bank_details is limited to finance_approver, but the table read ACL lists other roles. procurement_admin, who owns requests and writes them, cannot see bank details. This may be intended, but it is questionable.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Any itil user can write all incident fields, including priority. This overlaps with the field-level priority ACL restricted to incident_manager. Priority is computed by a business rule.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "The procurement assignment rule only matches approval_state pending_approval. Requests in other states get no assigned group, and there is no fallback rule for procurement_request.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "The matrix is mostly sound, but the order of 100 sits after assignment rules and the notify rule only fires on the after phase. It is acceptable. However, the matrix has no entry for P5 except 3-3, so P2 and P3 are not inconsistent. Low-confidence flag only.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.009567,
+    "num_turns": 2,
+    "duration_ms": 5743,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "368f54cb-0d2d-40c6-b639-1224fa05f01b",
+    "input_tokens": 2,
+    "output_tokens": 648,
+    "cache_read_tokens": 4670,
+    "cache_creation_tokens": 654
+  }
+}

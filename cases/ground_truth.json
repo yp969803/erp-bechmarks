@@ -2,7 +2,7 @@
   "meta": {
     "seed": 42,
     "n_cases": 47,
-    "baseline_config_sha256_16": "8c40cd51ccd1a406",
+    "baseline_config_sha256_16": "884602bf2e153e34",
     "catalog_sha256_16": "8447afd97c4a9a81",
     "note": "Stand-in configuration. Answer key: never include in any checker input.",
     "multi_candidates_rejected": 0

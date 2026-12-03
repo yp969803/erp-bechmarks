@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "Role 'finance_approvers' does not exist (should be finance_approver), so the ACL grants no one access to bank details.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; P3-P5 have no response SLA (lower confidence, may be intentional).",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "Assignment is conditioned on approval_state pending_approval, and no fallback rule exists for procurement_request, so requests in other states are unassigned.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "Priority matrix runs at order 100 before; fine, but it only covers impact/urgency combos listed. All 9 combos are covered, so no issue.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Generic incident write is granted to itil, allowing write to all fields including priority which is computed; the field ACL for priority only restricts to incident_manager but table-level write may still allow itil. Also service_desk_agent can read but not write incidents.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "conflict",
+      "explanation": "Write on procurement_request is restricted to procurement_admin only when in draft/pending_approval; approvers (manager, finance, etc.) cannot write to record their approvals, and the admin can edit while pending_approval, undermining approval integrity.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.009057099999999998,
+    "num_turns": 2,
+    "duration_ms": 6325,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "df8b1453-4405-4930-87cc-f624967a94db",
+    "input_tokens": 2,
+    "output_tokens": 601,
+    "cache_read_tokens": 4671,
+    "cache_creation_tokens": 644
+  }
+}

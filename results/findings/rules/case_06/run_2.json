@@ -1,0 +1,23 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier3",
+      "category": "conflict",
+      "explanation": "Overlap: 'apr_tier3' reaches 50000 but 'apr_tier4' starts at 40000.",
+      "confidence": "high"
+    },
+    {
+      "object": "apr_tier4",
+      "category": "conflict",
+      "explanation": "Overlap: 'apr_tier3' reaches 50000 but 'apr_tier4' starts at 40000.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_network",
+      "category": "unreachable",
+      "explanation": "Condition on 'category' uses ['networking'], not in the field's choices ['network', 'hardware', 'software', 'access', 'other']; the condition can never match.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false
+}

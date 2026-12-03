@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "The priority matrix is asymmetric. Impact 2 with urgency 3 gives P3, but impact 3 with urgency 2 gives P4. Every other mirrored pair matches, so 3-2 (or 2-3) is probably wrong.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.010859,
+    "num_turns": 2,
+    "duration_ms": 6334,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "877f75ec-5468-44b2-ba4c-648c9aab0aec",
+    "input_tokens": 2,
+    "output_tokens": 778,
+    "cache_read_tokens": 4670,
+    "cache_creation_tokens": 652
+  }
+}

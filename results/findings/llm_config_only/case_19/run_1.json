@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "object": "apr_new_vendor",
+      "category": "wrong_value",
+      "explanation": "Additional security review rule triggers when vendor_is_new eq false; it should apply to new vendors (value true).",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; P3-P5 have no response SLA, and the procurement SLA has no priority. Likely gap, though may be intended.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Field-level ACL for vendor_bank_details allows only finance_approver, while the table read ACL gives other roles access. Field ACL is the restrictive one, so it is fine, but procurement_admin who manages requests cannot see bank details. Possible gap.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "missing",
+      "explanation": "Priority matrix has all 9 impact/urgency combinations, but the priority field has P5 and it is fine. No issue in matrix; however the business rule runs at order 100 while priority ACL restricts writes to incident_manager, so automatic computation conflicts with manual priority control.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Generic incident write ACL grants write to itil role broadly, with no condition, allowing any ITIL user to write all incident fields, while service_desk_agent can read but not write incidents.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "Procurement assignment depends on approval_state pending_approval; requests in other states (draft) are not assigned, and no fallback exists for procurement_request.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0250487,
+    "num_turns": 2,
+    "duration_ms": 5417,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "4902433a-b12e-4bec-8d63-a1b820d403ec",
+    "input_tokens": 2,
+    "output_tokens": 637,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4652
+  }
+}

@@ -1,0 +1,1384 @@
+{
+  "rules/development": {
+    "k": 3,
+    "min_confidence": "low",
+    "cases_scored": 35,
+    "cases_requested": 35,
+    "invalid_runs": 0,
+    "total_runs": 105,
+    "overall": {
+      "faults": 46,
+      "runs": 138,
+      "obj": 105,
+      "strict": 96,
+      "pass_obj": 35,
+      "pass_strict": 32
+    },
+    "groups": {
+      "case_type=multi": {
+        "faults": 27,
+        "runs": 81,
+        "obj": 63,
+        "strict": 57,
+        "pass_obj": 21,
+        "pass_strict": 19
+      },
+      "case_type=single": {
+        "faults": 19,
+        "runs": 57,
+        "obj": 42,
+        "strict": 39,
+        "pass_obj": 14,
+        "pass_strict": 13
+      },
+      "category=conflict": {
+        "faults": 7,
+        "runs": 21,
+        "obj": 21,
+        "strict": 21,
+        "pass_obj": 7,
+        "pass_strict": 7
+      },
+      "category=dangling_reference": {
+        "faults": 6,
+        "runs": 18,
+        "obj": 18,
+        "strict": 18,
+        "pass_obj": 6,
+        "pass_strict": 6
+      },
+      "category=missing": {
+        "faults": 11,
+        "runs": 33,
+        "obj": 33,
+        "strict": 33,
+        "pass_obj": 11,
+        "pass_strict": 11
+      },
+      "category=over_permissive": {
+        "faults": 1,
+        "runs": 3,
+        "obj": 3,
+        "strict": 3,
+        "pass_obj": 1,
+        "pass_strict": 1
+      },
+      "category=unreachable": {
+        "faults": 5,
+        "runs": 15,
+        "obj": 15,
+        "strict": 15,
+        "pass_obj": 5,
+        "pass_strict": 5
+      },
+      "category=wrong_value": {
+        "faults": 16,
+        "runs": 48,
+        "obj": 15,
+        "strict": 6,
+        "pass_obj": 5,
+        "pass_strict": 2
+      },
+      "kind=semantic": {
+        "faults": 24,
+        "runs": 72,
+        "obj": 39,
+        "strict": 30,
+        "pass_obj": 13,
+        "pass_strict": 10
+      },
+      "kind=structural": {
+        "faults": 22,
+        "runs": 66,
+        "obj": 66,
+        "strict": 66,
+        "pass_obj": 22,
+        "pass_strict": 22
+      },
+      "severity=critical": {
+        "faults": 10,
+        "runs": 30,
+        "obj": 15,
+        "strict": 6,
+        "pass_obj": 5,
+        "pass_strict": 2
+      },
+      "severity=high": {
+        "faults": 19,
+        "runs": 57,
+        "obj": 45,
+        "strict": 45,
+        "pass_obj": 15,
+        "pass_strict": 15
+      },
+      "severity=low": {
+        "faults": 2,
+        "runs": 6,
+        "obj": 0,
+        "strict": 0,
+        "pass_obj": 0,
+        "pass_strict": 0
+      },
+      "severity=medium": {
+        "faults": 15,
+        "runs": 45,
+        "obj": 45,
+        "strict": 45,
+        "pass_obj": 15,
+        "pass_strict": 15
+      },
+      "subtle=not subtle": {
+        "faults": 35,
+        "runs": 105,
+        "obj": 81,
+        "strict": 72,
+        "pass_obj": 27,
+        "pass_strict": 24
+      },
+      "subtle=subtle": {
+        "faults": 11,
+        "runs": 33,
+        "obj": 24,
+        "strict": 24,
+        "pass_obj": 8,
+        "pass_strict": 8
+      }
+    },
+    "controls": {
+      "cases": 7,
+      "runs": 21,
+      "findings": 0,
+      "clean_runs": 21,
+      "pass_clean": 7,
+      "by_category": {}
+    },
+    "spurious": {
+      "fault_case_runs": 84,
+      "findings": 9
+    }
+  },
+  "rules/held_out": {
+    "k": 3,
+    "min_confidence": "low",
+    "cases_scored": 12,
+    "cases_requested": 12,
+    "invalid_runs": 0,
+    "total_runs": 36,
+    "overall": {
+      "faults": 15,
+      "runs": 45,
+      "obj": 33,
+      "strict": 30,
+      "pass_obj": 11,
+      "pass_strict": 10
+    },
+    "groups": {
+      "case_type=multi": {
+        "faults": 9,
+        "runs": 27,
+        "obj": 21,
+        "strict": 21,
+        "pass_obj": 7,
+        "pass_strict": 7
+      },
+      "case_type=single": {
+        "faults": 6,
+        "runs": 18,
+        "obj": 12,
+        "strict": 9,
+        "pass_obj": 4,
+        "pass_strict": 3
+      },
+      "category=conflict": {
+        "faults": 1,
+        "runs": 3,
+        "obj": 3,
+        "strict": 3,
+        "pass_obj": 1,
+        "pass_strict": 1
+      },
+      "category=missing": {
+        "faults": 1,
+        "runs": 3,
+        "obj": 3,
+        "strict": 3,
+        "pass_obj": 1,
+        "pass_strict": 1
+      },
+      "category=over_permissive": {
+        "faults": 2,
+        "runs": 6,
+        "obj": 3,
+        "strict": 0,
+        "pass_obj": 1,
+        "pass_strict": 0
+      },
+      "category=unreachable": {
+        "faults": 5,
+        "runs": 15,
+        "obj": 15,
+        "strict": 15,
+        "pass_obj": 5,
+        "pass_strict": 5
+      },
+      "category=wrong_value": {
+        "faults": 6,
+        "runs": 18,
+        "obj": 9,
+        "strict": 9,
+        "pass_obj": 3,
+        "pass_strict": 3
+      },
+      "kind=semantic": {
+        "faults": 8,
+        "runs": 24,
+        "obj": 12,
+        "strict": 12,
+        "pass_obj": 4,
+        "pass_strict": 4
+      },
+      "kind=structural": {
+        "faults": 7,
+        "runs": 21,
+        "obj": 21,
+        "strict": 18,
+        "pass_obj": 7,
+        "pass_strict": 6
+      },
+      "severity=critical": {
+        "faults": 1,
+        "runs": 3,
+        "obj": 0,
+        "strict": 0,
+        "pass_obj": 0,
+        "pass_strict": 0
+      },
+      "severity=high": {
+        "faults": 8,
+        "runs": 24,
+        "obj": 15,
+        "strict": 15,
+        "pass_obj": 5,
+        "pass_strict": 5
+      },
+      "severity=medium": {
+        "faults": 6,
+        "runs": 18,
+        "obj": 18,
+        "strict": 15,
+        "pass_obj": 6,
+        "pass_strict": 5
+      },
+      "subtle=not subtle": {
+        "faults": 13,
+        "runs": 39,
+        "obj": 27,
+        "strict": 24,
+        "pass_obj": 9,
+        "pass_strict": 8
+      },
+      "subtle=subtle": {
+        "faults": 2,
+        "runs": 6,
+        "obj": 6,
+        "strict": 6,
+        "pass_obj": 2,
+        "pass_strict": 2
+      }
+    },
+    "controls": {
+      "cases": 3,
+      "runs": 9,
+      "findings": 0,
+      "clean_runs": 9,
+      "pass_clean": 3,
+      "by_category": {}
+    },
+    "spurious": {
+      "fault_case_runs": 27,
+      "findings": 6
+    }
+  },
+  "llm_config_only/development": {
+    "k": 3,
+    "min_confidence": "low",
+    "cases_scored": 35,
+    "cases_requested": 35,
+    "invalid_runs": 3,
+    "total_runs": 105,
+    "overall": {
+      "faults": 46,
+      "runs": 138,
+      "obj": 91,
+      "strict": 67,
+      "pass_obj": 28,
+      "pass_strict": 19
+    },
+    "groups": {
+      "case_type=multi": {
+        "faults": 27,
+        "runs": 81,
+        "obj": 49,
+        "strict": 37,
+        "pass_obj": 15,
+        "pass_strict": 11
+      },
+      "case_type=single": {
+        "faults": 19,
+        "runs": 57,
+        "obj": 42,
+        "strict": 30,
+        "pass_obj": 13,
+        "pass_strict": 8
+      },
+      "category=conflict": {
+        "faults": 7,
+        "runs": 21,
+        "obj": 19,
+        "strict": 18,
+        "pass_obj": 5,
+        "pass_strict": 4
+      },
+      "category=dangling_reference": {
+        "faults": 6,
+        "runs": 18,
+        "obj": 18,
+        "strict": 18,
+        "pass_obj": 6,
+        "pass_strict": 6
+      },
+      "category=missing": {
+        "faults": 11,
+        "runs": 33,
+        "obj": 13,
+        "strict": 7,
+        "pass_obj": 4,
+        "pass_strict": 2
+      },
+      "category=over_permissive": {
+        "faults": 1,
+        "runs": 3,
+        "obj": 0,
+        "strict": 0,
+        "pass_obj": 0,
+        "pass_strict": 0
+      },
+      "category=unreachable": {
+        "faults": 5,
+        "runs": 15,
+        "obj": 15,
+        "strict": 0,
+        "pass_obj": 5,
+        "pass_strict": 0
+      },
+      "category=wrong_value": {
+        "faults": 16,
+        "runs": 48,
+        "obj": 26,
+        "strict": 24,
+        "pass_obj": 8,
+        "pass_strict": 7
+      },
+      "kind=semantic": {
+        "faults": 24,
+        "runs": 72,
+        "obj": 45,
+        "strict": 31,
+        "pass_obj": 14,
+        "pass_strict": 9
+      },
+      "kind=structural": {
+        "faults": 22,
+        "runs": 66,
+        "obj": 46,
+        "strict": 36,
+        "pass_obj": 14,
+        "pass_strict": 10
+      },
+      "severity=critical": {
+        "faults": 10,
+        "runs": 30,
+        "obj": 21,
+        "strict": 17,
+        "pass_obj": 7,
+        "pass_strict": 5
+      },
+      "severity=high": {
+        "faults": 19,
+        "runs": 57,
+        "obj": 38,
+        "strict": 27,
+        "pass_obj": 12,
+        "pass_strict": 8
+      },
+      "severity=low": {
+        "faults": 2,
+        "runs": 6,
+        "obj": 4,
+        "strict": 4,
+        "pass_obj": 1,
+        "pass_strict": 1
+      },
+      "severity=medium": {
+        "faults": 15,
+        "runs": 45,
+        "obj": 28,
+        "strict": 19,
+        "pass_obj": 8,
+        "pass_strict": 5
+      },
+      "subtle=not subtle": {
+        "faults": 35,
+        "runs": 105,
+        "obj": 68,
+        "strict": 54,
+        "pass_obj": 21,
+        "pass_strict": 15
+      },
+      "subtle=subtle": {
+        "faults": 11,
+        "runs": 33,
+        "obj": 23,
+        "strict": 13,
+        "pass_obj": 7,
+        "pass_strict": 4
+      }
+    },
+    "controls": {
+      "cases": 7,
+      "runs": 18,
+      "findings": 7,
+      "clean_runs": 11,
+      "pass_clean": 2,
+      "by_category": {
+        "missing": 7
+      }
+    },
+    "spurious": {
+      "fault_case_runs": 84,
+      "findings": 249
+    }
+  },
+  "llm_config_only/held_out": {
+    "k": 3,
+    "min_confidence": "low",
+    "cases_scored": 12,
+    "cases_requested": 12,
+    "invalid_runs": 3,
+    "total_runs": 36,
+    "overall": {
+      "faults": 15,
+      "runs": 42,
+      "obj": 33,
+      "strict": 24,
+      "pass_obj": 9,
+      "pass_strict": 6
+    },
+    "groups": {
+      "case_type=multi": {
+        "faults": 9,
+        "runs": 25,
+        "obj": 25,
+        "strict": 17,
+        "pass_obj": 7,
+        "pass_strict": 5
+      },
+      "case_type=single": {
+        "faults": 6,
+        "runs": 17,
+        "obj": 8,
+        "strict": 7,
+        "pass_obj": 2,
+        "pass_strict": 1
+      },
+      "category=conflict": {
+        "faults": 1,
+        "runs": 3,
+        "obj": 3,
+        "strict": 3,
+        "pass_obj": 1,
+        "pass_strict": 1
+      },
+      "category=missing": {
+        "faults": 1,
+        "runs": 3,
+        "obj": 0,
+        "strict": 0,
+        "pass_obj": 0,
+        "pass_strict": 0
+      },
+      "category=over_permissive": {
+        "faults": 2,
+        "runs": 5,
+        "obj": 2,
+        "strict": 2,
+        "pass_obj": 0,
+        "pass_strict": 0
+      },
+      "category=unreachable": {
+        "faults": 5,
+        "runs": 14,
+        "obj": 14,
+        "strict": 5,
+        "pass_obj": 4,
+        "pass_strict": 1
+      },
+      "category=wrong_value": {
+        "faults": 6,
+        "runs": 17,
+        "obj": 14,
+        "strict": 14,
+        "pass_obj": 4,
+        "pass_strict": 4
+      },
+      "kind=semantic": {
+        "faults": 8,
+        "runs": 23,
+        "obj": 18,
+        "strict": 14,
+        "pass_obj": 6,
+        "pass_strict": 4
+      },
+      "kind=structural": {
+        "faults": 7,
+        "runs": 19,
+        "obj": 15,
+        "strict": 10,
+        "pass_obj": 3,
+        "pass_strict": 2
+      },
+      "severity=critical": {
+        "faults": 1,
+        "runs": 3,
+        "obj": 3,
+        "strict": 3,
+        "pass_obj": 1,
+        "pass_strict": 1
+      },
+      "severity=high": {
+        "faults": 8,
+        "runs": 22,
+        "obj": 20,
+        "strict": 14,
+        "pass_obj": 6,
+        "pass_strict": 4
+      },
+      "severity=medium": {
+        "faults": 6,
+        "runs": 17,
+        "obj": 10,
+        "strict": 7,
+        "pass_obj": 2,
+        "pass_strict": 1
+      },
+      "subtle=not subtle": {
+        "faults": 13,
+        "runs": 36,
+        "obj": 30,
+        "strict": 24,
+        "pass_obj": 8,
+        "pass_strict": 6
+      },
+      "subtle=subtle": {
+        "faults": 2,
+        "runs": 6,
+        "obj": 3,
+        "strict": 0,
+        "pass_obj": 1,
+        "pass_strict": 0
+      }
+    },
+    "controls": {
+      "cases": 3,
+      "runs": 8,
+      "findings": 5,
+      "clean_runs": 4,
+      "pass_clean": 0,
+      "by_category": {
+        "missing": 5
+      }
+    },
+    "spurious": {
+      "fault_case_runs": 25,
+      "findings": 51
+    }
+  },
+  "llm_with_requirements/development": {
+    "k": 3,
+    "min_confidence": "low",
+    "cases_scored": 35,
+    "cases_requested": 35,
+    "invalid_runs": 2,
+    "total_runs": 105,
+    "overall": {
+      "faults": 46,
+      "runs": 138,
+      "obj": 131,
+      "strict": 106,
+      "pass_obj": 42,
+      "pass_strict": 33
+    },
+    "groups": {
+      "case_type=multi": {
+        "faults": 27,
+        "runs": 81,
+        "obj": 77,
+        "strict": 64,
+        "pass_obj": 24,
+        "pass_strict": 19
+      },
+      "case_type=single": {
+        "faults": 19,
+        "runs": 57,
+        "obj": 54,
+        "strict": 42,
+        "pass_obj": 18,
+        "pass_strict": 14
+      },
+      "category=conflict": {
+        "faults": 7,
+        "runs": 21,
+        "obj": 18,
+        "strict": 12,
+        "pass_obj": 6,
+        "pass_strict": 4
+      },
+      "category=dangling_reference": {
+        "faults": 6,
+        "runs": 18,
+        "obj": 18,
+        "strict": 18,
+        "pass_obj": 6,
+        "pass_strict": 6
+      },
+      "category=missing": {
+        "faults": 11,
+        "runs": 33,
+        "obj": 31,
+        "strict": 27,
+        "pass_obj": 10,
+        "pass_strict": 8
+      },
+      "category=over_permissive": {
+        "faults": 1,
+        "runs": 3,
+        "obj": 3,
+        "strict": 3,
+        "pass_obj": 1,
+        "pass_strict": 1
+      },
+      "category=unreachable": {
+        "faults": 5,
+        "runs": 15,
+        "obj": 15,
+        "strict": 0,
+        "pass_obj": 5,
+        "pass_strict": 0
+      },
+      "category=wrong_value": {
+        "faults": 16,
+        "runs": 48,
+        "obj": 46,
+        "strict": 46,
+        "pass_obj": 14,
+        "pass_strict": 14
+      },
+      "kind=semantic": {
+        "faults": 24,
+        "runs": 72,
+        "obj": 70,
+        "strict": 60,
+        "pass_obj": 22,
+        "pass_strict": 18
+      },
+      "kind=structural": {
+        "faults": 22,
+        "runs": 66,
+        "obj": 61,
+        "strict": 46,
+        "pass_obj": 20,
+        "pass_strict": 15
+      },
+      "severity=critical": {
+        "faults": 10,
+        "runs": 30,
+        "obj": 29,
+        "strict": 29,
+        "pass_obj": 9,
+        "pass_strict": 9
+      },
+      "severity=high": {
+        "faults": 19,
+        "runs": 57,
+        "obj": 57,
+        "strict": 41,
+        "pass_obj": 19,
+        "pass_strict": 13
+      },
+      "severity=low": {
+        "faults": 2,
+        "runs": 6,
+        "obj": 5,
+        "strict": 5,
+        "pass_obj": 1,
+        "pass_strict": 1
+      },
+      "severity=medium": {
+        "faults": 15,
+        "runs": 45,
+        "obj": 40,
+        "strict": 31,
+        "pass_obj": 13,
+        "pass_strict": 10
+      },
+      "subtle=not subtle": {
+        "faults": 35,
+        "runs": 105,
+        "obj": 99,
+        "strict": 84,
+        "pass_obj": 32,
+        "pass_strict": 27
+      },
+      "subtle=subtle": {
+        "faults": 11,
+        "runs": 33,
+        "obj": 32,
+        "strict": 22,
+        "pass_obj": 10,
+        "pass_strict": 6
+      }
+    },
+    "controls": {
+      "cases": 7,
+      "runs": 19,
+      "findings": 0,
+      "clean_runs": 19,
+      "pass_clean": 5,
+      "by_category": {}
+    },
+    "spurious": {
+      "fault_case_runs": 84,
+      "findings": 142
+    }
+  },
+  "llm_with_requirements/held_out": {
+    "k": 3,
+    "min_confidence": "low",
+    "cases_scored": 12,
+    "cases_requested": 12,
+    "invalid_runs": 1,
+    "total_runs": 36,
+    "overall": {
+      "faults": 15,
+      "runs": 44,
+      "obj": 44,
+      "strict": 31,
+      "pass_obj": 14,
+      "pass_strict": 10
+    },
+    "groups": {
+      "case_type=multi": {
+        "faults": 9,
+        "runs": 27,
+        "obj": 27,
+        "strict": 15,
+        "pass_obj": 9,
+        "pass_strict": 5
+      },
+      "case_type=single": {
+        "faults": 6,
+        "runs": 17,
+        "obj": 17,
+        "strict": 16,
+        "pass_obj": 5,
+        "pass_strict": 5
+      },
+      "category=conflict": {
+        "faults": 1,
+        "runs": 3,
+        "obj": 3,
+        "strict": 0,
+        "pass_obj": 1,
+        "pass_strict": 0
+      },
+      "category=missing": {
+        "faults": 1,
+        "runs": 3,
+        "obj": 3,
+        "strict": 3,
+        "pass_obj": 1,
+        "pass_strict": 1
+      },
+      "category=over_permissive": {
+        "faults": 2,
+        "runs": 5,
+        "obj": 5,
+        "strict": 4,
+        "pass_obj": 1,
+        "pass_strict": 1
+      },
+      "category=unreachable": {
+        "faults": 5,
+        "runs": 15,
+        "obj": 15,
+        "strict": 6,
+        "pass_obj": 5,
+        "pass_strict": 2
+      },
+      "category=wrong_value": {
+        "faults": 6,
+        "runs": 18,
+        "obj": 18,
+        "strict": 18,
+        "pass_obj": 6,
+        "pass_strict": 6
+      },
+      "kind=semantic": {
+        "faults": 8,
+        "runs": 23,
+        "obj": 23,
+        "strict": 19,
+        "pass_obj": 7,
+        "pass_strict": 6
+      },
+      "kind=structural": {
+        "faults": 7,
+        "runs": 21,
+        "obj": 21,
+        "strict": 12,
+        "pass_obj": 7,
+        "pass_strict": 4
+      },
+      "severity=critical": {
+        "faults": 1,
+        "runs": 3,
+        "obj": 3,
+        "strict": 3,
+        "pass_obj": 1,
+        "pass_strict": 1
+      },
+      "severity=high": {
+        "faults": 8,
+        "runs": 23,
+        "obj": 23,
+        "strict": 13,
+        "pass_obj": 7,
+        "pass_strict": 4
+      },
+      "severity=medium": {
+        "faults": 6,
+        "runs": 18,
+        "obj": 18,
+        "strict": 15,
+        "pass_obj": 6,
+        "pass_strict": 5
+      },
+      "subtle=not subtle": {
+        "faults": 13,
+        "runs": 38,
+        "obj": 38,
+        "strict": 28,
+        "pass_obj": 12,
+        "pass_strict": 9
+      },
+      "subtle=subtle": {
+        "faults": 2,
+        "runs": 6,
+        "obj": 6,
+        "strict": 3,
+        "pass_obj": 2,
+        "pass_strict": 1
+      }
+    },
+    "controls": {
+      "cases": 3,
+      "runs": 9,
+      "findings": 0,
+      "clean_runs": 9,
+      "pass_clean": 3,
+      "by_category": {}
+    },
+    "spurious": {
+      "fault_case_runs": 26,
+      "findings": 30
+    }
+  },
+  "all_cases": {
+    "rules": {
+      "k": 3,
+      "min_confidence": "low",
+      "cases_scored": 47,
+      "cases_requested": 47,
+      "invalid_runs": 0,
+      "total_runs": 141,
+      "overall": {
+        "faults": 61,
+        "runs": 183,
+        "obj": 138,
+        "strict": 126,
+        "pass_obj": 46,
+        "pass_strict": 42
+      },
+      "groups": {
+        "case_type=multi": {
+          "faults": 36,
+          "runs": 108,
+          "obj": 84,
+          "strict": 78,
+          "pass_obj": 28,
+          "pass_strict": 26
+        },
+        "case_type=single": {
+          "faults": 25,
+          "runs": 75,
+          "obj": 54,
+          "strict": 48,
+          "pass_obj": 18,
+          "pass_strict": 16
+        },
+        "category=conflict": {
+          "faults": 8,
+          "runs": 24,
+          "obj": 24,
+          "strict": 24,
+          "pass_obj": 8,
+          "pass_strict": 8
+        },
+        "category=dangling_reference": {
+          "faults": 6,
+          "runs": 18,
+          "obj": 18,
+          "strict": 18,
+          "pass_obj": 6,
+          "pass_strict": 6
+        },
+        "category=missing": {
+          "faults": 12,
+          "runs": 36,
+          "obj": 36,
+          "strict": 36,
+          "pass_obj": 12,
+          "pass_strict": 12
+        },
+        "category=over_permissive": {
+          "faults": 3,
+          "runs": 9,
+          "obj": 6,
+          "strict": 3,
+          "pass_obj": 2,
+          "pass_strict": 1
+        },
+        "category=unreachable": {
+          "faults": 10,
+          "runs": 30,
+          "obj": 30,
+          "strict": 30,
+          "pass_obj": 10,
+          "pass_strict": 10
+        },
+        "category=wrong_value": {
+          "faults": 22,
+          "runs": 66,
+          "obj": 24,
+          "strict": 15,
+          "pass_obj": 8,
+          "pass_strict": 5
+        },
+        "kind=semantic": {
+          "faults": 32,
+          "runs": 96,
+          "obj": 51,
+          "strict": 42,
+          "pass_obj": 17,
+          "pass_strict": 14
+        },
+        "kind=structural": {
+          "faults": 29,
+          "runs": 87,
+          "obj": 87,
+          "strict": 84,
+          "pass_obj": 29,
+          "pass_strict": 28
+        },
+        "severity=critical": {
+          "faults": 11,
+          "runs": 33,
+          "obj": 15,
+          "strict": 6,
+          "pass_obj": 5,
+          "pass_strict": 2
+        },
+        "severity=high": {
+          "faults": 27,
+          "runs": 81,
+          "obj": 60,
+          "strict": 60,
+          "pass_obj": 20,
+          "pass_strict": 20
+        },
+        "severity=low": {
+          "faults": 2,
+          "runs": 6,
+          "obj": 0,
+          "strict": 0,
+          "pass_obj": 0,
+          "pass_strict": 0
+        },
+        "severity=medium": {
+          "faults": 21,
+          "runs": 63,
+          "obj": 63,
+          "strict": 60,
+          "pass_obj": 21,
+          "pass_strict": 20
+        },
+        "subtle=not subtle": {
+          "faults": 48,
+          "runs": 144,
+          "obj": 108,
+          "strict": 96,
+          "pass_obj": 36,
+          "pass_strict": 32
+        },
+        "subtle=subtle": {
+          "faults": 13,
+          "runs": 39,
+          "obj": 30,
+          "strict": 30,
+          "pass_obj": 10,
+          "pass_strict": 10
+        }
+      },
+      "controls": {
+        "cases": 10,
+        "runs": 30,
+        "findings": 0,
+        "clean_runs": 30,
+        "pass_clean": 10,
+        "by_category": {}
+      },
+      "spurious": {
+        "fault_case_runs": 111,
+        "findings": 15
+      }
+    },
+    "llm_config_only": {
+      "k": 3,
+      "min_confidence": "low",
+      "cases_scored": 47,
+      "cases_requested": 47,
+      "invalid_runs": 6,
+      "total_runs": 141,
+      "overall": {
+        "faults": 61,
+        "runs": 180,
+        "obj": 124,
+        "strict": 91,
+        "pass_obj": 37,
+        "pass_strict": 25
+      },
+      "groups": {
+        "case_type=multi": {
+          "faults": 36,
+          "runs": 106,
+          "obj": 74,
+          "strict": 54,
+          "pass_obj": 22,
+          "pass_strict": 16
+        },
+        "case_type=single": {
+          "faults": 25,
+          "runs": 74,
+          "obj": 50,
+          "strict": 37,
+          "pass_obj": 15,
+          "pass_strict": 9
+        },
+        "category=conflict": {
+          "faults": 8,
+          "runs": 24,
+          "obj": 22,
+          "strict": 21,
+          "pass_obj": 6,
+          "pass_strict": 5
+        },
+        "category=dangling_reference": {
+          "faults": 6,
+          "runs": 18,
+          "obj": 18,
+          "strict": 18,
+          "pass_obj": 6,
+          "pass_strict": 6
+        },
+        "category=missing": {
+          "faults": 12,
+          "runs": 36,
+          "obj": 13,
+          "strict": 7,
+          "pass_obj": 4,
+          "pass_strict": 2
+        },
+        "category=over_permissive": {
+          "faults": 3,
+          "runs": 8,
+          "obj": 2,
+          "strict": 2,
+          "pass_obj": 0,
+          "pass_strict": 0
+        },
+        "category=unreachable": {
+          "faults": 10,
+          "runs": 29,
+          "obj": 29,
+          "strict": 5,
+          "pass_obj": 9,
+          "pass_strict": 1
+        },
+        "category=wrong_value": {
+          "faults": 22,
+          "runs": 65,
+          "obj": 40,
+          "strict": 38,
+          "pass_obj": 12,
+          "pass_strict": 11
+        },
+        "kind=semantic": {
+          "faults": 32,
+          "runs": 95,
+          "obj": 63,
+          "strict": 45,
+          "pass_obj": 20,
+          "pass_strict": 13
+        },
+        "kind=structural": {
+          "faults": 29,
+          "runs": 85,
+          "obj": 61,
+          "strict": 46,
+          "pass_obj": 17,
+          "pass_strict": 12
+        },
+        "severity=critical": {
+          "faults": 11,
+          "runs": 33,
+          "obj": 24,
+          "strict": 20,
+          "pass_obj": 8,
+          "pass_strict": 6
+        },
+        "severity=high": {
+          "faults": 27,
+          "runs": 79,
+          "obj": 58,
+          "strict": 41,
+          "pass_obj": 18,
+          "pass_strict": 12
+        },
+        "severity=low": {
+          "faults": 2,
+          "runs": 6,
+          "obj": 4,
+          "strict": 4,
+          "pass_obj": 1,
+          "pass_strict": 1
+        },
+        "severity=medium": {
+          "faults": 21,
+          "runs": 62,
+          "obj": 38,
+          "strict": 26,
+          "pass_obj": 10,
+          "pass_strict": 6
+        },
+        "subtle=not subtle": {
+          "faults": 48,
+          "runs": 141,
+          "obj": 98,
+          "strict": 78,
+          "pass_obj": 29,
+          "pass_strict": 21
+        },
+        "subtle=subtle": {
+          "faults": 13,
+          "runs": 39,
+          "obj": 26,
+          "strict": 13,
+          "pass_obj": 8,
+          "pass_strict": 4
+        }
+      },
+      "controls": {
+        "cases": 10,
+        "runs": 26,
+        "findings": 12,
+        "clean_runs": 15,
+        "pass_clean": 2,
+        "by_category": {
+          "missing": 12
+        }
+      },
+      "spurious": {
+        "fault_case_runs": 109,
+        "findings": 300
+      }
+    },
+    "llm_with_requirements": {
+      "k": 3,
+      "min_confidence": "low",
+      "cases_scored": 47,
+      "cases_requested": 47,
+      "invalid_runs": 3,
+      "total_runs": 141,
+      "overall": {
+        "faults": 61,
+        "runs": 182,
+        "obj": 175,
+        "strict": 137,
+        "pass_obj": 56,
+        "pass_strict": 43
+      },
+      "groups": {
+        "case_type=multi": {
+          "faults": 36,
+          "runs": 108,
+          "obj": 104,
+          "strict": 79,
+          "pass_obj": 33,
+          "pass_strict": 24
+        },
+        "case_type=single": {
+          "faults": 25,
+          "runs": 74,
+          "obj": 71,
+          "strict": 58,
+          "pass_obj": 23,
+          "pass_strict": 19
+        },
+        "category=conflict": {
+          "faults": 8,
+          "runs": 24,
+          "obj": 21,
+          "strict": 12,
+          "pass_obj": 7,
+          "pass_strict": 4
+        },
+        "category=dangling_reference": {
+          "faults": 6,
+          "runs": 18,
+          "obj": 18,
+          "strict": 18,
+          "pass_obj": 6,
+          "pass_strict": 6
+        },
+        "category=missing": {
+          "faults": 12,
+          "runs": 36,
+          "obj": 34,
+          "strict": 30,
+          "pass_obj": 11,
+          "pass_strict": 9
+        },
+        "category=over_permissive": {
+          "faults": 3,
+          "runs": 8,
+          "obj": 8,
+          "strict": 7,
+          "pass_obj": 2,
+          "pass_strict": 2
+        },
+        "category=unreachable": {
+          "faults": 10,
+          "runs": 30,
+          "obj": 30,
+          "strict": 6,
+          "pass_obj": 10,
+          "pass_strict": 2
+        },
+        "category=wrong_value": {
+          "faults": 22,
+          "runs": 66,
+          "obj": 64,
+          "strict": 64,
+          "pass_obj": 20,
+          "pass_strict": 20
+        },
+        "kind=semantic": {
+          "faults": 32,
+          "runs": 95,
+          "obj": 93,
+          "strict": 79,
+          "pass_obj": 29,
+          "pass_strict": 24
+        },
+        "kind=structural": {
+          "faults": 29,
+          "runs": 87,
+          "obj": 82,
+          "strict": 58,
+          "pass_obj": 27,
+          "pass_strict": 19
+        },
+        "severity=critical": {
+          "faults": 11,
+          "runs": 33,
+          "obj": 32,
+          "strict": 32,
+          "pass_obj": 10,
+          "pass_strict": 10
+        },
+        "severity=high": {
+          "faults": 27,
+          "runs": 80,
+          "obj": 80,
+          "strict": 54,
+          "pass_obj": 26,
+          "pass_strict": 17
+        },
+        "severity=low": {
+          "faults": 2,
+          "runs": 6,
+          "obj": 5,
+          "strict": 5,
+          "pass_obj": 1,
+          "pass_strict": 1
+        },
+        "severity=medium": {
+          "faults": 21,
+          "runs": 63,
+          "obj": 58,
+          "strict": 46,
+          "pass_obj": 19,
+          "pass_strict": 15
+        },
+        "subtle=not subtle": {
+          "faults": 48,
+          "runs": 143,
+          "obj": 137,
+          "strict": 112,
+          "pass_obj": 44,
+          "pass_strict": 36
+        },
+        "subtle=subtle": {
+          "faults": 13,
+          "runs": 39,
+          "obj": 38,
+          "strict": 25,
+          "pass_obj": 12,
+          "pass_strict": 7
+        }
+      },
+      "controls": {
+        "cases": 10,
+        "runs": 28,
+        "findings": 0,
+        "clean_runs": 28,
+        "pass_clean": 8,
+        "by_category": {}
+      },
+      "spurious": {
+        "fault_case_runs": 110,
+        "findings": 172
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "findings": [
+    {
+      "object": "apr_new_vendor",
+      "category": "wrong_value",
+      "explanation": "Condition is vendor_is_new eq false, so security review applies to existing vendors rather than new vendors; should be true.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_resolution_p4",
+      "category": "wrong_value",
+      "explanation": "P4 target is 720 minutes (12h) but requirement says 72 hours (4320 min); also shorter than P3's 1440, violating the monotonic rule.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "wrong_value",
+      "explanation": "Rule is inactive (active: false), so the P1 on-call group is never notified despite REQ-05.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_fallback",
+      "category": "conflict",
+      "explanation": "Fallback rule has order 5 and no condition, so it runs first and wins for all incidents; network/hardware/software rules never take effect. It should have the highest order.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_network",
+      "category": "unreachable",
+      "explanation": "Never reached because the unconditional fallback at order 5 matches first (same for hardware and software rules).",
+      "confidence": "medium"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Not clearly wrong, but the 'itil' role on incident write is fine per requirement; however acl_incident_priority_write lacks base roles... (low concern)",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_read",
+      "category": "over_permissive",
+      "explanation": "Table-level read grants access to the vendor_bank_details field for all listed roles unless the field ACL is enforced; security_reviewer, manager, cfo etc. could read bank details contrary to REQ-12 if field ACL doesn't override.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.009670299999999998,
+    "num_turns": 2,
+    "duration_ms": 5387,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "0ecce3b4-abeb-4a69-8a0c-477b6acc2f2c",
+    "input_tokens": 2,
+    "output_tokens": 645,
+    "cache_read_tokens": 5923,
+    "cache_creation_tokens": 656
+  }
+}

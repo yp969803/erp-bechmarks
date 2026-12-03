@@ -1,0 +1,53 @@
+{
+  "findings": [
+    {
+      "object": "asg_network",
+      "category": "wrong_value",
+      "explanation": "Condition value 'networking' is not a valid category choice (should be 'network'), so network incidents never match and fall through to the service desk fallback.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_resolution_p5",
+      "category": "missing",
+      "explanation": "REQ-03 requires a P5 resolution SLA (7 days = 10080 minutes), but no such SLA exists in the configuration.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_software",
+      "category": "conflict",
+      "explanation": "Has the same order (20) as asg_hardware; ordering between the two rules is ambiguous, so the order values should be unique.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Incident write is granted to the broad itil role. The requirement allows ITIL staff to edit, but this sits alongside the incident_manager-only priority override. The itil role can edit the table, which may not be intended, and the field-level priority ACL may not restrict it as expected.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_priority_write",
+      "category": "conflict",
+      "explanation": "Priority is computed by a business rule on every save, so a manual override by incident managers may be overwritten by br_compute_priority, which has no condition to skip overrides.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0081227,
+    "num_turns": 2,
+    "duration_ms": 6355,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "be70a449-6047-4341-bc41-90139e343209",
+    "input_tokens": 2,
+    "output_tokens": 494,
+    "cache_read_tokens": 5867,
+    "cache_creation_tokens": 648
+  }
+}

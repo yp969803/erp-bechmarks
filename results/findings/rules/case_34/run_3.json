@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "asg_fallback",
+      "category": "unreachable",
+      "explanation": "Catch-all rule 'asg_fallback' (order 5) runs before ['asg_network', 'asg_hardware', 'asg_software'], which can never be reached.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_network",
+      "category": "unreachable",
+      "explanation": "Catch-all rule 'asg_fallback' (order 5) runs before ['asg_network', 'asg_hardware', 'asg_software'], which can never be reached.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_hardware",
+      "category": "unreachable",
+      "explanation": "Catch-all rule 'asg_fallback' (order 5) runs before ['asg_network', 'asg_hardware', 'asg_software'], which can never be reached.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_software",
+      "category": "unreachable",
+      "explanation": "Catch-all rule 'asg_fallback' (order 5) runs before ['asg_network', 'asg_hardware', 'asg_software'], which can never be reached.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false
+}

@@ -1,0 +1,17 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier3",
+      "category": "missing",
+      "explanation": "Higher tier 'apr_tier4' adds no approver beyond lower tier 'apr_tier3'.",
+      "confidence": "medium"
+    },
+    {
+      "object": "apr_tier4",
+      "category": "missing",
+      "explanation": "Higher tier 'apr_tier4' adds no approver beyond lower tier 'apr_tier3'.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false
+}

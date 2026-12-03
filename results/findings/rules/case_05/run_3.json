@@ -1,0 +1,41 @@
+{
+  "findings": [
+    {
+      "object": "asg_network",
+      "category": "unreachable",
+      "explanation": "Condition on 'category' uses ['networking'], not in the field's choices ['network', 'hardware', 'software', 'access', 'other']; the condition can never match.",
+      "confidence": "high"
+    },
+    {
+      "object": "apr_tier2",
+      "category": "wrong_value",
+      "explanation": "Approvers of 'apr_tier3' ['finance_approver', 'manager_approver'] do not start with those of the lower tier 'apr_tier2' ['manager_approver'].",
+      "confidence": "medium"
+    },
+    {
+      "object": "apr_tier3",
+      "category": "wrong_value",
+      "explanation": "Approvers of 'apr_tier3' ['finance_approver', 'manager_approver'] do not start with those of the lower tier 'apr_tier2' ['manager_approver'].",
+      "confidence": "medium"
+    },
+    {
+      "object": "apr_tier3",
+      "category": "wrong_value",
+      "explanation": "Approvers of 'apr_tier4' ['manager_approver', 'finance_approver', 'cfo_approver'] do not start with those of the lower tier 'apr_tier3' ['finance_approver', 'manager_approver'].",
+      "confidence": "medium"
+    },
+    {
+      "object": "apr_tier4",
+      "category": "wrong_value",
+      "explanation": "Approvers of 'apr_tier4' ['manager_approver', 'finance_approver', 'cfo_approver'] do not start with those of the lower tier 'apr_tier3' ['finance_approver', 'manager_approver'].",
+      "confidence": "medium"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "unreachable",
+      "explanation": "The matrix never produces priority value 'P1'.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false
+}

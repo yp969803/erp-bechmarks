@@ -1,0 +1,65 @@
+{
+  "findings": [
+    {
+      "object": "sla_resolution_p4",
+      "category": "wrong_value",
+      "explanation": "P4 resolution target (720 min) is shorter than P3 (1440 min); lower priority should have a longer target. Likely should be longer than P3.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "wrong_value",
+      "explanation": "P1 on-call notification rule is inactive, so P1 incidents never notify the on-call group.",
+      "confidence": "medium"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Field-level read ACL on vendor_bank_details only allows finance_approver, but procurement_admin etc. can read the table; sensitive field is restricted, fine, but procurement_admin who handles requests lacks access. Also the ACL on incident write for itil lets any ITIL user edit all fields.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "itil role can write all incident fields, including priority, which is computed and meant to be restricted to incident_manager via field ACL; service_desk_agent has read but no write.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; no response SLAs for P3-P5 (and the fulfillment SLA has no priority). Likely incomplete.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "Procurement assignment depends on approval_state pending_approval only; approved/fulfillment requests are never assigned, and there is no fallback assignment for procurement_request, so assigned_group stays empty in other states.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_fallback",
+      "category": "conflict",
+      "explanation": "No assignment rule for category access or other incidents except the fallback; acceptable, but the fallback order 100 is fine. Security_team group is unused by any rule for access category.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.010240899999999999,
+    "num_turns": 2,
+    "duration_ms": 5822,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "bc0785e6-3110-448b-bad1-6f3c8d63ff7d",
+    "input_tokens": 2,
+    "output_tokens": 717,
+    "cache_read_tokens": 4669,
+    "cache_creation_tokens": 650
+  }
+}

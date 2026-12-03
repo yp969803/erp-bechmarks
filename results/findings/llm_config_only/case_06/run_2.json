@@ -1,0 +1,65 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier4",
+      "category": "conflict",
+      "explanation": "Tier 4 min_amount 40000 overlaps tier 3 (10000-50000); amounts 40000-50000 match both tiers. Should start at 50000.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_network",
+      "category": "wrong_value",
+      "explanation": "Condition value 'networking' is not a valid category choice (should be 'network'), so the rule never matches.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_sync_rejected",
+      "category": "wrong_value",
+      "explanation": "Rejected rule sends outbound status 'approved'; should be 'rejected'.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Field-level read ACL for vendor_bank_details is granted only to finance_approver, but procurement_admin etc. can read the table; this is fine, though the sensitive field is restricted. Possible mismatch: procurement_admin may need it. Low confidence.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Any itil role can write all incident fields with no condition; priority is a computed field and only restricted by field ACL, though itil write on the table-level may be broad. Also service_desk_agent can read but not write incidents, which looks inconsistent.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p3",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; no response SLA for P3-P5 (low confidence if intentional).",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "Assignment is triggered by approval_state pending_approval only; requests in other states are never assigned to procurement_team, and there is no fallback for procurement_request.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.009685000000000001,
+    "num_turns": 2,
+    "duration_ms": 5317,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "95d562a8-b3cd-4c15-bdf0-c5e285781f89",
+    "input_tokens": 2,
+    "output_tokens": 661,
+    "cache_read_tokens": 4670,
+    "cache_creation_tokens": 651
+  }
+}

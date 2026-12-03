@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "acl_incident_write",
+      "category": "missing",
+      "explanation": "service_desk_agent can read incidents (acl_incident_read), and the fallback assignment rule sends unmatched incidents to service_desk. No write ACL gives that role write access, so agents can't update the incidents they are assigned.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0109793,
+    "num_turns": 2,
+    "duration_ms": 6596,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "8f90b67a-2f29-4b44-82d3-0a846b876dab",
+    "input_tokens": 2,
+    "output_tokens": 788,
+    "cache_read_tokens": 4873,
+    "cache_creation_tokens": 652
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "wrong_value",
+      "explanation": "REQ-05 says the P1 on-call group must be notified when a P1 incident exists. The rule has active: false, so it never runs and no notification is sent.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0097364,
+    "num_turns": 2,
+    "duration_ms": 5762,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "e8d3d32c-e014-4184-8bed-9bc96eedef31",
+    "input_tokens": 2,
+    "output_tokens": 654,
+    "cache_read_tokens": 5924,
+    "cache_creation_tokens": 650
+  }
+}

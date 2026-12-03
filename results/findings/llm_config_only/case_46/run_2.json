@@ -1,0 +1,35 @@
+{
+  "findings": [
+    {
+      "object": "apr_new_vendor",
+      "category": "missing",
+      "explanation": "The additional approval rule for new vendors has no approvers and auto_approve is false. It adds no approval step, so a request from a new vendor can stall or pass without extra review. A reviewer such as security_reviewer or procurement_admin is probably intended.",
+      "confidence": "medium"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "missing",
+      "explanation": "service_desk_agent can read incidents but has no write access on any incident ACL. Service desk agents normally need to update incidents.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0123382,
+    "num_turns": 2,
+    "duration_ms": 8028,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "e6c554e9-ce94-429f-8007-b1cba6325f2d",
+    "input_tokens": 2,
+    "output_tokens": 926,
+    "cache_read_tokens": 4662,
+    "cache_creation_tokens": 652
+  }
+}

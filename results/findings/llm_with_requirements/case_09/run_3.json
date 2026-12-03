@@ -1,0 +1,53 @@
+{
+  "findings": [
+    {
+      "object": "asg_network",
+      "category": "wrong_value",
+      "explanation": "Condition value 'networking' is not a valid category choice (should be 'network'), so network incidents never match and fall to the service desk.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_resolution_p1",
+      "category": "missing",
+      "explanation": "REQ-03 requires sla_resolution_p5 (P5, 7 days = 10080 minutes), but it does not exist in the configuration.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_hardware",
+      "category": "conflict",
+      "explanation": "Same order (20) as asg_software; ordering between the two is ambiguous (conditions are exclusive so low impact, but order collision is sloppy).",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_read",
+      "category": "over_permissive",
+      "explanation": "REQ-02 says only ITIL staff may read incidents. The ACL grants service_desk_agent read, which the requirement allows ('service desk agents read only'), so this is likely fine. However, acl_incident_write omits service_desk_agent correctly. No issue here.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "The field-level ACL allows finance_approver, but the table-level read ACL also grants read to every other approver role. If the table ACL applies to all fields, bank details are readable by more than finance approvers. This conflicts with REQ-12.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0084707,
+    "num_turns": 2,
+    "duration_ms": 4780,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "f45f2ade-e7f8-4887-8c6e-43a6d1d785b7",
+    "input_tokens": 2,
+    "output_tokens": 526,
+    "cache_read_tokens": 5867,
+    "cache_creation_tokens": 655
+  }
+}

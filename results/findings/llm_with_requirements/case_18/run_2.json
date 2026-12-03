@@ -1,0 +1,65 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier1",
+      "category": "wrong_value",
+      "explanation": "Tier 1 auto-approves up to 5000, but requirement says auto-approval only under $1,000 and manager approval from $1,000.",
+      "confidence": "high"
+    },
+    {
+      "object": "apr_tier2",
+      "category": "wrong_value",
+      "explanation": "Tier 2 starts at 5000; requirement says manager approval from $1,000 up to $10,000. Requests of 1,000-5,000 get no human approval.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_read",
+      "category": "over_permissive",
+      "explanation": "Requirement says only ITIL staff may read incidents; but ACL also grants service_desk_agent read \u2014 requirement says agents read only, so this is consistent; however acl_incident_write lacks nothing. Low concern.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Field-level bank details ACL for finance_approver only, but admin/other roles not included; fine. However the table-level read ACL grants broad roles which may expose the field if field ACLs are not enforced as overriding.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Possible gap: no issue found here; response SLAs only P1/P2 as required.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "Priority matrix is acceptable, but business rule order 100 runs and priority override ACL conflicts: manual override by incident managers would be recomputed by this before rule on every save.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "conflict",
+      "explanation": "Assignment rule for procurement_request sets assigned_group only when pending_approval; procurement table has no fallback, acceptable. Rule uses 'order 10' fine.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0099484,
+    "num_turns": 2,
+    "duration_ms": 6329,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "8ac04e76-a7a3-4330-ae60-61645f99ee4f",
+    "input_tokens": 2,
+    "output_tokens": 674,
+    "cache_read_tokens": 5924,
+    "cache_creation_tokens": 653
+  }
+}

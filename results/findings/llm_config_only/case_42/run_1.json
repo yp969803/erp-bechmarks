@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "acl_incident_write",
+      "category": "missing",
+      "explanation": "service_desk_agent can read incidents (acl_incident_read) but is not in the incident write ACL. Service desk agents normally need to update incidents, so this may be an omission.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012529200000000002,
+    "num_turns": 2,
+    "duration_ms": 8632,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "3515aa11-0ea7-4250-b825-2b74be0e25d3",
+    "input_tokens": 2,
+    "output_tokens": 943,
+    "cache_read_tokens": 4792,
+    "cache_creation_tokens": 654
+  }
+}

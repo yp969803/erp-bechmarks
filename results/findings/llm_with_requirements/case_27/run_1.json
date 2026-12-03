@@ -1,0 +1,77 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "Role 'finance_approvers' does not exist (should be 'finance_approver'), so nobody can read vendor bank details.",
+      "confidence": "high"
+    },
+    {
+      "object": "apr_tier3",
+      "category": "wrong_value",
+      "explanation": "max_amount 500000 contradicts requirement of 50,000 boundary; requests 50k-500k only get manager+finance instead of CFO.",
+      "confidence": "high"
+    },
+    {
+      "object": "apr_tier4",
+      "category": "wrong_value",
+      "explanation": "min_amount 500000 should be 50000 per REQ-10.",
+      "confidence": "high"
+    },
+    {
+      "object": "apr_new_vendor",
+      "category": "missing",
+      "explanation": "New vendor rule has no approvers; security review (security_reviewer role) is not assigned, so the additional approval has nobody to act.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_read",
+      "category": "over_permissive",
+      "explanation": "Requirement says only ITIL staff may read/edit incidents; ACL read grants service_desk_agent read, which matches 'agents read only' \u2013 but ensure; the write ACL lacks service desk, fine. Low concern.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_software",
+      "category": "conflict",
+      "explanation": "Same order (20) as asg_hardware; order ties are ambiguous (harmless since conditions are exclusive but should be unique).",
+      "confidence": "low"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "wrong_value",
+      "explanation": "Runs after, order 200, fine; but priority is computed by before rule so OK. Condition only fires on matching update; low-confidence concern.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "Matrix is fine for 1-3 and 3-1 etc., but the 'priority' field written by incident managers override will be overwritten by this rule on every save, conflicting with manager override ACL.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p1",
+      "category": "missing",
+      "explanation": "No resolution/response SLA coverage issues, but the procurement assignment group field assigned_group is not set by asg_procurement; rule has no target field.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.031628699999999996,
+    "num_turns": 2,
+    "duration_ms": 6654,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "7adf2d15-2ba1-4ae3-b7a7-76c7bc705262",
+    "input_tokens": 2,
+    "output_tokens": 793,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5907
+  }
+}

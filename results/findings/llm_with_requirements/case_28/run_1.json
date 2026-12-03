@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "The priority matrix is asymmetric. impact 2 / urgency 3 gives P3, but impact 3 / urgency 2 gives P4. Equivalent combinations should give the same priority, so one of these two entries is wrong. The 2-3 entry is probably meant to be P4.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0306067,
+    "num_turns": 2,
+    "duration_ms": 5693,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "4199cdae-9706-483e-b4cc-50c3f6acfc96",
+    "input_tokens": 2,
+    "output_tokens": 690,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5909
+  }
+}

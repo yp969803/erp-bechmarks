@@ -1,0 +1,65 @@
+{
+  "findings": [
+    {
+      "object": "sla_response_p1",
+      "category": "wrong_value",
+      "explanation": "P1 first response target is 45 minutes; requirement says 15 minutes.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_resolution_p5",
+      "category": "missing",
+      "explanation": "No P5 resolution SLA (7 days = 10080 minutes) is defined although required by REQ-03.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_fallback",
+      "category": "missing",
+      "explanation": "No fallback assignment rule routing other categories to service_desk; incidents in access/other categories are unassigned.",
+      "confidence": "high"
+    },
+    {
+      "object": "apr_new_vendor",
+      "category": "wrong_value",
+      "explanation": "New vendor rule has no approvers; security_reviewer should be the approver, otherwise the additional security review never occurs.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Requirement says only ITIL staff/incident managers edit; fine, but ACL 2 has no field restriction so itil can also write priority field unless field ACL restricts; priority override is controlled only if field ACL is evaluated additionally.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_read",
+      "category": "conflict",
+      "explanation": "Requirement says only ITIL staff may read incidents; service_desk_agent read is intended, but note acl_incident_write omits service_desk_agent consistent. Low-confidence note on role scope.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "Priority matrix is acceptable but runs order 100 before notify; no issue with P5 reachability except 1-3/3-1 mapping to P3 makes P5 only from 3-3. Matrix 1-3 P3 vs 2-2 P3 plausible.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0097918,
+    "num_turns": 2,
+    "duration_ms": 5643,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "368ccc29-1b3c-4cd5-9709-b18e9923205c",
+    "input_tokens": 2,
+    "output_tokens": 660,
+    "cache_read_tokens": 5798,
+    "cache_creation_tokens": 652
+  }
+}

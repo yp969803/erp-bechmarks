@@ -1,0 +1,71 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "Role 'finance_approvers' does not exist (should be finance_approver), so nobody can read vendor_bank_details via this ACL.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "Priority matrix never yields P1 (1-1 maps to P2), so P1 SLAs, on-call notification business rule and P1 handling can never trigger. 1-1 should be P1.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "unreachable",
+      "explanation": "Condition priority == P1 can never be met because the priority matrix never produces P1.",
+      "confidence": "medium"
+    },
+    {
+      "object": "sla_resolution_p1",
+      "category": "unreachable",
+      "explanation": "P1 priority is never computed, so P1 SLAs cannot attach.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; P3-P5 have no response SLA (possibly intentional).",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_read",
+      "category": "over_permissive",
+      "explanation": "Table-level read on procurement_request allows security_reviewer, manager and others to read all fields; bank details field is only protected if the field ACL works, and the broken field ACL leaves it effectively governed inconsistently.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "Procurement assignment only matches approval_state pending_approval; approved requests to fulfil would have no assigned group, and no fallback exists for procurement_request.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_priority_write",
+      "category": "conflict",
+      "explanation": "Field-level priority write allows only incident_manager, but the priority is computed by business rule and table write ACL allows itil; also service_desk_agent has read but no write on incident.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0101931,
+    "num_turns": 2,
+    "duration_ms": 5897,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "09778b06-9cff-41bd-9957-988838438b95",
+    "input_tokens": 2,
+    "output_tokens": 715,
+    "cache_read_tokens": 4671,
+    "cache_creation_tokens": 643
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "findings": [
+    {
+      "object": "asg_network",
+      "category": "wrong_value",
+      "explanation": "Condition value 'networking' is not a valid category choice (choice is 'network'), so network incidents never match and fall to the service desk fallback.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Requirement says only ITIL staff may edit, but roles list is fine; however acl_incident_read includes service_desk_agent without itil, consistent with the requirement. The write ACL lets any itil role edit priority field-level only if overridden by field ACL, which is fine. Low-confidence note: incident_manager-only priority ACL does not stop itil write via table ACL in some evaluations.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "Priority matrix is symmetric and complete, but business rule runs 'before' with order 100 while the notify rule runs after; no problem found except that priority override by incident managers will be overwritten by the compute rule on every save (no condition to skip when manually set).",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p1",
+      "category": "missing",
+      "explanation": "No response SLAs exist for P3-P5; this matches the requirement, so low concern. More notably, the procurement fulfillment SLA has no start condition tied to pending approval.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.008198500000000001,
+    "num_turns": 2,
+    "duration_ms": 6040,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "1d86cbfd-51a6-4530-82f7-6ad44af7ab08",
+    "input_tokens": 2,
+    "output_tokens": 501,
+    "cache_read_tokens": 5925,
+    "cache_creation_tokens": 648
+  }
+}

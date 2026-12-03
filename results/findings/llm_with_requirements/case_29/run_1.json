@@ -1,0 +1,35 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier3",
+      "category": "wrong_value",
+      "explanation": "min_amount is 12000, but the requirement says the $10,000\u2013$50,000 tier starts at 10,000. Tier 2 stops at 10,000 (exclusive), so requests from 10,000 to under 12,000 match no tier rule and get no base approval.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "conflict",
+      "explanation": "The rule has no condition and runs on every before-write, so it recomputes priority from impact and urgency. That would overwrite the manual priority override that acl_incident_priority_write gives incident managers (REQ-02).",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0314527,
+    "num_turns": 2,
+    "duration_ms": 7021,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "4d017dfe-3087-4553-80db-7c048eb4c57a",
+    "input_tokens": 2,
+    "output_tokens": 775,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5908
+  }
+}

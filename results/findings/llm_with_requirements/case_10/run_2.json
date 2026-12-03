@@ -1,0 +1,53 @@
+{
+  "findings": [
+    {
+      "object": "asg_hardware",
+      "category": "dangling_reference",
+      "explanation": "Group 'hardware_tm' does not exist; should be hardware_team. Hardware incidents would not route correctly.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "wrong_value",
+      "explanation": "Rule is inactive, so the P1 on-call group is never notified, contrary to REQ-05.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "missing",
+      "explanation": "The priority matrix has all nine impact/urgency combinations, so it is complete. However the rule runs 'before' with no issue; no finding here.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Incident write ACL has no condition, and acl_incident_priority_write only restricts the priority field. Because ITIL users can write the whole record, the field ACL may not restrict priority overrides. Low confidence.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p1",
+      "category": "missing",
+      "explanation": "The tier coverage looks fine. No issue.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0075045,
+    "num_turns": 2,
+    "duration_ms": 4651,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "ae93d2e6-cf8f-4f90-89ae-1f506df8612e",
+    "input_tokens": 2,
+    "output_tokens": 430,
+    "cache_read_tokens": 5925,
+    "cache_creation_tokens": 652
+  }
+}

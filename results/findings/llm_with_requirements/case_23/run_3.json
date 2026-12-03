@@ -1,0 +1,53 @@
+{
+  "findings": [
+    {
+      "object": "sla_resolution_p5",
+      "category": "missing",
+      "explanation": "REQ-03 requires a P5 resolution SLA (7 days = 10080 minutes), but none exists.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_sync_rejected",
+      "category": "wrong_value",
+      "explanation": "Rejected decisions are sent with status 'approved'; should be 'rejected'.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Write ACL on incident grants the itil role plus incident_manager. Per REQ-02 this is intended, but the field-level priority ACL is only effective if the table-level write also passes. Roles listed are fine, so low concern. Note that service_desk_agent has no write access, which matches the requirement.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "conflict",
+      "explanation": "Procurement assignment rule triggers only on approval_state pending_approval, while fulfillment SLA has no start condition and applies to all requests. This is a weak mismatch with REQ-15.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p1",
+      "category": "missing",
+      "explanation": "No response SLAs exist for the P3 to P5 priorities. The requirement only asks for P1 and P2, so this is a low-confidence note.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0081485,
+    "num_turns": 2,
+    "duration_ms": 5740,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "419af8be-ad83-43c1-98d4-582e74c4b5bb",
+    "input_tokens": 2,
+    "output_tokens": 495,
+    "cache_read_tokens": 5865,
+    "cache_creation_tokens": 652
+  }
+}

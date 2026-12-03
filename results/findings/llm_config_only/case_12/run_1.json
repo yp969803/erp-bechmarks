@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "object": "asg_hardware",
+      "category": "dangling_reference",
+      "explanation": "Group 'hardware_tm' does not exist; should be 'hardware_team'. Hardware incidents would not be routed correctly.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; P3-P5 have no response SLA (possibly intentional, lower confidence).",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Field-level ACL for vendor_bank_details allows only finance_approver, while procurement_admin (who writes/owns requests) lacks it. Also the table-level read ACL is broader; field ACL restricts, which is fine, but admin role has no ACLs at all.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Generic incident write allows itil role to write all fields; combined with priority being computed by business rule, only field ACL restricts priority. Field-level ACL on priority write limits to incident_manager, but table-level may still apply, making it ambiguous. service_desk_agent can read but cannot write incidents.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "missing",
+      "explanation": "service_desk_agent has read access to incident but no write access, which is unusual for a service desk role that handles incident assignment.",
+      "confidence": "low"
+    },
+    {
+      "object": "apr_tier1",
+      "category": "conflict",
+      "explanation": "Tier 1 auto-approves amounts under 1000, but the additional new-vendor rule applies on top regardless of amount, contradicting auto_approve true for new vendors.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.024960700000000002,
+    "num_turns": 2,
+    "duration_ms": 5567,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "59b8c75b-c0b0-454a-91c6-ff1ae3555afd",
+    "input_tokens": 2,
+    "output_tokens": 625,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4660
+  }
+}

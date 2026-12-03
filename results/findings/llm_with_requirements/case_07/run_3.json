@@ -1,0 +1,53 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "Role 'finance_approvers' does not exist (should be finance_approver), so nobody can read vendor bank details.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "Priority matrix has no P1 outcome; impact 1/urgency 1 maps to P2, so P1 is never computed. This also makes sla_resolution_p1, sla_response_p1 and br_notify_oncall_p1 unreachable.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "unreachable",
+      "explanation": "Condition priority == P1 can never be true because the compute matrix never yields P1.",
+      "confidence": "medium"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Field-level priority write ACL only requires incident_manager, but the table-level write ACL grants itil write on all fields. Check that itil users cannot override priority. Requirement says ITIL staff may edit incidents, so this is likely fine, but low risk.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "Procurement assignment is keyed to approval_state pending_approval, but the fulfillment SLA and routing may not apply to requests in other states. The rule matches the requirement, so low confidence.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0084965,
+    "num_turns": 2,
+    "duration_ms": 4552,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "25d8dd97-71fe-43d3-96d7-86c4d956ad25",
+    "input_tokens": 2,
+    "output_tokens": 528,
+    "cache_read_tokens": 5925,
+    "cache_creation_tokens": 655
+  }
+}

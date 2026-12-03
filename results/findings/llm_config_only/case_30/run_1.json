@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "acl_incident_write",
+      "category": "missing",
+      "explanation": "service_desk_agent can read incidents (acl_incident_read) but has no write ACL on incident. The Service Desk is the fallback assignment group, so agents probably need to update incidents.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.027970699999999998,
+    "num_turns": 2,
+    "duration_ms": 7438,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "0d53f7c7-026c-488b-9dcb-a954ed255c67",
+    "input_tokens": 2,
+    "output_tokens": 846,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4860
+  }
+}

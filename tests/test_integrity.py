@@ -111,6 +111,14 @@ class TestBaseline(unittest.TestCase):
                 self.assertTrue(common <= set(o), f"{o['id']}: missing keys {common - set(o)}")
                 self.assertIsInstance(o["name"], str)
 
+    def test_object_names_carry_no_values(self):
+        """Names must not restate thresholds, targets, approvers or intent (a name/value mismatch would
+        otherwise give a fault away to any checker that reads the config)."""
+        import re
+        for t in integrity.OBJECT_TYPES:
+            for o in CFG[t]:
+                self.assertRegex(o["name"], r"^(Approval rule|SLA|ACL|Assignment rule|Business rule) \d$", o["id"])
+
     def test_requirement_count(self):
         self.assertEqual(len(REQS["requirements"]), 16)
 

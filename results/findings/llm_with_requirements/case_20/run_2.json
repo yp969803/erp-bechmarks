@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "object": "sla_resolution_p4",
+      "category": "wrong_value",
+      "explanation": "P4 resolution target is 720 minutes (12h) but requirement says 72 hours (4320 minutes); also shorter than P3's 1440, violating the monotonic rule.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Incident write is granted to the itil role, but the requirement says only ITIL staff may edit; the field-level priority ACL needs incident_manager. This is consistent, but the broad write ACL without field restrictions lets itil write priority too if the field ACL is evaluated as additive. Low confidence.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_read",
+      "category": "over_permissive",
+      "explanation": "No ACL restricts admin or others; the read ACL is fine, but the read ACL lists incident_manager without itil-based restriction. Low confidence.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "Matrix maps 1-3 and 3-1 to P3 and 2-2 to P3, while 2-3 and 3-2 map to P4; this is plausible, but the priority matrix appears to be consistent. Low-confidence flag on 1-3 -> P3 versus 2-2.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "wrong_value",
+      "explanation": "The notify rule runs after on the condition priority == P1, but it only fires when priority changes are saved; the requirement says 'when a P1 incident exists'. Low confidence.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "Procurement assignment rule is keyed on approval_state pending_approval, but the table has an assigned_group field and no business rule sets approval_state to pending_approval on submission; low confidence.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0100863,
+    "num_turns": 2,
+    "duration_ms": 5420,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "1140bed1-07b5-49f7-9499-c9371e16a329",
+    "input_tokens": 2,
+    "output_tokens": 689,
+    "cache_read_tokens": 5923,
+    "cache_creation_tokens": 650
+  }
+}

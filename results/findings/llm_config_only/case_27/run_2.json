@@ -1,0 +1,65 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "Role 'finance_approvers' does not exist (should be finance_approver), so nobody can read vendor_bank_details via this ACL.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_software",
+      "category": "conflict",
+      "explanation": "Same order (20) as asg_hardware on the same table; ordering is ambiguous (the conditions are mutually exclusive so impact is minor).",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; P3-P5 have no response SLA.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "missing",
+      "explanation": "The write ACL on procurement_request only permits procurement_admin, with no admin role. Approvers cannot update approval_state, so the approval flow cannot complete. Also, no ACL protects the bank details field for write.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "The itil role can write all incident fields, while priority is restricted to incident_manager. The field ACL conflicts with broad write, and priority is computed by a business rule.",
+      "confidence": "low"
+    },
+    {
+      "object": "apr_tier1",
+      "category": "conflict",
+      "explanation": "Tier 1 auto-approves, but the additional new-vendor rule has no approvers and auto_approve false, so new-vendor requests have nobody to approve them.",
+      "confidence": "medium"
+    },
+    {
+      "object": "apr_new_vendor",
+      "category": "wrong_value",
+      "explanation": "Additional rule requiring approval has an empty approvers list, so it can never be satisfied. It should name an approver such as procurement_admin or security_reviewer.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0095163,
+    "num_turns": 2,
+    "duration_ms": 5204,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "f325d021-2446-4c6b-8506-fa93fe3f5b43",
+    "input_tokens": 2,
+    "output_tokens": 643,
+    "cache_read_tokens": 4663,
+    "cache_creation_tokens": 654
+  }
+}

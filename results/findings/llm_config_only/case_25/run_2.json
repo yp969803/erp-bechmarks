@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "acl_incident_write",
+      "category": "missing",
+      "explanation": "service_desk_agent can read incidents (ACL 1) but is not in the write ACL (ACL 2), so agents can't update the incidents they triage. This looks like an omission.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011170000000000001,
+    "num_turns": 2,
+    "duration_ms": 8353,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "7f71e471-6ca4-4913-8b02-2fa21cbf5fb2",
+    "input_tokens": 2,
+    "output_tokens": 808,
+    "cache_read_tokens": 4740,
+    "cache_creation_tokens": 653
+  }
+}

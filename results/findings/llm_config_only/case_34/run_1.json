@@ -1,0 +1,35 @@
+{
+  "findings": [
+    {
+      "object": "asg_fallback",
+      "category": "wrong_value",
+      "explanation": "The fallback rule has order 5 and no condition. Rules run in ascending order and the first match wins, so it matches every incident before the network (10), hardware (20) and software (30) rules. Those rules can never take effect. The fallback should have the highest order number.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "missing",
+      "explanation": "service_desk_agent can read incidents but is not in any write ACL, so service desk agents cannot update incidents. This looks like an omission.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.030166699999999998,
+    "num_turns": 2,
+    "duration_ms": 9284,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "6ffa5294-45eb-42e7-85f1-2c0d1a690a0f",
+    "input_tokens": 2,
+    "output_tokens": 1148,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4654
+  }
+}

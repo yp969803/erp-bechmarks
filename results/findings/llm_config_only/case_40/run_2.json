@@ -1,0 +1,65 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier4",
+      "category": "conflict",
+      "explanation": "Tier 4 min_amount 40000 overlaps tier 3 (10000-50000), so amounts 40000-50000 match two tiers. It should start at 50000.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "missing",
+      "explanation": "The field-level ACL on vendor_bank_details lets only finance_approver read it. procurement_admin can write the record but cannot read the bank details. This looks inconsistent, though it may be intended.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2. P3-P5 have no response SLA. This may be intended.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_priority_write",
+      "category": "conflict",
+      "explanation": "Priority is computed by a business rule, but a field write ACL lets incident_manager override it manually. The computed value would be overwritten or inconsistent.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "The assignment rule for procurement_request is conditioned on approval_state pending_approval and has no fallback. Requests in other states have no assignment and the rule only fires at that state.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "The itil role can write all incident fields, including sensitive ones. service_desk_agent can read incidents but cannot write them, which looks inconsistent.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_fallback",
+      "category": "missing",
+      "explanation": "The fallback rule exists only for incident. No assignment rule covers procurement_request in non-pending states and no fallback exists for it.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.009500999999999999,
+    "num_turns": 2,
+    "duration_ms": 7218,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "9345213c-10c0-427a-820b-3833c4af964f",
+    "input_tokens": 2,
+    "output_tokens": 643,
+    "cache_read_tokens": 4670,
+    "cache_creation_tokens": 650
+  }
+}

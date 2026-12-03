@@ -1,0 +1,47 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "Role 'finance_approvers' does not exist (should be finance_approver), so nobody can read vendor bank details.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_sync_rejected",
+      "category": "wrong_value",
+      "explanation": "Rejected decisions send status 'approved' to the upstream tool; should be 'rejected'.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Incident write is granted to the broad itil role, so any ITIL user can edit incidents. This looks as intended by REQ-02, but the field-level priority ACL is only effective if the table-level write does not also let itil users change priority. Low confidence.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "conflict",
+      "explanation": "Routing applies only while approval_state is pending_approval, but the group-assignment rule may collide with the business rules and the draft state. Low-confidence note.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0071503999999999995,
+    "num_turns": 2,
+    "duration_ms": 3886,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "d3dc2618-f867-4faf-a535-5d1440b6510a",
+    "input_tokens": 2,
+    "output_tokens": 395,
+    "cache_read_tokens": 5924,
+    "cache_creation_tokens": 651
+  }
+}

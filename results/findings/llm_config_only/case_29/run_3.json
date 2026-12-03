@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier3",
+      "category": "wrong_value",
+      "explanation": "min_amount is 12000 but tier2 ends at 10000, leaving a gap 10000-12000 with no tier rule. Should be 10000.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; P3-P5 have no response SLA (possibly intended, low confidence).",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Field ACL on vendor_bank_details allows only finance_approver, while procurement_admin, who owns and writes requests, has no access to it. Likely a gap or inconsistency.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_priority_write",
+      "category": "conflict",
+      "explanation": "Priority is computed by a business rule, and the field write ACL is limited to incident_manager, while the table write ACL includes itil. The overlap and manual overrides are inconsistent with the computed priority.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "Procurement assignment only triggers when approval_state is pending_approval, so draft or other requests are never assigned. There is no fallback rule for procurement_request.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "missing",
+      "explanation": "No write ACL gives approvers a way to change approval_state, so approval cannot be recorded. Also no write ACL for the sensitive bank details field.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.008819,
+    "num_turns": 2,
+    "duration_ms": 5320,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "b08f1335-a9f4-4b9f-9368-7afdb7465ff6",
+    "input_tokens": 2,
+    "output_tokens": 574,
+    "cache_read_tokens": 4670,
+    "cache_creation_tokens": 652
+  }
+}

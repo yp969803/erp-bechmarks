@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "acl_incident_write",
+      "category": "missing",
+      "explanation": "The service_desk_agent role can read incidents but is not in the write ACL. Service desk is the fallback assignment group, so agents probably need write access. They may be unable to update the incidents assigned to them.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0268787,
+    "num_turns": 2,
+    "duration_ms": 7214,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "6869e2c8-13b6-42f2-aaa7-d1efda76b2de",
+    "input_tokens": 2,
+    "output_tokens": 818,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4657
+  }
+}

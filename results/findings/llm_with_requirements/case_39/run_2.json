@@ -1,0 +1,53 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "Role 'finance_approvers' does not exist (should be 'finance_approver'), so no one can read vendor bank details.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_sync_rejected",
+      "category": "wrong_value",
+      "explanation": "Rejected decisions are sent to the upstream tool with status 'approved'; it should be 'rejected'.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "Priority matrix is wrong: 3-2 gives P4 while 2-3 gives P3 (asymmetric). 2-3 should be P4 to match 3-2.",
+      "confidence": "medium"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Requirement says ITIL staff edit incidents. Incident_manager is fine, but acl_incident_read and write grant fine; the write ACL for role itil lets any ITIL user edit, though the priority field is protected only if field-level ACL takes precedence, which is not guaranteed.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "No SLA covers procurement request or other cases; the fulfillment SLA has priority null and applies to all requests, not only those pending approval.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.008226399999999998,
+    "num_turns": 2,
+    "duration_ms": 4528,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "9c48fadf-6222-405b-b868-e4083aebc89e",
+    "input_tokens": 2,
+    "output_tokens": 503,
+    "cache_read_tokens": 5924,
+    "cache_creation_tokens": 650
+  }
+}

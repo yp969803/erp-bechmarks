@@ -1,5 +1,12 @@
 __pycache__/
 *.pyc
-# run outputs: added after the full run completes
 results/*
 !results/pilot_cases.txt
+!results/results.md
+!results/scores.json
+!results/findings/
+!results/raw/
+results/archive_names_leak/*
+!results/archive_names_leak/findings/
+results/archive_pilot_v1/
+results/archive_pilot_v2/

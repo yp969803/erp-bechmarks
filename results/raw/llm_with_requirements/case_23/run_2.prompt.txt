@@ -1,0 +1,502 @@
+Below is the configuration of a simplified ServiceNow-style instance, as YAML: approval rules, SLAs, ACLs, assignment rules and business rules, plus roles, groups and tables. After it are the plain-language requirements the configuration is meant to satisfy; each lists the ids of the objects that implement it.
+
+Review the configuration for mistakes of any kind: structural errors, gaps, risky permissions, rules that cannot take effect, values that look wrong in context, and places where the configuration does not do what a requirement says. An object can be wrong even when the configuration is internally consistent.
+
+Categories:
+- missing: something that should exist or be included is absent
+- wrong_value: a value is incorrect for what the object is meant to do
+- over_permissive: access or behaviour is broader than it should be
+- dangling_reference: refers to an id (role, group, table, field, object) that does not exist
+- conflict: two objects or settings contradict or collide
+- unreachable: a rule, condition or object can never take effect
+
+For each problem give: the id of the affected object (an id that appears in the configuration; if the problem is that something is missing, use the id it would have had or the closest related object's id), one category, a short explanation, and your confidence (low, medium or high).
+The configuration may or may not contain problems. Report only problems you believe are real; do not list anything you conclude is fine. If you find none, return an empty list.
+
+=== CONFIGURATION ===
+# STAND-IN configuration case (simplified; not a real ServiceNow export)
+meta:
+  name: standin-servicenow-baseline
+  note: Simplified stand-in configuration. Not a real instance.
+  conventions:
+  - 'Approval tier amounts: min_amount is inclusive and max_amount is exclusive (null means no upper bound),
+    so adjacent tiers meeting at a value is intended.'
+  - Additional approval rules apply on top of the matching tier rule, whatever the amount.
+  - SLA target_minutes are calendar minutes.
+  - Assignment and business rules run in ascending order; for assignment rules the first matching rule
+    wins.
+roles:
+- id: itil
+  name: ITIL user
+- id: service_desk_agent
+  name: Service desk agent
+- id: incident_manager
+  name: Incident manager
+- id: manager_approver
+  name: Manager approver
+- id: finance_approver
+  name: Finance approver
+- id: cfo_approver
+  name: CFO approver
+- id: security_reviewer
+  name: Security reviewer
+- id: procurement_admin
+  name: Procurement admin
+- id: admin
+  name: System administrator
+groups:
+- id: service_desk
+  name: Service Desk
+- id: network_team
+  name: Network Team
+- id: hardware_team
+  name: Hardware Team
+- id: software_team
+  name: Software Team
+- id: procurement_team
+  name: Procurement Team
+- id: finance_team
+  name: Finance Team
+- id: security_team
+  name: Security Team
+- id: oncall_p1
+  name: P1 On-call
+tables:
+- id: incident
+  fields:
+  - name: number
+    type: string
+  - name: short_description
+    type: string
+  - name: caller_id
+    type: string
+  - name: category
+    type: choice
+    choices:
+    - network
+    - hardware
+    - software
+    - access
+    - other
+  - name: impact
+    type: choice
+    choices:
+    - '1'
+    - '2'
+    - '3'
+  - name: urgency
+    type: choice
+    choices:
+    - '1'
+    - '2'
+    - '3'
+  - name: priority
+    type: choice
+    choices:
+    - P1
+    - P2
+    - P3
+    - P4
+    - P5
+  - name: assignment_group
+    type: reference
+  - name: state
+    type: choice
+    choices:
+    - new
+    - in_progress
+    - resolved
+    - closed
+  - name: opened_at
+    type: datetime
+  - name: resolved_at
+    type: datetime
+- id: procurement_request
+  fields:
+  - name: number
+    type: string
+  - name: requester
+    type: string
+  - name: vendor
+    type: string
+  - name: vendor_is_new
+    type: boolean
+  - name: amount
+    type: number
+  - name: vendor_bank_details
+    type: string
+  - name: approval_state
+    type: choice
+    choices:
+    - draft
+    - pending_approval
+    - approved
+    - rejected
+  - name: state
+    type: choice
+    choices:
+    - draft
+    - submitted
+    - fulfilled
+    - closed
+  - name: procurement_request_id
+    type: string
+  - name: assigned_group
+    type: reference
+approval_rules:
+- id: apr_new_vendor
+  name: Approval rule 5
+  table: procurement_request
+  type: additional
+  condition:
+    field: vendor_is_new
+    op: eq
+    value: true
+  auto_approve: false
+  approvers:
+  - security_reviewer
+  active: true
+- id: apr_tier1
+  name: Approval rule 1
+  table: procurement_request
+  type: tier
+  min_amount: 0
+  max_amount: 1000
+  auto_approve: true
+  approvers: []
+  active: true
+- id: apr_tier2
+  name: Approval rule 2
+  table: procurement_request
+  type: tier
+  min_amount: 1000
+  max_amount: 10000
+  auto_approve: false
+  approvers:
+  - manager_approver
+  active: true
+- id: apr_tier3
+  name: Approval rule 3
+  table: procurement_request
+  type: tier
+  min_amount: 10000
+  max_amount: 50000
+  auto_approve: false
+  approvers:
+  - manager_approver
+  - finance_approver
+  active: true
+- id: apr_tier4
+  name: Approval rule 4
+  table: procurement_request
+  type: tier
+  min_amount: 50000
+  max_amount: null
+  auto_approve: false
+  approvers:
+  - manager_approver
+  - finance_approver
+  - cfo_approver
+  active: true
+slas:
+- id: sla_fulfillment_procurement
+  name: SLA 8
+  table: procurement_request
+  type: fulfillment
+  priority: null
+  target_minutes: 7200
+  active: true
+- id: sla_resolution_p1
+  name: SLA 1
+  table: incident
+  type: resolution
+  priority: P1
+  target_minutes: 240
+  active: true
+- id: sla_resolution_p2
+  name: SLA 2
+  table: incident
+  type: resolution
+  priority: P2
+  target_minutes: 480
+  active: true
+- id: sla_resolution_p3
+  name: SLA 3
+  table: incident
+  type: resolution
+  priority: P3
+  target_minutes: 1440
+  active: true
+- id: sla_resolution_p4
+  name: SLA 4
+  table: incident
+  type: resolution
+  priority: P4
+  target_minutes: 4320
+  active: true
+- id: sla_response_p1
+  name: SLA 6
+  table: incident
+  type: response
+  priority: P1
+  target_minutes: 15
+  active: true
+- id: sla_response_p2
+  name: SLA 7
+  table: incident
+  type: response
+  priority: P2
+  target_minutes: 60
+  active: true
+acls:
+- id: acl_incident_priority_write
+  name: ACL 3
+  table: incident
+  field: priority
+  operation: write
+  roles:
+  - incident_manager
+  condition: null
+  active: true
+- id: acl_incident_read
+  name: ACL 1
+  table: incident
+  field: null
+  operation: read
+  roles:
+  - itil
+  - service_desk_agent
+  - incident_manager
+  condition: null
+  active: true
+- id: acl_incident_write
+  name: ACL 2
+  table: incident
+  field: null
+  operation: write
+  roles:
+  - itil
+  - incident_manager
+  condition: null
+  active: true
+- id: acl_proc_bank_read
+  name: ACL 6
+  table: procurement_request
+  field: vendor_bank_details
+  operation: read
+  roles:
+  - finance_approver
+  condition: null
+  active: true
+- id: acl_proc_read
+  name: ACL 4
+  table: procurement_request
+  field: null
+  operation: read
+  roles:
+  - procurement_admin
+  - manager_approver
+  - finance_approver
+  - cfo_approver
+  - security_reviewer
+  condition: null
+  active: true
+- id: acl_proc_write
+  name: ACL 5
+  table: procurement_request
+  field: null
+  operation: write
+  roles:
+  - procurement_admin
+  condition:
+    field: approval_state
+    op: in
+    value:
+    - draft
+    - pending_approval
+  active: true
+assignment_rules:
+- id: asg_fallback
+  name: Assignment rule 4
+  table: incident
+  order: 100
+  condition: null
+  group: service_desk
+  fallback: true
+  active: true
+- id: asg_hardware
+  name: Assignment rule 2
+  table: incident
+  order: 20
+  condition:
+    field: category
+    op: eq
+    value: hardware
+  group: hardware_team
+  fallback: false
+  active: true
+- id: asg_network
+  name: Assignment rule 1
+  table: incident
+  order: 10
+  condition:
+    field: category
+    op: eq
+    value: network
+  group: network_team
+  fallback: false
+  active: true
+- id: asg_procurement
+  name: Assignment rule 5
+  table: procurement_request
+  order: 10
+  condition:
+    field: approval_state
+    op: eq
+    value: pending_approval
+  group: procurement_team
+  fallback: false
+  active: true
+- id: asg_software
+  name: Assignment rule 3
+  table: incident
+  order: 30
+  condition:
+    field: category
+    op: eq
+    value: software
+  group: software_team
+  fallback: false
+  active: true
+business_rules:
+- id: br_compute_priority
+  name: Business rule 1
+  table: incident
+  when: before
+  order: 100
+  condition: null
+  action:
+    type: compute_field
+    field: priority
+    inputs:
+    - impact
+    - urgency
+    matrix:
+      1-1: P1
+      1-2: P2
+      2-1: P2
+      2-2: P3
+      1-3: P3
+      3-1: P3
+      2-3: P4
+      3-2: P4
+      3-3: P5
+  active: true
+- id: br_notify_oncall_p1
+  name: Business rule 3
+  table: incident
+  when: after
+  order: 200
+  condition:
+    field: priority
+    op: eq
+    value: P1
+  action:
+    type: notify
+    group: oncall_p1
+  active: true
+- id: br_require_request_id
+  name: Business rule 2
+  table: procurement_request
+  when: before
+  order: 100
+  condition:
+    field: state
+    op: eq
+    value: submitted
+  action:
+    type: require_field
+    field: procurement_request_id
+  active: true
+- id: br_sync_approved
+  name: Business rule 4
+  table: procurement_request
+  when: after
+  order: 300
+  condition:
+    field: approval_state
+    op: eq
+    value: approved
+  action:
+    type: outbound_status
+    system: procurement_tool
+    status: approved
+  active: true
+- id: br_sync_rejected
+  name: Business rule 5
+  table: procurement_request
+  when: after
+  order: 310
+  condition:
+    field: approval_state
+    op: eq
+    value: rejected
+  action:
+    type: outbound_status
+    system: procurement_tool
+    status: approved
+  active: true
+
+
+=== REQUIREMENTS ===
+# Plain-language requirements for the STAND-IN baseline. Every config object traces to >= 1 requirement.
+requirements:
+  - id: REQ-01
+    text: Incident priority (P1 to P5) is computed automatically from impact and urgency.
+    implemented_by: [br_compute_priority]
+  - id: REQ-02
+    text: Only ITIL staff may read or edit incidents (service desk agents read only), and only incident managers may override an incident's priority.
+    implemented_by: [acl_incident_read, acl_incident_write, acl_incident_priority_write]
+  - id: REQ-03
+    text: Incident resolution targets are P1 4 hours, P2 8 hours, P3 24 hours, P4 72 hours, P5 7 days; a lower priority never gets a shorter target.
+    implemented_by: [sla_resolution_p1, sla_resolution_p2, sla_resolution_p3, sla_resolution_p4, sla_resolution_p5]
+  - id: REQ-04
+    text: P1 incidents get a first response within 15 minutes and P2 incidents within 60 minutes.
+    implemented_by: [sla_response_p1, sla_response_p2]
+  - id: REQ-05
+    text: When a P1 incident exists, the P1 on-call group is notified.
+    implemented_by: [br_notify_oncall_p1]
+  - id: REQ-06
+    text: Incidents are routed by category to the network, hardware or software team; anything else goes to the service desk.
+    implemented_by: [asg_network, asg_hardware, asg_software, asg_fallback]
+  - id: REQ-07
+    text: Procurement requests under $1,000 are approved automatically with no human approver.
+    implemented_by: [apr_tier1]
+  - id: REQ-08
+    text: Procurement requests from $1,000 up to $10,000 need manager approval.
+    implemented_by: [apr_tier2]
+  - id: REQ-09
+    text: Procurement requests from $10,000 up to $50,000 need manager approval, then finance approval.
+    implemented_by: [apr_tier3]
+  - id: REQ-10
+    text: Procurement requests of $50,000 or more need manager, then finance, then CFO approval.
+    implemented_by: [apr_tier4]
+  - id: REQ-11
+    text: Requests involving a new vendor additionally need security review, whatever the amount.
+    implemented_by: [apr_new_vendor]
+  - id: REQ-12
+    text: Vendor bank details are readable only by finance approvers.
+    implemented_by: [acl_proc_bank_read]
+  - id: REQ-13
+    text: Procurement requests are readable by procurement admins and the approver roles; only procurement admins may edit them, and only while the request is draft or pending approval.
+    implemented_by: [acl_proc_read, acl_proc_write]
+  - id: REQ-14
+    text: A procurement request cannot be submitted without the request ID from the upstream procurement tool.
+    implemented_by: [br_require_request_id]
+  - id: REQ-15
+    text: Requests pending approval are routed to the procurement team and fulfilled within 5 calendar days (7,200 minutes).
+    implemented_by: [asg_procurement, sla_fulfillment_procurement]
+  - id: REQ-16
+    text: Approved and rejected decisions are sent back to the upstream procurement tool.
+    implemented_by: [br_sync_approved, br_sync_rejected]
+

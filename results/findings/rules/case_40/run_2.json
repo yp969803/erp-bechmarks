@@ -1,0 +1,17 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier3",
+      "category": "conflict",
+      "explanation": "Overlap: 'apr_tier3' reaches 50000 but 'apr_tier4' starts at 40000.",
+      "confidence": "high"
+    },
+    {
+      "object": "apr_tier4",
+      "category": "conflict",
+      "explanation": "Overlap: 'apr_tier3' reaches 50000 but 'apr_tier4' starts at 40000.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false
+}

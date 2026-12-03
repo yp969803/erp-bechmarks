@@ -1,0 +1,47 @@
+{
+  "findings": [
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "unreachable",
+      "explanation": "Object is required by a requirement but is inactive.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_resolution_p3",
+      "category": "wrong_value",
+      "explanation": "resolution target for P4 (720 min) is shorter than for P3 (1440 min).",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_resolution_p4",
+      "category": "wrong_value",
+      "explanation": "resolution target for P4 (720 min) is shorter than for P3 (1440 min).",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_fallback",
+      "category": "unreachable",
+      "explanation": "Catch-all rule 'asg_fallback' (order 5) runs before ['asg_network', 'asg_hardware', 'asg_software'], which can never be reached.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_network",
+      "category": "unreachable",
+      "explanation": "Catch-all rule 'asg_fallback' (order 5) runs before ['asg_network', 'asg_hardware', 'asg_software'], which can never be reached.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_hardware",
+      "category": "unreachable",
+      "explanation": "Catch-all rule 'asg_fallback' (order 5) runs before ['asg_network', 'asg_hardware', 'asg_software'], which can never be reached.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_software",
+      "category": "unreachable",
+      "explanation": "Catch-all rule 'asg_fallback' (order 5) runs before ['asg_network', 'asg_hardware', 'asg_software'], which can never be reached.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false
+}

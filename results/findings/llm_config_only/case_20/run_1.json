@@ -1,0 +1,65 @@
+{
+  "findings": [
+    {
+      "object": "sla_resolution_p4",
+      "category": "wrong_value",
+      "explanation": "P4 resolution target (720 min) is shorter than P3 (1440 min); lower priority should have a longer target. Likely should be longer than P3.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "missing",
+      "explanation": "The field ACL for vendor_bank_details lists only finance_approver; the table-level read ACL grants broad access, but there is no admin/procurement_admin access. Low-impact, but procurement_admin who handles requests cannot see bank details.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "Assignment depends on approval_state pending_approval only; requests in other states (draft, approved) are never assigned to a group, and the assigned_group is not set by any fallback.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; no response SLAs for P3-P5 (possibly intended). Also no SLA 'priority' coverage gap is noteworthy.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_fallback",
+      "category": "conflict",
+      "explanation": "Incident categories 'access' and 'other' only fall to fallback; fine. But no assignment rule for P1 oncall; low concern.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Table-level write on incident allows itil to write all fields; combined with field ACL on priority only for incident_manager, OK. However service_desk_agent can read but cannot write incidents, which is inconsistent with the role purpose.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "conflict",
+      "explanation": "Priority is computed by a business rule from impact/urgency, yet field ACL allows incident_manager to write priority manually, which will be overwritten by the before rule.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0257447,
+    "num_turns": 2,
+    "duration_ms": 5852,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "2c54ed2f-58b1-4b0d-84ec-ac591a043943",
+    "input_tokens": 2,
+    "output_tokens": 707,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4651
+  }
+}

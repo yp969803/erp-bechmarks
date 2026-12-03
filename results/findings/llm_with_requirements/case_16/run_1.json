@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "asg_network",
+      "category": "wrong_value",
+      "explanation": "The condition tests category eq 'networking', but the incident category choice is 'network'. The rule can never match, so network incidents fall through to the service desk fallback instead of the Network Team.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.031234699999999997,
+    "num_turns": 2,
+    "duration_ms": 10613,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "b3f7a8bd-285d-4fe9-922b-4d6413467a11",
+    "input_tokens": 2,
+    "output_tokens": 752,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5911
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "findings": [
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "The priority matrix maps impact 1 / urgency 1 to P2, and no cell produces P1. P1 can never be computed, which contradicts REQ-01, where priority runs from P1 to P5. 1-1 should be P1.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "unreachable",
+      "explanation": "The rule fires only when priority is P1, but the compute matrix never yields P1. The on-call notification therefore cannot trigger unless priority is set by hand.",
+      "confidence": "medium"
+    },
+    {
+      "object": "sla_resolution_p1",
+      "category": "unreachable",
+      "explanation": "The P1 resolution SLA and the P1 response SLA (sla_response_p1) apply only to P1 incidents. The compute matrix never produces P1, so these SLAs would not normally attach.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0124444,
+    "num_turns": 2,
+    "duration_ms": 7317,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "e1cb5add-0097-4cf3-a3b7-f0d0b07f3994",
+    "input_tokens": 2,
+    "output_tokens": 922,
+    "cache_read_tokens": 5924,
+    "cache_creation_tokens": 657
+  }
+}

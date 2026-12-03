@@ -1,0 +1,17 @@
+{
+  "findings": [
+    {
+      "object": "asg_hardware",
+      "category": "conflict",
+      "explanation": "Assignment rules ['asg_hardware', 'asg_software'] on 'incident' share order 20; first match is ambiguous.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_software",
+      "category": "conflict",
+      "explanation": "Assignment rules ['asg_hardware', 'asg_software'] on 'incident' share order 20; first match is ambiguous.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false
+}

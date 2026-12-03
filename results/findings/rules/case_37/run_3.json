@@ -1,0 +1,11 @@
+{
+  "findings": [
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "unreachable",
+      "explanation": "Object is required by a requirement but is inactive.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false
+}

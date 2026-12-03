@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2. Resolution SLAs exist for P1 to P5, so P3 to P5 incidents have no response SLA. This may be intentional.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012290100000000002,
+    "num_turns": 2,
+    "duration_ms": 7967,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "af9db48b-090d-4dd0-b18a-5228fd0f62b8",
+    "input_tokens": 2,
+    "output_tokens": 921,
+    "cache_read_tokens": 4641,
+    "cache_creation_tokens": 653
+  }
+}

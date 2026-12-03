@@ -1,0 +1,35 @@
+{
+  "findings": [
+    {
+      "object": "apr_new_vendor",
+      "category": "missing",
+      "explanation": "The additional rule for new vendors has no approvers and auto_approve is false. It adds no approval step, so a request could stall or the check has no effect. It probably should name security_reviewer or procurement_admin.",
+      "confidence": "medium"
+    },
+    {
+      "object": "asg_software",
+      "category": "missing",
+      "explanation": "Incident assignment rules cover only network, hardware and software. Incidents in the access and other categories match no rule, and there is no fallback rule. The service_desk group is never used as a fallback.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0273767,
+    "num_turns": 2,
+    "duration_ms": 8008,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "dfc29561-76f5-4918-8881-1aab51eb288d",
+    "input_tokens": 2,
+    "output_tokens": 919,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4529
+  }
+}

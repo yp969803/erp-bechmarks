@@ -1,0 +1,53 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier4",
+      "category": "wrong_value",
+      "explanation": "min_amount is 40000, but the requirement says $50,000 or more. This overlaps tier3 (10000\u201350000) for 40000\u201350000. Requests in that range match both tiers, and the CFO is added too early.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_resolution_p5",
+      "category": "missing",
+      "explanation": "REQ-03 requires a P5 resolution SLA of 7 days (10080 minutes), but none is defined. The requirement also lists sla_resolution_p5 as an implementing object.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "The itil role can write incidents. REQ-02 says only ITIL staff may edit, which is consistent with this. But acl_incident_read lists service_desk_agent, who is not itil, so the read and write scopes differ and the write ACL needs checking. This is a low-confidence note.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_hardware",
+      "category": "conflict",
+      "explanation": "asg_hardware and asg_software share order 20. Their conditions are mutually exclusive, so the outcome is unaffected, but the duplicate order is ambiguous.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "acl_proc_bank_read limits vendor_bank_details to finance_approver. The table-level read ACL gives other roles access to the record, and the field ACL may not override it. Admin has no access to either, so check how the two ACLs combine.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.009018600000000002,
+    "num_turns": 2,
+    "duration_ms": 5699,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "b45033fd-99bc-4961-8aa8-acedff8e4b35",
+    "input_tokens": 2,
+    "output_tokens": 582,
+    "cache_read_tokens": 5866,
+    "cache_creation_tokens": 652
+  }
+}

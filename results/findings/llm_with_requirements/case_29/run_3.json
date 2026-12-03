@@ -1,0 +1,47 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier3",
+      "category": "wrong_value",
+      "explanation": "min_amount is 12000, but the requirement says tier 3 starts at $10,000. Requests from 10,000 to 12,000 match no tier, so they get no base approval rule.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "The itil role can write incidents, and the incident_manager role can too. This is arguably per the requirement. However, acl_incident_priority_write only applies to priority, and the table-level write ACL lets itil users edit priority if the ACLs are evaluated as OR. This weakens the manager-only priority override.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "The requirement only covers P1 and P2 response SLAs, so this is fine. No action needed.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "The priority matrix gives 1-3 and 3-1 as P3 but 2-2 as P3 as well, and 2-3 and 3-2 as P4. That is consistent. However, nothing marks which priorities the manager override may keep, so a manual override of priority would be overwritten on every save by the before rule with no condition.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0080544,
+    "num_turns": 2,
+    "duration_ms": 4628,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "ef8f4ebf-acd5-4abf-a8fa-3937ca77513b",
+    "input_tokens": 2,
+    "output_tokens": 483,
+    "cache_read_tokens": 5924,
+    "cache_creation_tokens": 657
+  }
+}

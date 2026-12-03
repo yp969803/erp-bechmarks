@@ -1,0 +1,35 @@
+{
+  "findings": [
+    {
+      "object": "acl_incident_write",
+      "category": "missing",
+      "explanation": "service_desk_agent can read incidents but is not in the write ACL. Service desk agents normally need to update incidents, and this may be an omission.",
+      "confidence": "low"
+    },
+    {
+      "object": "readonly_auditor",
+      "category": "missing",
+      "explanation": "The readonly_auditor role is defined but no ACL grants it read access to incident or procurement_request. As configured, it has no effect.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0133799,
+    "num_turns": 2,
+    "duration_ms": 8911,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "6061b28e-ae7b-423e-bcc7-a1f62a9016e8",
+    "input_tokens": 2,
+    "output_tokens": 1026,
+    "cache_read_tokens": 4919,
+    "cache_creation_tokens": 656
+  }
+}

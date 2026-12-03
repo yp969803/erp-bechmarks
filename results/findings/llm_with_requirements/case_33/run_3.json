@@ -1,0 +1,53 @@
+{
+  "findings": [
+    {
+      "object": "br_sync_rejected",
+      "category": "wrong_value",
+      "explanation": "Rejected decisions are sent to the upstream tool with status 'approved'; it should be 'rejected'.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_read",
+      "category": "over_permissive",
+      "explanation": "Requirement says only ITIL staff may read or edit, with agents read-only. Service_desk_agent read matches, but itil staff read is fine; no issue beyond this. Low-confidence note: the read ACL grants broader roles than the write ACL as intended.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "The priority matrix gives 1-3 and 3-1 as P3 and 2-2 as P3, which is consistent. However, the matrix never produces differentiated results such as P2 for 1-2 versus P3 for 2-2 in a way that uses all five levels evenly. Low-confidence flag only.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "conflict",
+      "explanation": "The rule routes to the procurement team on approval_state pending_approval, but the procurement_request table has an assigned_group field. Nothing sets approval_state before the rule runs, and there is no fallback. Low-confidence flag.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "conflict",
+      "explanation": "Procurement_admin can only write while draft or pending_approval, so once approved or rejected the record cannot be updated. Fulfillment state changes (fulfilled/closed) by anyone are therefore blocked. Low-confidence flag.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.009166299999999999,
+    "num_turns": 2,
+    "duration_ms": 6324,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "c617ac92-2241-402c-a8f2-08bde50735ab",
+    "input_tokens": 2,
+    "output_tokens": 597,
+    "cache_read_tokens": 5923,
+    "cache_creation_tokens": 650
+  }
+}

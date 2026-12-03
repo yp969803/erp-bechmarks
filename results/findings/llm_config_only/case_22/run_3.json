@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "The ACL lists the role 'finance_approvers', but the defined role is 'finance_approver'. No one matches the ACL, so the vendor_bank_details field is unreadable to its intended audience. It may also fall back to behaviour that isn't intended.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0116091,
+    "num_turns": 2,
+    "duration_ms": 8210,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "d89c1bb5-5a4a-4b12-a64e-97ba6ac48226",
+    "input_tokens": 2,
+    "output_tokens": 851,
+    "cache_read_tokens": 4671,
+    "cache_creation_tokens": 657
+  }
+}

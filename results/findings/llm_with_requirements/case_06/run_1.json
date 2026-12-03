@@ -1,0 +1,53 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier4",
+      "category": "wrong_value",
+      "explanation": "min_amount is 40000 but the requirement says $50,000 or more. It overlaps tier3 (10000-50000) for 40000-50000, so those requests also get CFO approval.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_network",
+      "category": "wrong_value",
+      "explanation": "The condition value 'networking' is not a valid category choice (the choice is 'network'). The rule never matches, so network incidents fall through to the service desk.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_sync_rejected",
+      "category": "wrong_value",
+      "explanation": "The outbound status is 'approved' for a rejected decision. It should be 'rejected'.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "The field ACL allows only finance_approver, which matches the requirement. However, the table-level read ACL gives other roles (including admin-less roles) read access, and admin is not listed anywhere. This is likely fine, so confidence is low.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_resolution_p1",
+      "category": "missing",
+      "explanation": "The incident priority matrix is incomplete in its use of SLAs. Response SLAs exist only for P1 and P2, which matches the requirement, so there is no gap here. Reported with low confidence.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.028764699999999997,
+    "num_turns": 2,
+    "duration_ms": 5259,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "5c68ec1e-54c8-4dc6-ac4a-80c7b53aae74",
+    "input_tokens": 2,
+    "output_tokens": 505,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5911
+  }
+}

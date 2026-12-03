@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "object": "asg_network",
+      "category": "wrong_value",
+      "explanation": "Condition value 'networking' is not a valid category choice (should be 'network'), so network incidents never match and fall through to the service desk.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_response_p1",
+      "category": "wrong_value",
+      "explanation": "P1 response target is 45 minutes; requirement says 15 minutes.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Write ACL on incident has no field restriction and includes itil; combined with the priority ACL, itil users can write priority through the table-level write ACL, so the priority override restriction to incident managers is not enforced.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "conflict",
+      "explanation": "Write ACL allows editing only while draft/pending_approval, but the business rules/process require state changes after approval; low confidence. Also the write condition does not prevent editing vendor_bank_details by non-finance roles.",
+      "confidence": "low"
+    },
+    {
+      "object": "apr_new_vendor",
+      "category": "missing",
+      "explanation": "The new vendor rule is fine, but no SLA or rule covers 'draft' routing; low-confidence note: asg_procurement order/condition OK. Approval ordering (manager then finance) is inconsistent: apr_tier3 lists finance_approver before manager_approver, contradicting the required manager-then-finance order.",
+      "confidence": "medium"
+    },
+    {
+      "object": "apr_tier3",
+      "category": "wrong_value",
+      "explanation": "Approver order lists finance_approver before manager_approver; requirement is manager first, then finance.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0093145,
+    "num_turns": 2,
+    "duration_ms": 7190,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "a2ddb486-5b85-499a-a143-479ddc391506",
+    "input_tokens": 2,
+    "output_tokens": 613,
+    "cache_read_tokens": 5925,
+    "cache_creation_tokens": 647
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "findings": [
+    {
+      "object": "asg_software",
+      "category": "missing",
+      "explanation": "Incident assignment rules cover only network, hardware and software. Incidents in the 'access' and 'other' categories match no rule, and no fallback rule routes them to service_desk. They would stay unassigned.",
+      "confidence": "medium"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "missing",
+      "explanation": "service_desk_agent can read incidents (acl_incident_read) but is not in any write ACL. The service desk agents would not be able to update the incidents they triage.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2. Incidents at P3, P4 and P5 have resolution SLAs but no response SLA.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012610999999999999,
+    "num_turns": 2,
+    "duration_ms": 8279,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "9c528d2c-fafc-4072-a691-f063647953c6",
+    "input_tokens": 2,
+    "output_tokens": 955,
+    "cache_read_tokens": 4610,
+    "cache_creation_tokens": 649
+  }
+}

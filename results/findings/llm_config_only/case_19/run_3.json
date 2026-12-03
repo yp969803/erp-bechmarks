@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "apr_new_vendor",
+      "category": "wrong_value",
+      "explanation": "The additional security-review rule is meant for new vendors. Its condition is vendor_is_new eq false, so it fires for existing vendors and skips new ones. The value should be true.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011529000000000001,
+    "num_turns": 2,
+    "duration_ms": 7708,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "6c245381-2bf1-4791-bc63-df4183d6b8eb",
+    "input_tokens": 2,
+    "output_tokens": 845,
+    "cache_read_tokens": 4670,
+    "cache_creation_tokens": 652
+  }
+}

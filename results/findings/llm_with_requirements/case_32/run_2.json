@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier4",
+      "category": "missing",
+      "explanation": "REQ-10 requires manager, then finance, then CFO approval for requests of $50,000 or more. The approvers list has only manager_approver and finance_approver. cfo_approver is missing.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0095815,
+    "num_turns": 2,
+    "duration_ms": 5783,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "bce0b11d-a1de-4596-9a11-b798600ec27b",
+    "input_tokens": 2,
+    "output_tokens": 639,
+    "cache_read_tokens": 5915,
+    "cache_creation_tokens": 649
+  }
+}

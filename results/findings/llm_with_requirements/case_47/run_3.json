@@ -1,0 +1,53 @@
+{
+  "findings": [
+    {
+      "object": "asg_fallback",
+      "category": "missing",
+      "explanation": "REQ-06 requires a fallback rule routing other incident categories (access/other) to the service desk, but no asg_fallback rule exists. Those incidents are never assigned.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "The field-level ACL on vendor_bank_details only allows finance_approver, but the table-level read ACL gives procurement_admin and other roles read on the whole record. Depending on how the ACLs combine, the bank details may be exposed to those roles. Admin/other role access is not clearly restricted.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "REQ-02 says only ITIL staff may edit incidents. The ACL grants write to itil and incident_manager, which is consistent. However acl_incident_priority_write allows incident_manager to write priority while br_compute_priority recomputes priority on every before-write (no condition), so manual overrides are overwritten.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "conflict",
+      "explanation": "The business rule has no condition and always overwrites priority, which negates the incident manager's priority override permitted by acl_incident_priority_write (REQ-02).",
+      "confidence": "medium"
+    },
+    {
+      "object": "acl_incident_read",
+      "category": "wrong_value",
+      "explanation": "REQ-02 says only ITIL staff may read or edit incidents, and service desk agents are read only. The read ACL is consistent with this, but service_desk_agent has no write, and the incident manager role is not an ITIL user role. Low-confidence note.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0093984,
+    "num_turns": 2,
+    "duration_ms": 7402,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "a396b828-e7c3-43e1-af44-5b724e514df2",
+    "input_tokens": 2,
+    "output_tokens": 620,
+    "cache_read_tokens": 5864,
+    "cache_creation_tokens": 652
+  }
+}

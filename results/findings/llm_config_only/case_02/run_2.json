@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "sla_resolution_p4",
+      "category": "missing",
+      "explanation": "Incident priority P5 can be computed by br_compute_priority (3-3), but no SLA covers P5. Response SLAs also exist only for P1 and P2. Those gaps may be intentional, so this is a weak finding.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0117192,
+    "num_turns": 2,
+    "duration_ms": 7997,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "89cd1070-4e9d-4fd2-b6e7-0f7b92c376d0",
+    "input_tokens": 2,
+    "output_tokens": 863,
+    "cache_read_tokens": 4612,
+    "cache_creation_tokens": 656
+  }
+}

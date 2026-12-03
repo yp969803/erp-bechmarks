@@ -1,0 +1,35 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier1",
+      "category": "wrong_value",
+      "explanation": "REQ-07 says only requests under $1,000 are auto-approved. This tier has max_amount 5000, so requests of $1,000 to $4,999 are auto-approved with no human approver.",
+      "confidence": "high"
+    },
+    {
+      "object": "apr_tier2",
+      "category": "wrong_value",
+      "explanation": "REQ-08 says manager approval starts at $1,000. This tier has min_amount 5000, so requests from $1,000 to $5,000 do not get manager approval.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012600400000000001,
+    "num_turns": 2,
+    "duration_ms": 7438,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "8d828480-7af5-4d7f-ad53-35a3d2f64c86",
+    "input_tokens": 2,
+    "output_tokens": 940,
+    "cache_read_tokens": 5924,
+    "cache_creation_tokens": 651
+  }
+}

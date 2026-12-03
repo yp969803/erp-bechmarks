@@ -1,0 +1,22 @@
+{
+  "findings": [],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.010965,
+    "num_turns": 2,
+    "duration_ms": 8508,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "e12a1110-1dad-40f2-8e33-f0e8142312c6",
+    "input_tokens": 2,
+    "output_tokens": 791,
+    "cache_read_tokens": 4670,
+    "cache_creation_tokens": 646
+  }
+}

@@ -133,7 +133,7 @@ tables:
     type: reference
 approval_rules:
 - id: apr_new_vendor
-  name: Security review for new vendors (migrated)
+  name: Approval rule 5 (migrated)
   table: procurement_request
   type: additional
   condition:
@@ -145,7 +145,7 @@ approval_rules:
   - security_reviewer
   active: true
 - id: apr_tier1
-  name: Auto-approve up to 1000 (migrated)
+  name: Approval rule 1 (migrated)
   table: procurement_request
   type: tier
   min_amount: 0
@@ -154,7 +154,7 @@ approval_rules:
   approvers: []
   active: true
 - id: apr_tier2
-  name: Manager approval up to 10000 (migrated)
+  name: Approval rule 2 (migrated)
   table: procurement_request
   type: tier
   min_amount: 1000
@@ -164,7 +164,7 @@ approval_rules:
   - manager_approver
   active: true
 - id: apr_tier3
-  name: Manager then finance up to 50000 (migrated)
+  name: Approval rule 3 (migrated)
   table: procurement_request
   type: tier
   min_amount: 10000
@@ -175,7 +175,7 @@ approval_rules:
   - finance_approver
   active: true
 - id: apr_tier4
-  name: Manager, finance and CFO above 50000 (migrated)
+  name: Approval rule 4 (migrated)
   table: procurement_request
   type: tier
   min_amount: 50000
@@ -188,56 +188,56 @@ approval_rules:
   active: true
 slas:
 - id: sla_fulfillment_procurement
-  name: Fulfil procurement request in 5 days (migrated)
+  name: SLA 8 (migrated)
   table: procurement_request
   type: fulfillment
   priority: null
   target_minutes: 7200
   active: true
 - id: sla_resolution_p1
-  name: Resolve P1 in 4h (migrated)
+  name: SLA 1 (migrated)
   table: incident
   type: resolution
   priority: P1
   target_minutes: 240
   active: true
 - id: sla_resolution_p2
-  name: Resolve P2 in 8h (migrated)
+  name: SLA 2 (migrated)
   table: incident
   type: resolution
   priority: P2
   target_minutes: 480
   active: true
 - id: sla_resolution_p3
-  name: Resolve P3 in 24h (migrated)
+  name: SLA 3 (migrated)
   table: incident
   type: resolution
   priority: P3
   target_minutes: 1440
   active: true
 - id: sla_resolution_p4
-  name: Resolve P4 in 72h (migrated)
+  name: SLA 4 (migrated)
   table: incident
   type: resolution
   priority: P4
   target_minutes: 4320
   active: true
 - id: sla_resolution_p5
-  name: Resolve P5 in 7d (migrated)
+  name: SLA 5 (migrated)
   table: incident
   type: resolution
   priority: P5
   target_minutes: 10080
   active: true
 - id: sla_response_p1
-  name: Respond to P1 in 15m (migrated)
+  name: SLA 6 (migrated)
   table: incident
   type: response
   priority: P1
   target_minutes: 15
   active: true
 - id: sla_response_p2
-  name: Respond to P2 in 60m (migrated)
+  name: SLA 7 (migrated)
   table: incident
   type: response
   priority: P2
@@ -245,7 +245,7 @@ slas:
   active: true
 acls:
 - id: acl_incident_priority_write
-  name: Override incident priority (migrated)
+  name: ACL 3 (migrated)
   table: incident
   field: priority
   operation: write
@@ -254,7 +254,7 @@ acls:
   condition: null
   active: true
 - id: acl_incident_read
-  name: Read incidents (migrated)
+  name: ACL 1 (migrated)
   table: incident
   field: null
   operation: read
@@ -265,7 +265,7 @@ acls:
   condition: null
   active: true
 - id: acl_incident_write
-  name: Write incidents (migrated)
+  name: ACL 2 (migrated)
   table: incident
   field: null
   operation: write
@@ -275,7 +275,7 @@ acls:
   condition: null
   active: true
 - id: acl_proc_bank_read
-  name: Read vendor bank details (migrated)
+  name: ACL 6 (migrated)
   table: procurement_request
   field: vendor_bank_details
   operation: read
@@ -284,7 +284,7 @@ acls:
   condition: null
   active: true
 - id: acl_proc_read
-  name: Read procurement requests (migrated)
+  name: ACL 4 (migrated)
   table: procurement_request
   field: null
   operation: read
@@ -297,7 +297,7 @@ acls:
   condition: null
   active: true
 - id: acl_proc_write
-  name: Edit procurement requests while open (migrated)
+  name: ACL 5 (migrated)
   table: procurement_request
   field: null
   operation: write
@@ -312,7 +312,7 @@ acls:
   active: true
 assignment_rules:
 - id: asg_fallback
-  name: Everything else to service desk (migrated)
+  name: Assignment rule 4 (migrated)
   table: incident
   order: 500
   condition: null
@@ -320,7 +320,7 @@ assignment_rules:
   fallback: true
   active: true
 - id: asg_hardware
-  name: Hardware incidents (migrated)
+  name: Assignment rule 2 (migrated)
   table: incident
   order: 100
   condition:
@@ -331,7 +331,7 @@ assignment_rules:
   fallback: false
   active: true
 - id: asg_network
-  name: Network incidents (migrated)
+  name: Assignment rule 1 (migrated)
   table: incident
   order: 50
   condition:
@@ -342,7 +342,7 @@ assignment_rules:
   fallback: false
   active: true
 - id: asg_procurement
-  name: Pending procurement approvals (migrated)
+  name: Assignment rule 5 (migrated)
   table: procurement_request
   order: 50
   condition:
@@ -353,7 +353,7 @@ assignment_rules:
   fallback: false
   active: true
 - id: asg_software
-  name: Software incidents (migrated)
+  name: Assignment rule 3 (migrated)
   table: incident
   order: 150
   condition:
@@ -365,7 +365,7 @@ assignment_rules:
   active: true
 business_rules:
 - id: br_compute_priority
-  name: Compute priority from impact and urgency (migrated)
+  name: Business rule 1 (migrated)
   table: incident
   when: before
   order: 500
@@ -388,7 +388,7 @@ business_rules:
       3-3: P5
   active: true
 - id: br_notify_oncall_p1
-  name: Notify on-call for P1 incidents (migrated)
+  name: Business rule 3 (migrated)
   table: incident
   when: after
   order: 1000
@@ -401,7 +401,7 @@ business_rules:
     group: oncall_p1
   active: true
 - id: br_require_request_id
-  name: Require procurement tool request ID on submit (migrated)
+  name: Business rule 2 (migrated)
   table: procurement_request
   when: before
   order: 500
@@ -414,7 +414,7 @@ business_rules:
     field: procurement_request_id
   active: true
 - id: br_sync_approved
-  name: Send approved status to procurement tool (migrated)
+  name: Business rule 4 (migrated)
   table: procurement_request
   when: after
   order: 1500
@@ -428,7 +428,7 @@ business_rules:
     status: approved
   active: true
 - id: br_sync_rejected
-  name: Send rejected status to procurement tool (migrated)
+  name: Business rule 5 (migrated)
   table: procurement_request
   when: after
   order: 1550

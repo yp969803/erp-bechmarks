@@ -1,0 +1,53 @@
+{
+  "findings": [
+    {
+      "object": "sla_resolution_p5",
+      "category": "missing",
+      "explanation": "REQ-03 requires a P5 resolution SLA (7 days = 10080 minutes), but no such SLA exists in the configuration.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_sync_rejected",
+      "category": "wrong_value",
+      "explanation": "Rejected requests send outbound status 'approved' to the upstream tool; it should be 'rejected'.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "conflict",
+      "explanation": "REQ-02 limits ITIL staff to read/edit, and incident_manager is allowed; but acl_incident_write on the whole table lets any itil user edit the priority field, while the field-level ACL is meant to restrict priority override to incident managers. Field ACL may be superseded by the table-level write ACL, so non-managers can override priority.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Bank details field is restricted to finance_approver, but the table-level read ACL grants broad read to other roles; depending on evaluation semantics, the field may be readable by others. Also, procurement table has no field-level restriction, so bank details exposure is possible.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "conflict",
+      "explanation": "Procurement assignment rule has a group but the table's field is 'assigned_group'; no fallback. Low-risk, but the rule's order/condition looks consistent; the main concern is the rule only matching pending_approval.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0291887,
+    "num_turns": 2,
+    "duration_ms": 5191,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "1f29ba71-bfc3-46c9-9437-b0f5cf39b154",
+    "input_tokens": 2,
+    "output_tokens": 571,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5852
+  }
+}

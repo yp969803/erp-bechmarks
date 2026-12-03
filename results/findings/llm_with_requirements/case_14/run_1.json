@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "object": "sla_resolution_p4",
+      "category": "wrong_value",
+      "explanation": "P4 resolution target is 720 minutes (12h); requirement is 72 hours (4320 min). It is also shorter than P3 (1440), violating the rule that lower priority never gets a shorter target.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "wrong_value",
+      "explanation": "Rule is inactive, so the P1 on-call group is never notified despite REQ-05.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Incident write ACL has no field restriction, so itil role can write priority field; priority ACL only adds a field-level rule, and the broad write may allow non-managers to override priority (ACL 3 is not restrictive if table-level write grants access).",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_read",
+      "category": "over_permissive",
+      "explanation": "Requirement says only ITIL staff may read; service_desk_agent is explicitly allowed read only, so this is consistent. However incident_manager and others fine; no issue beyond this note.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "missing",
+      "explanation": "The priority matrix is fine, but no business rule exists to run it only where priority isn't overridden by managers; overrides will be recomputed and overwritten on every save.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "Assignment rule uses table procurement_request with field assigned_group, but there is no fallback; also it routes only pending_approval requests, which is intended. Low confidence minor concern.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0298087,
+    "num_turns": 2,
+    "duration_ms": 6510,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "d65494ad-f61f-4845-8004-644031de2dab",
+    "input_tokens": 2,
+    "output_tokens": 613,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5902
+  }
+}

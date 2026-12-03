@@ -1,0 +1,77 @@
+{
+  "findings": [
+    {
+      "object": "apr_new_vendor",
+      "category": "wrong_value",
+      "explanation": "Additional security review rule for new vendors has condition vendor_is_new eq false, so it triggers for existing vendors and never for new ones. It should be true.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_resolution_p4",
+      "category": "wrong_value",
+      "explanation": "P4 resolution target (720 min) is shorter than P3 (1440 min); lower priority should have a longer target. Likely 2880 or similar.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_fallback",
+      "category": "unreachable",
+      "explanation": "Fallback rule with no condition has order 5, lower than the specific rules, so as first-match-wins it always matches first and the network/hardware/software rules never run. It should have the highest order number.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_network",
+      "category": "unreachable",
+      "explanation": "Shadowed by the unconditional fallback rule at order 5, which runs first.",
+      "confidence": "medium"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "wrong_value",
+      "explanation": "The P1 on-call notification rule is inactive, so P1 incidents never notify the on-call group.",
+      "confidence": "medium"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; P3-P5 have none. Also the procurement SLA has no priority, which is fine. Gap in response SLA coverage is possible but lower certainty.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Field-level ACL for vendor_bank_details restricts to finance_approver only, while the table read ACL grants wider roles. Procurement_admin, who owns requests, cannot see bank details. Possibly intended, but the roles may be inconsistent.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_priority_write",
+      "category": "conflict",
+      "explanation": "Priority is computed by business rule from impact/urgency, and the table write ACL lets itil write the field; field ACL restricts to incident_manager only, so itil users with table write can't change priority; the computed priority may be overwritten. Low-confidence inconsistency.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "Assignment for procurement_request triggers only when approval_state is pending_approval, so requests in other states (e.g. draft, submitted) get no group; no fallback exists for the table.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0275307,
+    "num_turns": 2,
+    "duration_ms": 6871,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "7bb75b56-0164-47d7-a760-6c651713c2c6",
+    "input_tokens": 2,
+    "output_tokens": 884,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4655
+  }
+}

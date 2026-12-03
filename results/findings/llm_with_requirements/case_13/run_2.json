@@ -1,0 +1,35 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier3",
+      "category": "wrong_value",
+      "explanation": "REQ-09 says the manager+finance tier covers $10,000 up to $50,000, but max_amount is 500000. Requests of $50,000 to $500,000 therefore never get CFO approval.",
+      "confidence": "high"
+    },
+    {
+      "object": "apr_tier4",
+      "category": "wrong_value",
+      "explanation": "REQ-10 says the CFO tier starts at $50,000, but min_amount is 500000. This matches the wrong tier 3 upper bound and leaves the CFO tier too high.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0116404,
+    "num_turns": 2,
+    "duration_ms": 6538,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "758c187e-0cfb-43ed-9a55-959d6e92c3ae",
+    "input_tokens": 2,
+    "output_tokens": 844,
+    "cache_read_tokens": 5924,
+    "cache_creation_tokens": 651
+  }
+}

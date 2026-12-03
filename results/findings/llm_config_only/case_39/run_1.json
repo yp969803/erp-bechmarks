@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "Role 'finance_approvers' does not exist (the role is 'finance_approver'), so the bank details field ACL grants no one access.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_sync_rejected",
+      "category": "wrong_value",
+      "explanation": "Rule fires on rejected approval_state but sends outbound status 'approved'; should be 'rejected'.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_response_p3",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; there is no response SLA for P3\u2013P5 (low confidence this is intended).",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_fallback",
+      "category": "conflict",
+      "explanation": "Incident categories 'access' and 'other' have no specific rule and only hit the fallback; fine, but no rule for procurement fallback: procurement requests not pending_approval get no assigned group.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_priority_write",
+      "category": "conflict",
+      "explanation": "Priority is computed by a business rule, and the field write ACL allows only incident_manager, while the table write ACL allows itil; priority field restriction is fine but itil users editing impact/urgency effectively control priority. Low confidence.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "over_permissive",
+      "explanation": "Write ACL for procurement_request allows procurement_admin to edit when pending_approval, letting the requester-side admin alter the amount during approval; also no write access for approvers or admin role. Low confidence.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.024578700000000002,
+    "num_turns": 2,
+    "duration_ms": 5007,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "c579c3fa-3672-4167-87be-e625ed58b842",
+    "input_tokens": 2,
+    "output_tokens": 590,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4652
+  }
+}

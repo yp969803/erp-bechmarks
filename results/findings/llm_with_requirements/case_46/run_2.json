@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "apr_new_vendor",
+      "category": "missing",
+      "explanation": "REQ-11 says new-vendor requests need security review on top of the tier approval. This additional rule has an empty approvers list and auto_approve false, so it names no approver. The security_reviewer role is never assigned, so no security review takes place.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0105696,
+    "num_turns": 2,
+    "duration_ms": 6667,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "9b9abdf6-7a76-43b7-8067-6effd7122f0c",
+    "input_tokens": 2,
+    "output_tokens": 737,
+    "cache_read_tokens": 5916,
+    "cache_creation_tokens": 651
+  }
+}

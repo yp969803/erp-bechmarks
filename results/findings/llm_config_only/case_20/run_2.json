@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "sla_resolution_p4",
+      "category": "wrong_value",
+      "explanation": "The P4 resolution target is 720 minutes. That is shorter than the P3 target of 1440 minutes, so a lower-priority incident gets a tighter SLA than a higher-priority one. The targets should rise as priority falls (P3 < P4 < P5), so P4 should be somewhere between 1440 and 10080.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0110329,
+    "num_turns": 2,
+    "duration_ms": 10394,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "de74191c-0e5f-4ccf-b150-ecd65a373010",
+    "input_tokens": 2,
+    "output_tokens": 795,
+    "cache_read_tokens": 4669,
+    "cache_creation_tokens": 653
+  }
+}

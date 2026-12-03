@@ -1,0 +1,71 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "Role 'finance_approvers' does not exist (role is 'finance_approver'), so nobody can read vendor_bank_details.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_response_p1",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; there are no response SLAs for P3-P5. Possibly intended but looks like a gap.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "missing",
+      "explanation": "service_desk_agent can read incidents but cannot write them, and the table has no create/delete ACLs. Agents can't work incidents they're assigned via service_desk fallback.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "The priority matrix gives no P1 outcome (1-1 maps to P2), so P1 never occurs. This makes the P1 SLAs, the on-call notification and the P1 priority ACL unreachable. 1-1 should most likely be P1.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "unreachable",
+      "explanation": "Condition priority == P1 can never be true because the compute matrix never produces P1.",
+      "confidence": "medium"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "conflict",
+      "explanation": "Write access is limited to procurement_admin only in draft/pending_approval states. Approvers have no write access, so approval decisions can't be recorded by approver roles. Also approval_state can't be set to approved or rejected by anyone.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "Procurement assignment triggers only on approval_state=pending_approval and has no fallback. Requests in other states are left unassigned. The condition is questionable.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_fallback",
+      "category": "missing",
+      "explanation": "No assignment rules exist for categories access/other, which fall to the fallback. Security_team is never used by any assignment rule, so access incidents go to service_desk rather than security.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0263627,
+    "num_turns": 2,
+    "duration_ms": 7349,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "ea47a5f3-f0b3-446a-8876-8ad8bf80384e",
+    "input_tokens": 2,
+    "output_tokens": 766,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4658
+  }
+}

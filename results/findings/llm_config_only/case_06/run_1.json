@@ -1,0 +1,71 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier4",
+      "category": "conflict",
+      "explanation": "Tier 4 min_amount 40000 overlaps tier 3 (10000-50000); amounts 40000-50000 match both tiers. Should start at 50000.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_network",
+      "category": "wrong_value",
+      "explanation": "Condition value 'networking' is not a valid category choice (the choice is 'network'), so the rule never matches.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_sync_rejected",
+      "category": "wrong_value",
+      "explanation": "Rejected requests send outbound status 'approved'; should be 'rejected'.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Field-level ACL restricts vendor_bank_details to finance_approver only, but the table-level read ACL is broader; fine, however procurement_admin who handles requests lacks access. Low-confidence concern about the intended access.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; no response SLAs for P3-P5 (possible gap).",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_priority_write",
+      "category": "conflict",
+      "explanation": "Priority is computed by a business rule, yet the field write ACL allows incident_manager, while the table write ACL allows itil; manual priority override may conflict with computed priority.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "missing",
+      "explanation": "No write ACL gives approvers a path to change approval_state, and no create/delete ACLs exist for either table.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "missing",
+      "explanation": "Matrix is complete for impact/urgency combos; however the matrix never yields P5 apart from 3-3 and P4 etc. Nothing else wrong.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.025640700000000002,
+    "num_turns": 2,
+    "duration_ms": 5527,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "fc709dad-1f4c-42ea-8bcc-7a41be7262d1",
+    "input_tokens": 2,
+    "output_tokens": 695,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4655
+  }
+}

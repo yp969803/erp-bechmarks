@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier4",
+      "category": "wrong_value",
+      "explanation": "The highest tier (50000 and above) has the same approvers as tier 3 (manager and finance). The cfo_approver role is defined but never used in any approval rule, so the CFO is most likely missing from this tier.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.010348099999999999,
+    "num_turns": 2,
+    "duration_ms": 6405,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "8b576fa9-b975-4e1d-befe-191ab7f69de7",
+    "input_tokens": 2,
+    "output_tokens": 727,
+    "cache_read_tokens": 4661,
+    "cache_creation_tokens": 652
+  }
+}

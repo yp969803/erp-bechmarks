@@ -1,0 +1,71 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier4",
+      "category": "conflict",
+      "explanation": "Tier 4 min_amount 40000 overlaps tier 3 (10000-50000). Amounts 40000-50000 match both tiers; it should start at 50000.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "missing",
+      "explanation": "Bank details field read is restricted to finance_approver only, but the parent table read ACL lets other roles. This is probably intended. However, no field-level write ACL exists for vendor_bank_details, so the table write ACL covers it for procurement_admin. This is a risk for sensitive data.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_software",
+      "category": "conflict",
+      "explanation": "Has the same order (20) as asg_hardware on the same table. Order is ambiguous, though conditions are mutually exclusive so impact is small.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "There are no response SLAs for P3/P4 and no resolution SLA for P5. P5 incidents (impact 3 / urgency 3) have no SLA coverage.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "The matrix lacks no combinations, but it runs at order 100 before the notify rule. That is fine. Priority P5 appears, yet there is no P5 SLA, so those incidents get no resolution target.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_priority_write",
+      "category": "conflict",
+      "explanation": "Priority is computed by a business rule from impact and urgency, but the ACL lets incident_manager write priority directly. Manual edits would be overwritten or bypass the matrix. Also itil users have table write through acl_incident_write without a restricted priority field, though the field ACL covers it.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "missing",
+      "explanation": "The write ACL only lets procurement_admin edit in draft/pending_approval. Approvers have no write access, so they cannot set approval_state to approved/rejected. The br_sync_approved and br_sync_rejected rules then have no way to trigger.",
+      "confidence": "medium"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "The rule assigns only when approval_state is pending_approval, and there is no fallback for procurement_request. Requests in other states are left unassigned.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011721200000000001,
+    "num_turns": 2,
+    "duration_ms": 8028,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "9e8f2b86-2e03-4ebe-b6ab-ef73e9bce45d",
+    "input_tokens": 2,
+    "output_tokens": 862,
+    "cache_read_tokens": 4612,
+    "cache_creation_tokens": 659
+  }
+}

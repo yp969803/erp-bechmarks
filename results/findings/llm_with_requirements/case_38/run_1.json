@@ -1,0 +1,47 @@
+{
+  "findings": [
+    {
+      "object": "apr_new_vendor",
+      "category": "wrong_value",
+      "explanation": "Condition is vendor_is_new eq false; security review would apply to existing vendors and not new ones. Should be true.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_resolution_p4",
+      "category": "wrong_value",
+      "explanation": "P4 target is 720 minutes (12h) but requirement says 72 hours (4320 min); also shorter than P3's 1440, violating monotonic targets.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_fallback",
+      "category": "unreachable",
+      "explanation": "Fallback rule with no condition has order 5, lower than the category rules, so first-match-wins means it catches every incident and the network/hardware/software rules never take effect. It should have the highest order.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "wrong_value",
+      "explanation": "Rule is inactive (active: false), so the P1 on-call group is never notified, contrary to REQ-05.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.031864699999999996,
+    "num_turns": 2,
+    "duration_ms": 8485,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "01d0d800-7e56-46a4-a2d5-c61818be8f43",
+    "input_tokens": 2,
+    "output_tokens": 817,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5906
+  }
+}

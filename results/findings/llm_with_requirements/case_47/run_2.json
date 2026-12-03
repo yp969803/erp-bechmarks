@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "asg_fallback",
+      "category": "missing",
+      "explanation": "REQ-06 says incidents in other categories go to the service desk, and it lists asg_fallback. That rule doesn't exist. Incidents in the access or other categories, or any category not matched, are never assigned to service_desk. The rule would be an incident assignment rule with the highest order number, fallback true, and group service_desk.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0100124,
+    "num_turns": 2,
+    "duration_ms": 6118,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "621f4eae-c0b8-42ab-947d-76ec091515a3",
+    "input_tokens": 2,
+    "output_tokens": 681,
+    "cache_read_tokens": 5864,
+    "cache_creation_tokens": 653
+  }
+}

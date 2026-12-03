@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "object": "sla_resolution_p4",
+      "category": "wrong_value",
+      "explanation": "P4 target is 720 minutes (12h) but requirement says 72 hours (4320 minutes); also shorter than P3's 1440, violating the 'lower priority never shorter' rule.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "wrong_value",
+      "explanation": "Rule is inactive (active: false), so the P1 on-call group is never notified, contrary to REQ-05.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Write on incident is granted to the broad itil role in addition to incident_manager. The requirement is ambiguous here, so this is flagged at low confidence. The ACL has no field-level restriction, so a writer to the whole table could also modify priority. The field-level priority ACL does restrict this, so any conflict is limited.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Field ACL restricts bank details to finance_approver, but the table-level read ACL grants read to other roles. If table-level ACLs are evaluated alongside field ACLs, there is an ambiguity. This is only a low-confidence concern. Also, admin is not covered.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "conflict",
+      "explanation": "Procurement assignment has no fallback and routes only pending_approval; this is consistent with the requirement. However, the fulfillment SLA applies to all procurement requests (priority null) rather than only those pending approval. Low confidence.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "missing",
+      "explanation": "Priority matrix is complete for the 1-3 impact/urgency values, so no gap there. However, the rule runs at order 100 on before, with no condition, so it recomputes priority on every update and would overwrite a manager's manual priority override (REQ-02).",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.010358299999999999,
+    "num_turns": 2,
+    "duration_ms": 6394,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "0474dca9-a019-4e9c-97ba-feb8357c5890",
+    "input_tokens": 2,
+    "output_tokens": 715,
+    "cache_read_tokens": 5923,
+    "cache_creation_tokens": 653
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier4",
+      "category": "wrong_value",
+      "explanation": "min_amount is 40000 but the requirement says $50,000 or more. It overlaps tier3 (10000-50000) for 40000-50000. Those requests match two tiers and CFO approval is wrongly required.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_network",
+      "category": "wrong_value",
+      "explanation": "The condition value is 'networking', but the category choice is 'network'. The rule never matches, so network incidents fall through to the service desk.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_sync_rejected",
+      "category": "wrong_value",
+      "explanation": "The rule fires on rejected approval_state but sends status 'approved' to the upstream tool. It should send 'rejected'.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_resolution_p1",
+      "category": "missing",
+      "explanation": "The incident priority matrix has 1-1 through 3-3 only, which is fine. No SLA gap was found here, so this is low confidence.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Low confidence. ITIL users can write incidents and, with no field-level restriction, can also edit priority. The priority ACL is intended to limit overrides to incident managers. The more specific field ACL should take precedence, so this may be acceptable.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0082144,
+    "num_turns": 2,
+    "duration_ms": 5607,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "d940dc05-55c4-46fe-a613-308d16c24638",
+    "input_tokens": 2,
+    "output_tokens": 503,
+    "cache_read_tokens": 5924,
+    "cache_creation_tokens": 647
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "br_sync_rejected",
+      "category": "wrong_value",
+      "explanation": "This rule fires when approval_state is rejected, but it sends status 'approved' to the upstream procurement tool. REQ-16 says rejected decisions are sent back, so the status should be 'rejected'.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.030298699999999998,
+    "num_turns": 2,
+    "duration_ms": 5705,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "8ea4d138-1803-4625-b995-4e51eecc1abd",
+    "input_tokens": 2,
+    "output_tokens": 660,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5907
+  }
+}

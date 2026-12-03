@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier4",
+      "category": "wrong_value",
+      "explanation": "min_amount is 40000 but the requirement says $50,000 or more. It overlaps tier3 (10000-50000) for 40000-50000, so those requests also require CFO approval.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_resolution_p5",
+      "category": "missing",
+      "explanation": "REQ-03 requires a P5 resolution SLA of 7 days (10080 minutes). It is not defined, so P5 incidents have no resolution target.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_hardware",
+      "category": "conflict",
+      "explanation": "asg_hardware and asg_software share order 20. Their conditions are mutually exclusive, so the outcome is not affected today, but the ordering is ambiguous.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "The itil role has write access to incidents, which the requirement allows. However, acl_incident_priority_write only lists incident_manager, which is not in the other incident ACLs' itil path. Priority is also computed by a business rule, so the override is acceptable. Low concern.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_priority_write",
+      "category": "conflict",
+      "explanation": "Field-level write is limited to incident_manager. The table-level write ACL does not include service_desk_agent and the read ACL does, so this is consistent. However, incident_manager is not in the write-ACL path for field access without the table-level role, and no ACL grants admin access.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Only finance_approver can read vendor_bank_details. The table-level read ACL grants other roles, so that is the intended behaviour. No admin or procurement fallback exists, which is fine.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.030084700000000002,
+    "num_turns": 2,
+    "duration_ms": 5670,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "37d74d1f-2b89-4513-aa1b-d587429e97c5",
+    "input_tokens": 2,
+    "output_tokens": 661,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5851
+  }
+}

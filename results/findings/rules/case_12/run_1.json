@@ -1,0 +1,11 @@
+{
+  "findings": [
+    {
+      "object": "asg_hardware",
+      "category": "dangling_reference",
+      "explanation": "Group 'hardware_tm' is not defined.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false
+}

@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "acl_incident_read",
+      "category": "missing",
+      "explanation": "The readonly_auditor role is defined but no ACL grants it read access to incident or procurement_request. The role has no effect, so an ACL is probably missing.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0283767,
+    "num_turns": 2,
+    "duration_ms": 7900,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "2b66ccd3-ceec-4bdc-95a4-3798d5a7ea1c",
+    "input_tokens": 2,
+    "output_tokens": 867,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4909
+  }
+}

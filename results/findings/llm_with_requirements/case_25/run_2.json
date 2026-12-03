@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_delete",
+      "category": "over_permissive",
+      "explanation": "This ACL lets procurement admins delete procurement requests. No requirement covers delete access (REQ-13 only covers read and edit). It also bypasses the draft/pending_approval restriction that limits edits, so approved or fulfilled records could be deleted.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.010329399999999999,
+    "num_turns": 2,
+    "duration_ms": 5972,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "2c5f730b-c4c1-42d2-b9fd-7f49b1073781",
+    "input_tokens": 2,
+    "output_tokens": 711,
+    "cache_read_tokens": 5994,
+    "cache_creation_tokens": 654
+  }
+}

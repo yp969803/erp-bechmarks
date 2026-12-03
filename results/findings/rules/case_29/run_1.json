@@ -1,0 +1,17 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier2",
+      "category": "missing",
+      "explanation": "Gap: amounts from 10000 to 12000 fall between 'apr_tier2' and 'apr_tier3'.",
+      "confidence": "high"
+    },
+    {
+      "object": "apr_tier3",
+      "category": "missing",
+      "explanation": "Gap: amounts from 10000 to 12000 fall between 'apr_tier2' and 'apr_tier3'.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false
+}

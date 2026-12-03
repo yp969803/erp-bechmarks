@@ -1,0 +1,53 @@
+{
+  "findings": [
+    {
+      "object": "asg_network",
+      "category": "wrong_value",
+      "explanation": "Condition value 'networking' is not a valid category choice (should be 'network'), so the rule never matches and network incidents fall to the fallback.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_response_p1",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; there are none for P3-P5 (low confidence this is intended).",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "conflict",
+      "explanation": "Write ACL on procurement_request is restricted to procurement_admin and only while draft/pending_approval; approvers have no write access to approval_state, so approvals cannot move the record to approved/rejected (which br_sync_approved/rejected depend on). Also admin has no ACL.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_priority_write",
+      "category": "conflict",
+      "explanation": "Field-level priority write is limited to incident_manager, while priority is computed by a business rule; itil users who can write the incident cannot set priority, which is probably intended. However the table write ACL does not include service_desk_agent although they can read, so agents cannot update incidents.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "Assignment on procurement_request is conditioned on approval_state pending_approval only; requests in other states get no group and there is no fallback rule for the table.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0240407,
+    "num_turns": 2,
+    "duration_ms": 4902,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "eb18efb9-3d31-471e-832f-88be87ca3a31",
+    "input_tokens": 2,
+    "output_tokens": 535,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4655
+  }
+}

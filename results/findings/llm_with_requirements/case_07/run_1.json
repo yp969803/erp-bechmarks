@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "Role 'finance_approvers' does not exist (should be finance_approver), so no one can read vendor bank details.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "Priority matrix gives P2 for impact/urgency 1-1, so P1 is never computed; 1-1 should be P1. Also the P1 notification and SLAs can never trigger.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "unreachable",
+      "explanation": "Condition priority == P1 can never be met because the compute matrix never produces P1.",
+      "confidence": "medium"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Role itil can write all incident fields; requirement says only ITIL staff edit, but combined with field-level priority ACL, fine. However the ACL allows itil broad edit; priority field ACL is only an additional restriction. Low concern.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_resolution_p1",
+      "category": "missing",
+      "explanation": "No P1/P2 conflicts, but no missing SLA noted; response SLAs exist only for P1/P2 as required.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "conflict",
+      "explanation": "Procurement rule order 10 is fine, but the fulfillment SLA has no priority and applies to all requests rather than only pending approval ones; minor mismatch.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0293527,
+    "num_turns": 2,
+    "duration_ms": 5074,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "c15d78e4-8cda-4fa3-87af-d3a92b364563",
+    "input_tokens": 2,
+    "output_tokens": 565,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5908
+  }
+}

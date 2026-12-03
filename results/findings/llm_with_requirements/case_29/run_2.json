@@ -1,0 +1,47 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier3",
+      "category": "wrong_value",
+      "explanation": "min_amount is 12000 but should be 10000 (tier2 max is 10000). Requests from 10,000 to 12,000 have no matching tier, so no approval applies.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_read",
+      "category": "over_permissive",
+      "explanation": "Incident read allows service_desk_agent, which the requirement permits (agents read only), so this is fine. However, acl_incident_write omits service_desk_agent as intended. No problem here.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "Low-confidence concern: the routing condition only matches pending_approval, which fits the requirement. No issue.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_resolution_p1",
+      "category": "missing",
+      "explanation": "Low-confidence note: response SLAs exist only for P1 and P2, which matches REQ-04. No issue.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0070244,
+    "num_turns": 2,
+    "duration_ms": 4186,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "83ad6998-28b5-450d-a35f-d7ceb21228c2",
+    "input_tokens": 2,
+    "output_tokens": 382,
+    "cache_read_tokens": 5924,
+    "cache_creation_tokens": 652
+  }
+}

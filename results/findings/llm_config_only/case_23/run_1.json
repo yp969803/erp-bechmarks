@@ -1,0 +1,65 @@
+{
+  "findings": [
+    {
+      "object": "br_sync_rejected",
+      "category": "wrong_value",
+      "explanation": "Rule fires when approval_state is rejected but sends outbound status 'approved'; should be 'rejected'.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_priority_write",
+      "category": "conflict",
+      "explanation": "Field-level write ACL on priority allows only incident_manager, but priority is computed by a before business rule; also itil can write the table generally. Likely fine, but the field ACL restricts the computed field; low confidence.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "No P3/P4 response SLAs and no P5 resolution SLA exist for incident (P5 is a valid priority with no SLA).",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Field ACL for vendor_bank_details only allows finance_approver, while the table-level read allows other roles; procurement_admin who handles requests cannot see it. Possibly intended restriction, low confidence.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_fallback",
+      "category": "missing",
+      "explanation": "No assignment rule for incident categories 'access' and 'other' other than fallback; acceptable, but there is no assignment rule for procurement_request when not pending_approval and no fallback.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "missing",
+      "explanation": "Approvers (manager/finance/cfo) have read but no write ACL to approve/reject requests; no one can change approval_state once the condition blocks writes after approval.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "itil role can write all incident fields, while service_desk_agent can only read; itil broad write is likely unintended relative to the priority ACL.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.025140700000000002,
+    "num_turns": 2,
+    "duration_ms": 5712,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "60705c3a-01ce-44bb-9012-f393028a1613",
+    "input_tokens": 2,
+    "output_tokens": 669,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4595
+  }
+}

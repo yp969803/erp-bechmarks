@@ -1,0 +1,53 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier4",
+      "category": "wrong_value",
+      "explanation": "min_amount is 40000 but the requirement says $50,000 or more. It overlaps tier3 (10000-50000) for 40000-50000, so those requests also need CFO approval.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_network",
+      "category": "wrong_value",
+      "explanation": "The condition value is 'networking', but the category choice is 'network'. The rule never matches, so network incidents fall through to the service desk.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_sync_rejected",
+      "category": "wrong_value",
+      "explanation": "The rule fires on rejected approvals but sends status 'approved' to the upstream tool. It should send 'rejected'.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_priority_write",
+      "category": "conflict",
+      "explanation": "Only incident_manager can write priority, but acl_incident_write does not grant that role... actually it does. However, the priority field has no restriction beyond this ACL. Low-confidence note: br_compute_priority also writes priority, which may collide with manual overrides.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_resolution_p1",
+      "category": "wrong_value",
+      "explanation": "Low-confidence review of the SLA set: P3-P5 response SLAs are absent, but the requirements only call for P1 and P2, so this is probably fine. No clear defect here.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.008362399999999999,
+    "num_turns": 2,
+    "duration_ms": 4771,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "69439e0b-cea6-4885-8d8f-b8dcc01e02e7",
+    "input_tokens": 2,
+    "output_tokens": 515,
+    "cache_read_tokens": 5924,
+    "cache_creation_tokens": 654
+  }
+}

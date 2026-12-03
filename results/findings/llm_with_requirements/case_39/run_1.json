@@ -1,0 +1,65 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "Role 'finance_approvers' does not exist (should be finance_approver), so nobody can read vendor bank details.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_sync_rejected",
+      "category": "wrong_value",
+      "explanation": "Rejected decisions send status 'approved' to the upstream tool; should be 'rejected'.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "Priority matrix is wrong: 3-2 gives P4 while 2-3 gives P3 (asymmetric); 2-3 should be P4 (or consistent). Also 1-3/3-1 P3 and 2-2 P3 questionable.",
+      "confidence": "medium"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Requirement says only ITIL staff/incident managers edit; the broad write ACL for itil lets any ITIL user edit priority unless field ACL is enforced; field-level ACL on priority is separate, but table-level write on all fields is permissive. Low concern.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "No issues beyond requirements; but resolution/response SLAs lack conditions. (Low confidence note.)",
+      "confidence": "low"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "wrong_value",
+      "explanation": "Runs after at order 200 only on priority P1 evaluated after compute; fine, but fires on every update of a P1 incident, not just when it becomes P1, causing repeated notifications.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "conflict",
+      "explanation": "Assignment routing only on pending_approval; the procurement_request table has an assigned_group field but approval sla_fulfillment_procurement has no priority/conditions; minor.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.030656700000000002,
+    "num_turns": 2,
+    "duration_ms": 5736,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "2149c37f-848f-4e17-9a4c-6aee2e460c48",
+    "input_tokens": 2,
+    "output_tokens": 695,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5909
+  }
+}

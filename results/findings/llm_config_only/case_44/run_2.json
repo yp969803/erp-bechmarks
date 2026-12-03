@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "sla_response_p1",
+      "category": "wrong_value",
+      "explanation": "P1 response target of 45 minutes is long. It is only about 19% of the 240-minute resolution target, and it is close to the P2 response target of 60 minutes. The P1 response target looks too loose.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012915000000000003,
+    "num_turns": 2,
+    "duration_ms": 8597,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "dfcd2992-bbab-4830-910e-a8b44fa34640",
+    "input_tokens": 2,
+    "output_tokens": 984,
+    "cache_read_tokens": 4670,
+    "cache_creation_tokens": 651
+  }
+}

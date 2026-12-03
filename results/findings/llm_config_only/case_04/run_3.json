@@ -1,0 +1,35 @@
+{
+  "findings": [
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "conflict",
+      "explanation": "This rule has the same order (100) and runs at the same time ('before') as br_compute_priority, which sets priority. Its condition reads priority, so it could run before priority is computed. It should run after the compute rule, with a higher order or in an after phase.",
+      "confidence": "medium"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "over_permissive",
+      "explanation": "procurement_admin can write to a request while it is pending_approval. That lets them change the amount, vendor or bank details after approvers have been chosen and while approval is in progress. Write access should probably be limited to draft.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.014181000000000001,
+    "num_turns": 2,
+    "duration_ms": 10509,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "6df9ef31-22a6-442b-8650-47801127ff8c",
+    "input_tokens": 2,
+    "output_tokens": 1111,
+    "cache_read_tokens": 4670,
+    "cache_creation_tokens": 650
+  }
+}

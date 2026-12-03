@@ -1,0 +1,11 @@
+{
+  "findings": [
+    {
+      "object": "asg_network",
+      "category": "unreachable",
+      "explanation": "Condition on 'category' uses ['networking'], not in the field's choices ['network', 'hardware', 'software', 'access', 'other']; the condition can never match.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false
+}

@@ -1,0 +1,89 @@
+{
+  "findings": [
+    {
+      "object": "apr_new_vendor",
+      "category": "wrong_value",
+      "explanation": "Additional security review rule for new vendors triggers when vendor_is_new eq false; it should be true, so it applies to existing vendors and not to new ones.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_fallback",
+      "category": "wrong_value",
+      "explanation": "Fallback rule has order 5, lower than the specific rules, and with no condition it matches first. Since the first match wins, the category rules (network, hardware, software) are never reached. The fallback should have the highest order.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_hardware",
+      "category": "unreachable",
+      "explanation": "The unconditional fallback at order 5 always matches first, so this rule can never take effect.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_network",
+      "category": "unreachable",
+      "explanation": "The unconditional fallback at order 5 always matches first, so this rule can never take effect.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_software",
+      "category": "unreachable",
+      "explanation": "The unconditional fallback at order 5 always matches first, so this rule can never take effect.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_resolution_p4",
+      "category": "wrong_value",
+      "explanation": "P4 resolution target (720 min) is shorter than the P3 target (1440 min), so a lower-priority incident gets a tighter SLA. This is inconsistent with the other tiers; P4 should be longer than P3.",
+      "confidence": "medium"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "wrong_value",
+      "explanation": "The P1 on-call notification rule is inactive, so on-call is never notified of P1 incidents.",
+      "confidence": "medium"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "There are no response SLAs for P3-P5. Only P1 and P2 have them, which may be intended but is a gap.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "The field-level read ACL on vendor_bank_details allows only finance_approver, but procurement_admin, who handles the requests, can't see it. Other readers of the table such as cfo_approver may also be affected. Access is probably too narrow or inconsistent.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Any itil user can write all incident fields, including those not covered by a field ACL. Only the priority field is restricted to incident_manager, and priority is computed by a business rule, so itil users can still change it through the table ACL, depending on how ACL evaluation works.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "The assignment rule for procurement_request fires only when approval_state is pending_approval, so draft requests are never assigned. There is also no fallback rule for the table.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.013110900000000002,
+    "num_turns": 2,
+    "duration_ms": 7650,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "e1a45d37-80fd-479a-a86e-568e64c2d6b9",
+    "input_tokens": 2,
+    "output_tokens": 1002,
+    "cache_read_tokens": 4669,
+    "cache_creation_tokens": 655
+  }
+}

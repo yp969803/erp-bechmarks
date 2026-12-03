@@ -1,0 +1,65 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "Role 'finance_approvers' does not exist (should be finance_approver), so nobody can read vendor_bank_details via this ACL.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_sync_rejected",
+      "category": "wrong_value",
+      "explanation": "Rule fires on rejected approval_state but sends outbound status 'approved'; should be 'rejected'.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_response_p1",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; no response SLAs for P3-P5 (low confidence if intentional).",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "Assignment rule on procurement_request lacks a fallback, and assigns only on pending_approval; requests in other states have no group. Also procurement table has no fallback rule.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_fallback",
+      "category": "conflict",
+      "explanation": "Incident categories hardware/network/software are covered but 'access' and 'other' fall to service_desk only; acceptable. However security-related 'access' has no team (security_team unused).",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "over_permissive",
+      "explanation": "Write ACL on procurement_request lets procurement_admin edit amount and other fields while pending_approval, allowing changes after submission for approval; approvers have no write access to change approval_state.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Generic incident write ACL allows itil to write all fields, while priority field ACL restricts to incident_manager; priority is computed by business rule, and service_desk_agent cannot write incidents at all though can read.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.009693,
+    "num_turns": 2,
+    "duration_ms": 6776,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "2f4ae80b-8614-4f24-8896-f3b07e5f6215",
+    "input_tokens": 2,
+    "output_tokens": 661,
+    "cache_read_tokens": 4670,
+    "cache_creation_tokens": 653
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier3",
+      "category": "wrong_value",
+      "explanation": "max_amount is 500000 but requirement says tier 3 ends at $50,000 (tier 4 starts at $50,000).",
+      "confidence": "high"
+    },
+    {
+      "object": "apr_tier4",
+      "category": "wrong_value",
+      "explanation": "min_amount is 500000 but requirement says $50,000 or more needs CFO approval; requests 50k-500k lack CFO approval.",
+      "confidence": "high"
+    },
+    {
+      "object": "apr_new_vendor",
+      "category": "missing",
+      "explanation": "New vendor rule has no approvers; security review requires security_reviewer approver (role exists). Nobody is required to review.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "Role 'finance_approvers' does not exist (should be finance_approver), so no one can read bank details.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_software",
+      "category": "conflict",
+      "explanation": "Same order (20) as asg_hardware; ordering ambiguous though conditions are disjoint, should be distinct (e.g. 30).",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Incident write granted to itil broadly; requirement ok, but incident_priority override: itil can write priority field via table-level ACL unless field ACL is enforced as restrictive. Low confidence.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_resolution_p1",
+      "category": "missing",
+      "explanation": "No response SLAs conflict, but P1 resolution is fine; no issue.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0090937,
+    "num_turns": 2,
+    "duration_ms": 5076,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "44764b7e-5695-41ba-831e-fb6b9949f7ec",
+    "input_tokens": 2,
+    "output_tokens": 589,
+    "cache_read_tokens": 5917,
+    "cache_creation_tokens": 652
+  }
+}

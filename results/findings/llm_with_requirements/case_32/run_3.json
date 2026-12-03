@@ -1,0 +1,47 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier4",
+      "category": "missing",
+      "explanation": "Requirement says $50,000+ needs manager, finance, then CFO approval, but approvers omit cfo_approver (role exists but is unused).",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Requirement says only ITIL staff may read/edit incidents; incident_manager write is fine, but acl_incident_read grants read to service_desk_agent which is intended. Write grants itil and incident_manager; however the ACL has no issue except priority field: itil can write priority via the table-level write ACL, so the field ACL restriction to incident_manager may be ineffective if table write allows override.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_resolution_p2",
+      "category": "wrong_value",
+      "explanation": "Check: P2 480 matches 8 hours; no issue.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "Priority matrix is fine, but incident table has no ordering issue; the notify rule runs after compute, OK. Low-confidence placeholder: matrix 1-3 and 3-1 -> P3 while 2-2 -> P3 is acceptable.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0079095,
+    "num_turns": 2,
+    "duration_ms": 4534,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "08d3cc9c-2b76-4955-a6db-bb478477c4b3",
+    "input_tokens": 2,
+    "output_tokens": 471,
+    "cache_read_tokens": 5915,
+    "cache_creation_tokens": 651
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_write",
+      "category": "over_permissive",
+      "explanation": "Procurement admins can write any field on a request while it is pending_approval. That includes amount, vendor and vendor_bank_details, so they could change a request after approvers have started reviewing it, or move it to a lower approval tier. Write access would normally be limited to draft.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0130359,
+    "num_turns": 2,
+    "duration_ms": 9176,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "a9d78b68-fb40-4552-a459-e4b28af27266",
+    "input_tokens": 2,
+    "output_tokens": 998,
+    "cache_read_tokens": 4679,
+    "cache_creation_tokens": 646
+  }
+}

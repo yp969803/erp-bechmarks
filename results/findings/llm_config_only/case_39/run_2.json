@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "Role 'finance_approvers' does not exist (should be finance_approver), so nobody can read vendor_bank_details via this ACL.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_sync_rejected",
+      "category": "wrong_value",
+      "explanation": "Rule fires on rejected approval_state but sends outbound status 'approved'; should be 'rejected'.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "Priority matrix has 3-2 mapped to P4 while 2-3 is P3; the matrix is asymmetric, so one of them is wrong (likely 3-2 should be P3).",
+      "confidence": "medium"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; P3-P5 have no response SLA (possibly intended). Low confidence.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_fallback",
+      "category": "conflict",
+      "explanation": "Assignment rules cover network, hardware, software only; fine, but fallback at order 100 is OK. Incident ACL for priority write: itil can write the whole table, so field ACL restriction on priority may be bypassed unless field ACL takes precedence.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Table-level write for itil allows writing all fields including priority, which is computed and meant to be restricted to incident_manager; service_desk_agent can read but not write, inconsistent.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.008967,
+    "num_turns": 2,
+    "duration_ms": 5260,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "4d34a499-49e4-4116-b31d-900d524de2de",
+    "input_tokens": 2,
+    "output_tokens": 590,
+    "cache_read_tokens": 4670,
+    "cache_creation_tokens": 649
+  }
+}

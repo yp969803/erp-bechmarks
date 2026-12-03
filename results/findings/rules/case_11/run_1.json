@@ -1,0 +1,11 @@
+{
+  "findings": [
+    {
+      "object": "br_compute_priority",
+      "category": "unreachable",
+      "explanation": "The matrix never produces priority value 'P1'.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false
+}

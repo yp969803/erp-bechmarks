@@ -1,0 +1,41 @@
+{
+  "findings": [
+    {
+      "object": "sla_resolution_p4",
+      "category": "wrong_value",
+      "explanation": "P4 resolution target is 720 minutes (12h) but REQ-03 requires 72 hours (4320 minutes); it is also shorter than P3's 1440, violating the rule that a lower priority never gets a shorter target.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "wrong_value",
+      "explanation": "Rule is inactive (active: false), so the P1 on-call group is never notified, contrary to REQ-05.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_priority_write",
+      "category": "over_permissive",
+      "explanation": "Field-level priority write ACL only adds incident_manager; the table-level write ACL (acl_incident_write) grants itil write access, which may let ITIL users override priority. Depends on platform ACL evaluation.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0108803,
+    "num_turns": 2,
+    "duration_ms": 9214,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "2e97f79e-0d91-4535-9ca5-26d547e55082",
+    "input_tokens": 2,
+    "output_tokens": 768,
+    "cache_read_tokens": 5923,
+    "cache_creation_tokens": 651
+  }
+}

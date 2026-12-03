@@ -1,0 +1,11 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_delete",
+      "category": "missing",
+      "explanation": "No requirement traces to this object.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false
+}

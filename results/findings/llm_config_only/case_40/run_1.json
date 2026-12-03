@@ -1,0 +1,71 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier4",
+      "category": "conflict",
+      "explanation": "Tier 4 min_amount is 40000 but tier 3 max is 50000, so amounts 40000-50000 match both tiers (overlap); should start at 50000.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Bank details field read is restricted to finance_approver only, but the table-level read ACL grants other roles; field ACL can't be satisfied by procurement_admin who manages requests (possibly intended). Low confidence of mismatch.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_priority_write",
+      "category": "conflict",
+      "explanation": "Priority is computed by business rule, and field write ACL for incident_manager conflicts with table write ACL excluding service_desk_agent; incident_manager can override computed priority, bypassing SLA/matrix.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "missing",
+      "explanation": "service_desk_agent can read incidents but has no write access, so agents cannot work tickets; likely missing role.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; no response SLAs for P3-P5 (and no admin-level coverage), possibly a gap.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_fallback",
+      "category": "wrong_value",
+      "explanation": "Fallback rule has order 100 and no condition; fine, but no rule covers access/other categories except fallback. Not an issue by itself.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "Priority computation runs at order 100 before; but the notify rule depends on priority P1 at order 200 after - fine. However matrix lacks nothing; flagged low confidence.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "conflict",
+      "explanation": "Assignment rule for procurement_request uses the group procurement_team but the table's field is assigned_group; ACL write for procurement_admin only allowed in draft/pending states while assignment triggers only in pending_approval.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.026558699999999998,
+    "num_turns": 2,
+    "duration_ms": 8528,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "bff1e113-9d9d-4357-ba64-73027f684dd7",
+    "input_tokens": 2,
+    "output_tokens": 788,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4652
+  }
+}

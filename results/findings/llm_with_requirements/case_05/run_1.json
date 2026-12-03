@@ -1,0 +1,65 @@
+{
+  "findings": [
+    {
+      "object": "asg_network",
+      "category": "wrong_value",
+      "explanation": "Condition value 'networking' is not a valid category choice (should be 'network'), so network incidents never match and fall to the service desk fallback.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_response_p1",
+      "category": "wrong_value",
+      "explanation": "P1 response target is 45 minutes but requirement says 15 minutes.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Write grants itil role; per requirement only ITIL staff may edit, but also service desk agents are read-only, this is fine. However the incident write ACL lets itil override priority at table level, since field-level priority ACL may not restrict it; priority override should be incident_manager only.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "Priority matrix has no P1 outcome: 1-1 maps to P2, so P1 can never be computed; 1-1 should be P1. This also makes the P1 SLA, response SLA and on-call notification unreachable.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "unreachable",
+      "explanation": "Condition priority == P1 can never be true because the compute matrix never yields P1.",
+      "confidence": "medium"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Bank details are restricted to finance_approver, but finance_approver may lack table-level read... actually table read includes it; however other roles with table read are not blocked from field if field ACL is not required to pass. Low-confidence note on field/table ACL interplay.",
+      "confidence": "low"
+    },
+    {
+      "object": "apr_tier3",
+      "category": "wrong_value",
+      "explanation": "Approver order is finance then manager; requirement says manager first, then finance.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0303487,
+    "num_turns": 2,
+    "duration_ms": 5747,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "3a9a028a-8542-4102-a3e2-f29a551f321d",
+    "input_tokens": 2,
+    "output_tokens": 665,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5907
+  }
+}

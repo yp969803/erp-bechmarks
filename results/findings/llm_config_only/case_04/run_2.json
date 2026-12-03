@@ -1,0 +1,35 @@
+{
+  "findings": [
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "conflict",
+      "explanation": "This rule has the same order (100) and 'before' timing as br_compute_priority. The notify rule's condition depends on the computed priority, so it can evaluate before priority is set and miss P1 incidents. It should run at a higher order number than br_compute_priority.",
+      "confidence": "medium"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "missing",
+      "explanation": "service_desk_agent can read incidents but has no write access. Service desk agents normally need to update incidents, and the service_desk group is the fallback assignment target.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012819,
+    "num_turns": 2,
+    "duration_ms": 8412,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "4325b494-1002-4053-989e-015308f3d42d",
+    "input_tokens": 2,
+    "output_tokens": 976,
+    "cache_read_tokens": 4670,
+    "cache_creation_tokens": 647
+  }
+}

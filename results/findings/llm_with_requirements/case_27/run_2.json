@@ -1,0 +1,71 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "Role 'finance_approvers' does not exist (should be 'finance_approver'), so nobody can read vendor bank details.",
+      "confidence": "high"
+    },
+    {
+      "object": "apr_tier3",
+      "category": "wrong_value",
+      "explanation": "max_amount is 500000 but requirement says tier 3 ends at $50,000.",
+      "confidence": "high"
+    },
+    {
+      "object": "apr_tier4",
+      "category": "wrong_value",
+      "explanation": "min_amount is 500000 but requirement says CFO approval starts at $50,000; requests of 50k-500k lack CFO approval.",
+      "confidence": "high"
+    },
+    {
+      "object": "apr_new_vendor",
+      "category": "missing",
+      "explanation": "New vendor rule has no approvers; security_reviewer should be the approver, and it is not auto-approved with nobody to review.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_software",
+      "category": "conflict",
+      "explanation": "Same order (20) as asg_hardware; ordering ambiguous (harmless as conditions are exclusive, but should be distinct).",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_resolution_p1",
+      "category": "missing",
+      "explanation": "Priority-based incident SLAs lack P3-P5 response, which is fine, but no issue; (low confidence placeholder not needed)",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "Matrix is fine except 1-3 and 3-1 map to P3 while 2-2 also P3; acceptable. Risk: priority computed 'before' on every update would overwrite manager overrides in acl_incident_priority_write.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Requirement says only incident managers may override priority, but itil write ACL on the whole table could be read as allowing; field ACL covers priority though. Low risk.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0101657,
+    "num_turns": 2,
+    "duration_ms": 6084,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "da899873-9568-4216-b906-030d641f0ef7",
+    "input_tokens": 2,
+    "output_tokens": 699,
+    "cache_read_tokens": 5917,
+    "cache_creation_tokens": 645
+  }
+}

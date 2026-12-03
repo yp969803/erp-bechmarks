@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "apr_new_vendor",
+      "category": "missing",
+      "explanation": "The new-vendor additional rule has no approvers. REQ-11 requires a security review, so security_reviewer should be listed as an approver. As written, the rule triggers but nobody can complete it.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.031906699999999996,
+    "num_turns": 2,
+    "duration_ms": 6549,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "9bf730dd-e360-43ab-978f-a338ac272f79",
+    "input_tokens": 2,
+    "output_tokens": 824,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5899
+  }
+}

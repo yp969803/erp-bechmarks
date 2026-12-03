@@ -1,0 +1,35 @@
+{
+  "findings": [
+    {
+      "object": "asg_software",
+      "category": "conflict",
+      "explanation": "asg_software and asg_hardware share order 20. Their conditions are mutually exclusive today, but the tie makes evaluation order ambiguous if either rule is changed.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "missing",
+      "explanation": "service_desk_agent can read incidents (ACL 1) but has no write ACL on incident. Service desk agents normally need to update incidents, and the Service Desk is the fallback assignment group.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012281000000000002,
+    "num_turns": 2,
+    "duration_ms": 8055,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "b472b7ed-9ae7-44e2-9b06-cf446739b568",
+    "input_tokens": 2,
+    "output_tokens": 921,
+    "cache_read_tokens": 4670,
+    "cache_creation_tokens": 650
+  }
+}

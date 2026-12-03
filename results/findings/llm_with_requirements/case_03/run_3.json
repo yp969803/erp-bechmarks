@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "over_permissive",
+      "explanation": "REQ-12 says vendor bank details are readable only by finance approvers, but the ACL also grants read to procurement_admin.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0098693,
+    "num_turns": 2,
+    "duration_ms": 5695,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "0e3a4f3b-292d-4275-ac60-6a0d6527b353",
+    "input_tokens": 2,
+    "output_tokens": 666,
+    "cache_read_tokens": 5933,
+    "cache_creation_tokens": 653
+  }
+}

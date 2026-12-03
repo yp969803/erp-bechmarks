@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "The ACL lists the role 'finance_approvers', but the defined role is 'finance_approver'. The role doesn't exist, so the vendor_bank_details read ACL grants access to no one. Finance approvers are locked out of the field, and the ACL never takes effect as written.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0297207,
+    "num_turns": 2,
+    "duration_ms": 6190,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "892d3680-9b78-4a03-8211-735d13974481",
+    "input_tokens": 2,
+    "output_tokens": 603,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5905
+  }
+}

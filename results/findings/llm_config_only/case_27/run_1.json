@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "Role 'finance_approvers' does not exist (should be finance_approver), so nobody can read vendor_bank_details via this ACL.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_hardware",
+      "category": "conflict",
+      "explanation": "asg_hardware and asg_software share order 20 on incident; ordering between them is ambiguous (the conditions are mutually exclusive in practice, but the duplicate order is a collision).",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2. There are no response SLAs for P3-P5. Resolution SLAs cover all priorities, so this may be intended, but it looks like a gap.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "conflict",
+      "explanation": "The priority matrix is fine, but the business rule is order 100 'before'. The P1 notify rule is 'after', so that works. However, ACL 3 limits priority writes to incident_manager while the business rule computes priority, so manual overrides will be overwritten.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "missing",
+      "explanation": "Only procurement_admin can write procurement_request. Nobody with an approver role can update approval_state, so approvals cannot be recorded. There is also no admin-role ACL or any ACL on the incident write path for service_desk_agent, who can read but not write incidents.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "The assignment rule has no fallback and only matches approval_state=pending_approval. Draft requests, and requests that are submitted but not yet pending approval, are never assigned to a group.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0252007,
+    "num_turns": 2,
+    "duration_ms": 7259,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "5e1841af-e827-440e-84b8-0d7aa25980f4",
+    "input_tokens": 2,
+    "output_tokens": 655,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4645
+  }
+}

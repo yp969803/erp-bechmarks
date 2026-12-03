@@ -1,0 +1,47 @@
+{
+  "findings": [
+    {
+      "object": "sla_resolution_p5",
+      "category": "missing",
+      "explanation": "REQ-03 requires a P5 resolution SLA of 7 days (10080 minutes); no such SLA exists.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Requirement says only ITIL staff may edit incidents; incident_manager is fine, but acl_incident_read includes service_desk_agent which is OK. Write ACL has no issue with agents; however, the ITIL role grants write which is intended. Low-confidence flag: the priority field write ACL relies on the table-level write also being satisfied, so incident_manager override works only because incident_manager is in write roles.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Field-level read ACL for bank details restricts to finance_approver, but the table-level read ACL grants other roles; the field ACL is fine. However admin has no access to any ACL; low-confidence note only.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "Assignment rule for procurement_request is keyed on approval_state pending_approval, matching the requirement; the field assigned_group is not otherwise populated. Low confidence.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0283607,
+    "num_turns": 2,
+    "duration_ms": 4375,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "2c669f6f-33c6-4c68-aeaa-d15db19e385b",
+    "input_tokens": 2,
+    "output_tokens": 489,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5850
+  }
+}

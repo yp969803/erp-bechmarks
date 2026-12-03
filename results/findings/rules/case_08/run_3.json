@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier2",
+      "category": "wrong_value",
+      "explanation": "Approvers of 'apr_tier3' ['finance_approver', 'manager_approver'] do not start with those of the lower tier 'apr_tier2' ['manager_approver'].",
+      "confidence": "medium"
+    },
+    {
+      "object": "apr_tier3",
+      "category": "wrong_value",
+      "explanation": "Approvers of 'apr_tier3' ['finance_approver', 'manager_approver'] do not start with those of the lower tier 'apr_tier2' ['manager_approver'].",
+      "confidence": "medium"
+    },
+    {
+      "object": "apr_tier3",
+      "category": "wrong_value",
+      "explanation": "Approvers of 'apr_tier4' ['manager_approver', 'finance_approver', 'cfo_approver'] do not start with those of the lower tier 'apr_tier3' ['finance_approver', 'manager_approver'].",
+      "confidence": "medium"
+    },
+    {
+      "object": "apr_tier4",
+      "category": "wrong_value",
+      "explanation": "Approvers of 'apr_tier4' ['manager_approver', 'finance_approver', 'cfo_approver'] do not start with those of the lower tier 'apr_tier3' ['finance_approver', 'manager_approver'].",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false
+}

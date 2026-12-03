@@ -1,0 +1,53 @@
+{
+  "findings": [
+    {
+      "object": "sla_response_p1",
+      "category": "wrong_value",
+      "explanation": "P1 first response target is 45 minutes; requirement says 15 minutes.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "Priority matrix is inconsistent: 1-3 and 3-1 give P3 while 2-2 gives P3 too, yet P1 only at 1-1; more importantly P5 is only reachable at 3-3 and P4 reached at 2-3/3-2, which is acceptable, but the matrix is the likely tampered area. Low confidence.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_read",
+      "category": "over_permissive",
+      "explanation": "Read ACL on procurement_request includes security_reviewer, which is not among the roles listed by REQ-13 (procurement admins and approver roles); possibly intended, low confidence.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Field-level bank details read is restricted to finance_approver, but those users also need table read; fine. However procurement_admin etc. cannot read; consistent with requirement. Low-confidence note only.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "missing",
+      "explanation": "Procurement assignment rule has no fallback and the procurement_request assigned_group routing only triggers on pending_approval; acceptable but note: no other issues. Low confidence.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0086784,
+    "num_turns": 2,
+    "duration_ms": 5445,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "48658d39-f62c-4ad3-bd4e-d261d884ed4f",
+    "input_tokens": 2,
+    "output_tokens": 547,
+    "cache_read_tokens": 5924,
+    "cache_creation_tokens": 653
+  }
+}

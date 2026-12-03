@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "object": "asg_network",
+      "category": "wrong_value",
+      "explanation": "Condition value 'networking' is not a valid category choice (should be 'network'), so the rule never matches and network incidents fall to the fallback.",
+      "confidence": "high"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Field-level ACL on vendor_bank_details allows only finance_approver; this is fine, but the table-level read ACL lets other roles read the record. No field ACL exists for write on bank details, so procurement_admin can modify bank details (the write ACL is table-wide) \u2014 sensitive field is unprotected for write.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "missing",
+      "explanation": "No write protection for vendor_bank_details and no ACL for create/delete; bank details can be changed by procurement_admin without extra control.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; no response SLAs for P3-P5 (low confidence gap).",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "itil role can write all incident fields, while priority write is restricted to incident_manager by field ACL; also service_desk_agent can read but not write incidents, which looks inconsistent.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "conflict",
+      "explanation": "Priority is computed by a business rule from impact/urgency but the ACL allows incident_manager to write priority; manual changes get overwritten on each save.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0089891,
+    "num_turns": 2,
+    "duration_ms": 5086,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "461632fb-ab27-4f00-a0f3-1105712f128f",
+    "input_tokens": 2,
+    "output_tokens": 591,
+    "cache_read_tokens": 4671,
+    "cache_creation_tokens": 652
+  }
+}

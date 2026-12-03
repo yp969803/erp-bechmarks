@@ -1,0 +1,65 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_bank_read",
+      "category": "dangling_reference",
+      "explanation": "Role 'finance_approvers' does not exist (the role is 'finance_approver'), so nobody can read vendor_bank_details via this ACL.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2. There are none for P3-P5, and resolution SLAs exist for all five priorities. This looks like a gap, but it may be intended.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "wrong_value",
+      "explanation": "The notify rule runs at order 200, after the priority compute rule at order 100. That order is fine, but the rule is 'after' and has no condition on changes. It would re-notify on every update of a P1 incident.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "conflict",
+      "explanation": "The rule assigns procurement requests to procurement_team only when approval_state is pending_approval, and no fallback exists for the table. Requests in other states get no group. The procurement_request.assigned_group field is therefore unset for them.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "missing",
+      "explanation": "Write access on procurement_request is limited to procurement_admin. No approver role has write access, so approvers cannot move approval_state to approved or rejected.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "The itil role has write access to all incident fields, with no condition. Priority is protected only by the field ACL for incident_manager. A field-level ACL does not necessarily restrict itil if the table-level write ACL grants access.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_fallback",
+      "category": "unreachable",
+      "explanation": "No incident categories 'access' or 'other' have rules, so they fall to the fallback. This is acceptable and the fallback is reachable.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0257987,
+    "num_turns": 2,
+    "duration_ms": 7044,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "71ab6003-e574-484a-b3fa-1b6836ff7129",
+    "input_tokens": 2,
+    "output_tokens": 710,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4657
+  }
+}

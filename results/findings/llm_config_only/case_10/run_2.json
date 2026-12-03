@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "object": "asg_hardware",
+      "category": "dangling_reference",
+      "explanation": "Group 'hardware_tm' does not exist; should be 'hardware_team'. Hardware incidents won't be assigned correctly.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "wrong_value",
+      "explanation": "P1 on-call notification rule is inactive, so P1 incidents never notify oncall_p1.",
+      "confidence": "medium"
+    },
+    {
+      "object": "sla_response_p1",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; P3-P5 have no response SLA (likely gap).",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "missing",
+      "explanation": "Write ACL for procurement_request only allows procurement_admin in draft/pending_approval; approvers have no write access to record approval and no admin role; also no field ACL protecting bank details write.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "itil role can write all incident fields, including priority, though a field-level ACL restricts priority to incident_manager; field ACL conflicts/ is bypassed depending on evaluation, and priority is computed by business rule.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_read",
+      "category": "over_permissive",
+      "explanation": "Table-level read grants security_reviewer, manager_approver, cfo_approver access to the whole record; combined with field ACL only on bank details it's fine, but table-level read is the only restriction and bank details field ACL only lists finance_approver, excluding procurement_admin who handles requests.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.009099099999999999,
+    "num_turns": 2,
+    "duration_ms": 5324,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "806bc37e-138d-4986-871c-77e57f2bcd18",
+    "input_tokens": 2,
+    "output_tokens": 602,
+    "cache_read_tokens": 4671,
+    "cache_creation_tokens": 652
+  }
+}

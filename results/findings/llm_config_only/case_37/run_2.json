@@ -1,0 +1,35 @@
+{
+  "findings": [
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "wrong_value",
+      "explanation": "The rule that notifies the P1 on-call group for P1 incidents is inactive (active: false). P1 incidents therefore trigger no on-call notification, even though the oncall_p1 group exists and the P1 response SLA is 15 minutes.",
+      "confidence": "medium"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "missing",
+      "explanation": "service_desk_agent can read incidents but has no write access. The fallback assignment rule routes unmatched incidents to the service desk, so agents would be unable to update them. This may be intended, so confidence is low.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011735000000000002,
+    "num_turns": 2,
+    "duration_ms": 6768,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "b8202ae1-5428-4f25-9666-88d063ed36f9",
+    "input_tokens": 2,
+    "output_tokens": 866,
+    "cache_read_tokens": 4670,
+    "cache_creation_tokens": 651
+  }
+}

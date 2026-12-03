@@ -1,0 +1,65 @@
+{
+  "findings": [
+    {
+      "object": "br_sync_rejected",
+      "category": "wrong_value",
+      "explanation": "Rule fires on approval_state=rejected but sends outbound status 'approved'; should be 'rejected'.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_fallback",
+      "category": "wrong_value",
+      "explanation": "Fallback rule has order 100, fine, but incident categories 'access' and 'other' fall to service_desk only via fallback; acceptable. (Low concern.) No rule assigns the P1 incidents to oncall_p1.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; P3-P5 have no response SLAs (possible gap).",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Field-level read ACL on vendor_bank_details only allows finance_approver; procurement_admin, who writes the records, cannot read it. Possibly intentional, but low confidence. Also no write ACL protects the field.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "missing",
+      "explanation": "Write ACL only allows procurement_admin; no ACL allows approvers to update approval_state, so approvals cannot be recorded. Also no create/delete ACLs exist for either table.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "over_permissive",
+      "explanation": "Generic incident write ACL grants itil write to all fields, but service_desk_agent can read yet not write; itil can also write priority except the field ACL restricts it (field ACL may be overridden). Moderately questionable.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "wrong_value",
+      "explanation": "Notification runs 'after' at order 200 while priority is computed in a before rule; works. Low concern.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0255067,
+    "num_turns": 2,
+    "duration_ms": 5821,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "4c6a14bf-4954-4139-936b-19f07a036413",
+    "input_tokens": 2,
+    "output_tokens": 684,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 4649
+  }
+}

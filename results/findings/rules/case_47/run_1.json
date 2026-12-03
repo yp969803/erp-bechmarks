@@ -1,0 +1,17 @@
+{
+  "findings": [
+    {
+      "object": "asg_fallback",
+      "category": "missing",
+      "explanation": "No fallback assignment rule for incidents.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_fallback",
+      "category": "dangling_reference",
+      "explanation": "REQ-06 points to 'asg_fallback', which does not exist.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false
+}

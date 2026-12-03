@@ -1,0 +1,35 @@
+{
+  "findings": [
+    {
+      "object": "asg_fallback",
+      "category": "conflict",
+      "explanation": "The fallback rule has order 5 and no condition, so it runs before the category rules (orders 10, 20 and 30). The first matching rule wins, so every incident goes to the service desk. The network, hardware and software rules can never take effect. The fallback needs the highest order number so it only catches other categories.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_network",
+      "category": "unreachable",
+      "explanation": "The unconditional fallback at order 5 always matches first, so this rule and the hardware and software rules never fire.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0323827,
+    "num_turns": 2,
+    "duration_ms": 7248,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "db939716-0c51-41c8-bbe7-f149e697fa6f",
+    "input_tokens": 2,
+    "output_tokens": 868,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5908
+  }
+}

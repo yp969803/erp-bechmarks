@@ -1,0 +1,35 @@
+{
+  "findings": [
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "The matrix maps impact 1 and urgency 1 to P2, so no combination ever yields P1. The highest-impact, highest-urgency case should be P1. This breaks REQ-01 and leaves the P1 SLAs and the on-call notification with nothing to trigger them.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "unreachable",
+      "explanation": "The rule fires only when priority is P1. The computed-priority matrix never produces P1, so the notification can only fire if someone sets P1 by manual override.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.031808699999999995,
+    "num_turns": 2,
+    "duration_ms": 7445,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "25ea9e10-5b6a-4ddc-a66d-320a644815f3",
+    "input_tokens": 2,
+    "output_tokens": 809,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5912
+  }
+}

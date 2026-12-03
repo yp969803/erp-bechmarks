@@ -1,0 +1,77 @@
+{
+  "findings": [
+    {
+      "object": "asg_network",
+      "category": "wrong_value",
+      "explanation": "Condition value 'networking' is not a valid category choice (valid: 'network'), so the rule never matches; network incidents fall to fallback.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "Priority matrix never yields P1 (1-1 maps to P2), so P1 SLAs, on-call notification and P1 flow can never trigger; 1-1 should likely be P1.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "unreachable",
+      "explanation": "Condition priority eq P1 can never be met because the compute matrix never produces P1 (unless set manually).",
+      "confidence": "medium"
+    },
+    {
+      "object": "sla_response_p2",
+      "category": "missing",
+      "explanation": "Response SLAs exist only for P1 and P2; no response SLAs for P3-P5 (low confidence if intended).",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "conflict",
+      "explanation": "Field-level read on bank details restricted to finance_approver, while procurement_admin who edits requests cannot see it; also sensitive field. Possibly the table-level ACL gives broader access, but field ACL is the narrower one.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_priority_write",
+      "category": "conflict",
+      "explanation": "Priority write is limited to incident_manager, but priority is computed by business rule; also itil can write the table but not priority, consistent. However service_desk_agent has read but no write on incident, so agents cannot work tickets.",
+      "confidence": "low"
+    },
+    {
+      "object": "apr_tier1",
+      "category": "over_permissive",
+      "explanation": "Auto-approve for amounts under 1000 combined with additional rule: fine, but new vendor additional rule applies; no issue with bank details changes. Auto-approve of any request under 1000 without approval is potentially risky.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "wrong_value",
+      "explanation": "Procurement assignment is conditioned on approval_state pending_approval, so approved/draft requests never get assigned; the table has assigned_group field but rule likely should apply on submitted state.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_sync_approved",
+      "category": "missing",
+      "explanation": "No business rule or handling ensures procurement_request_id is required or that rejected/approved sync conflicts; minor. Also br_require_request_id requires procurement_request_id at submit, which is the record's own id and may be unset by users.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0121451,
+    "num_turns": 2,
+    "duration_ms": 7970,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "f9fb1e7b-2b45-49b0-82da-73fb4becbaa7",
+    "input_tokens": 2,
+    "output_tokens": 907,
+    "cache_read_tokens": 4671,
+    "cache_creation_tokens": 651
+  }
+}

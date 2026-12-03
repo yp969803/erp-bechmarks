@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_write",
+      "category": "missing",
+      "explanation": "REQ-13 says procurement admins may edit a request only while it is draft or pending approval. The ACL has condition null, so admins can edit requests in any state, including approved, rejected, fulfilled and closed.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.030796699999999996,
+    "num_turns": 2,
+    "duration_ms": 6329,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "1b11a246-6ffd-47bb-9f47-624e1a625079",
+    "input_tokens": 2,
+    "output_tokens": 721,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5879
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "asg_hardware",
+      "category": "dangling_reference",
+      "explanation": "The rule assigns to group 'hardware_tm', which doesn't exist. The defined group is 'hardware_team'. As written, hardware incidents are not routed to the Hardware Team, which breaks REQ-06.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0091785,
+    "num_turns": 2,
+    "duration_ms": 5176,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "e7be97be-5c3a-49ee-96e1-865b930a4250",
+    "input_tokens": 2,
+    "output_tokens": 597,
+    "cache_read_tokens": 5925,
+    "cache_creation_tokens": 653
+  }
+}

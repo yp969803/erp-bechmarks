@@ -1,0 +1,65 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier4",
+      "category": "conflict",
+      "explanation": "Tier 4 min_amount 40000 overlaps tier 3 (10000-50000); amounts 40000-50000 match both tiers. It should start at 50000.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_software",
+      "category": "conflict",
+      "explanation": "Has the same order (20) as asg_hardware on the same table. Ordering between them is ambiguous, although the conditions are mutually exclusive.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_priority_write",
+      "category": "conflict",
+      "explanation": "Field-level write ACL on priority allows only incident_manager, but priority is computed by a business rule. Also itil can write the table but not this field, which is fine. The main issue is that the manual override of a computed field is allowed.",
+      "confidence": "low"
+    },
+    {
+      "object": "sla_resolution_p4",
+      "category": "missing",
+      "explanation": "There are no SLAs for P5 resolution, and no response SLAs for P3 or P4. Incident priority P5 is produced by the matrix but has no SLA coverage.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_bank_read",
+      "category": "missing",
+      "explanation": "The vendor_bank_details field is readable only by finance_approver. procurement_admin, who handles the requests, has no access, while the table-level read ACL gives broad access. This is probably intended, but the field is sensitive and has no write ACL. Any role that can write the record can therefore change the bank details.",
+      "confidence": "low"
+    },
+    {
+      "object": "asg_procurement",
+      "category": "unreachable",
+      "explanation": "Assignment applies only when approval_state is pending_approval, so procurement requests in other states have no assignment and there is no fallback. Not a definite error.",
+      "confidence": "low"
+    },
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "The matrix defines 1-3 and 3-1 as P3 but 2-3 and 3-2 as P4. This is fine, but the impact/urgency matrix may be inconsistent in places. Low confidence.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.010409199999999999,
+    "num_turns": 2,
+    "duration_ms": 7027,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "f889f8f6-b07e-42c7-94bb-0511cd038036",
+    "input_tokens": 2,
+    "output_tokens": 734,
+    "cache_read_tokens": 4612,
+    "cache_creation_tokens": 651
+  }
+}

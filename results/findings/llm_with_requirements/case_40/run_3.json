@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "apr_tier4",
+      "category": "wrong_value",
+      "explanation": "min_amount is 40000, but the requirement says the CFO tier starts at $50,000. It overlaps apr_tier3, which covers 10000 to 50000. Requests from 40,000 to 50,000 match both tiers, so they would wrongly need CFO approval and also hit conflicting tier rules. It should be 50000.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0106204,
+    "num_turns": 2,
+    "duration_ms": 6936,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "798c9e34-7817-4ab6-93ca-426ab53fa594",
+    "input_tokens": 2,
+    "output_tokens": 742,
+    "cache_read_tokens": 5924,
+    "cache_creation_tokens": 651
+  }
+}

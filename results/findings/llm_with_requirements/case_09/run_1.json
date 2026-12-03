@@ -1,0 +1,53 @@
+{
+  "findings": [
+    {
+      "object": "asg_network",
+      "category": "wrong_value",
+      "explanation": "Condition value 'networking' is not a valid category choice (should be 'network'), so network incidents never match and fall to fallback.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_resolution_p1",
+      "category": "missing",
+      "explanation": "The P5 resolution SLA (sla_resolution_p5, 7 days = 10080 minutes) required by REQ-03 does not exist.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_software",
+      "category": "conflict",
+      "explanation": "Same order (20) as asg_hardware; ordering ambiguous between rules (harmless as conditions are exclusive but should be distinct).",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_read",
+      "category": "over_permissive",
+      "explanation": "Requirement says only ITIL staff may read incidents; the read ACL is acceptable for service desk agents, but ACL grants itil-less roles. Low concern.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_proc_write",
+      "category": "over_permissive",
+      "explanation": "Write ACL is correct in roles, but the read ACL lets security_reviewer etc.; low-confidence note only.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0279567,
+    "num_turns": 2,
+    "duration_ms": 4072,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "1de21dfb-2dbe-4a55-9822-9546879bcb43",
+    "input_tokens": 2,
+    "output_tokens": 447,
+    "cache_read_tokens": 667,
+    "cache_creation_tokens": 5854
+  }
+}

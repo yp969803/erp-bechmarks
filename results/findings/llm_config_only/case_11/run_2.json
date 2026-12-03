@@ -1,0 +1,35 @@
+{
+  "findings": [
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "The priority matrix maps impact 1 / urgency 1 to P2, so no input combination ever produces P1. The highest-impact, highest-urgency case should be P1.",
+      "confidence": "high"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "unreachable",
+      "explanation": "The rule fires only when priority is P1. The compute-priority matrix never yields P1, so the on-call notification and the P1 SLAs (sla_resolution_p1, sla_response_p1) can never take effect.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011031,
+    "num_turns": 2,
+    "duration_ms": 6680,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "1b33db1b-a343-4b47-97be-3fe53b4ee88b",
+    "input_tokens": 2,
+    "output_tokens": 794,
+    "cache_read_tokens": 4670,
+    "cache_creation_tokens": 655
+  }
+}

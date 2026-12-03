@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "conflict",
+      "explanation": "This rule has order 100, the same as br_compute_priority. Both run 'before' on incident. The notify condition depends on priority, which br_compute_priority sets. With equal order the execution sequence is not guaranteed. The notification could evaluate priority before it is computed and miss new P1 incidents. It should run after the compute rule, for example at order 200.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0101624,
+    "num_turns": 2,
+    "duration_ms": 6592,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "dbfd70dd-7c3f-46fa-8392-99e9770ac577",
+    "input_tokens": 2,
+    "output_tokens": 697,
+    "cache_read_tokens": 5924,
+    "cache_creation_tokens": 649
+  }
+}

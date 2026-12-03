@@ -1,0 +1,35 @@
+{
+  "findings": [
+    {
+      "object": "acl_proc_write",
+      "category": "over_permissive",
+      "explanation": "Write is allowed while approval_state is pending_approval. A procurement_admin can change the amount or vendor after the approval tier has been chosen. This also lets them avoid the approval chain. Write access probably should be limited to draft.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "missing",
+      "explanation": "service_desk_agent can read incidents but has no write ACL. The service desk is the fallback assignment group, so its agents would be unable to work incidents.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012903000000000001,
+    "num_turns": 2,
+    "duration_ms": 9110,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "b6ca3752-e5c4-47d0-858b-41d89d9893ff",
+    "input_tokens": 2,
+    "output_tokens": 982,
+    "cache_read_tokens": 4670,
+    "cache_creation_tokens": 653
+  }
+}

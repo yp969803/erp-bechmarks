@@ -1,0 +1,41 @@
+{
+  "findings": [
+    {
+      "object": "apr_new_vendor",
+      "category": "missing",
+      "explanation": "Additional approval rule for new vendors has no approvers and auto_approve is false. It adds a required approval nobody can give, or it has no effect. It probably needs an approver such as security_reviewer, finance_approver or procurement_admin.",
+      "confidence": "medium"
+    },
+    {
+      "object": "asg_network",
+      "category": "missing",
+      "explanation": "Incident assignment rules cover only network, hardware and software. Categories 'access' and 'other' match no rule, and there is no fallback rule, for example to service_desk. Those incidents stay unassigned.",
+      "confidence": "low"
+    },
+    {
+      "object": "acl_incident_write",
+      "category": "missing",
+      "explanation": "service_desk_agent can read incidents but cannot write them. Service desk agents normally need to update incidents. This may be an omission.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.013936400000000002,
+    "num_turns": 2,
+    "duration_ms": 10025,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "47a14e71-97c1-4c94-841a-c495bad91f35",
+    "input_tokens": 2,
+    "output_tokens": 1087,
+    "cache_read_tokens": 4544,
+    "cache_creation_tokens": 652
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "findings": [
+    {
+      "object": "sla_resolution_p5",
+      "category": "missing",
+      "explanation": "No resolution SLA for P5 incidents.",
+      "confidence": "high"
+    },
+    {
+      "object": "sla_resolution_p5",
+      "category": "dangling_reference",
+      "explanation": "REQ-03 points to 'sla_resolution_p5', which does not exist.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false
+}

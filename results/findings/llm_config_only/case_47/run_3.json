@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "asg_software",
+      "category": "missing",
+      "explanation": "Incident assignment rules cover only network, hardware and software. Incidents in the access or other categories match no rule, and no fallback rule (for example to service_desk) exists. They would stay unassigned. The service_desk group is defined but never used.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.010867,
+    "num_turns": 2,
+    "duration_ms": 7139,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "8311f2da-17eb-4fc7-8f62-d2c21869c59b",
+    "input_tokens": 2,
+    "output_tokens": 779,
+    "cache_read_tokens": 4610,
+    "cache_creation_tokens": 653
+  }
+}

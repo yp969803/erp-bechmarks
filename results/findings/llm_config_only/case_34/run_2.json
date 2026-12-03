@@ -1,0 +1,47 @@
+{
+  "findings": [
+    {
+      "object": "asg_fallback",
+      "category": "wrong_value",
+      "explanation": "The fallback rule has no condition and order 5, the lowest order. Because the first matching rule wins, it matches every incident before the category rules run. A fallback should have the highest order number so it runs last.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_network",
+      "category": "unreachable",
+      "explanation": "asg_fallback (order 5, unconditional) always matches first, so this rule (order 10) can never take effect.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_hardware",
+      "category": "unreachable",
+      "explanation": "asg_fallback (order 5, unconditional) always matches first, so this rule (order 20) can never take effect.",
+      "confidence": "high"
+    },
+    {
+      "object": "asg_software",
+      "category": "unreachable",
+      "explanation": "asg_fallback (order 5, unconditional) always matches first, so this rule (order 30) can never take effect.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012941000000000001,
+    "num_turns": 2,
+    "duration_ms": 7896,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "3f5d28e2-4177-4aaa-b775-5e91cffe70b7",
+    "input_tokens": 2,
+    "output_tokens": 987,
+    "cache_read_tokens": 4670,
+    "cache_creation_tokens": 650
+  }
+}

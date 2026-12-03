@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "object": "sla_resolution_p5",
+      "category": "missing",
+      "explanation": "REQ-03 lists sla_resolution_p5 (P5 resolution target of 7 days, which is 10080 minutes). No such SLA exists in the configuration. P5 incidents, which the priority matrix can produce, have no resolution target.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0101846,
+    "num_turns": 2,
+    "duration_ms": 5677,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "0c4a9c4d-c00a-49ac-af1c-9f0c90a0d5e5",
+    "input_tokens": 2,
+    "output_tokens": 697,
+    "cache_read_tokens": 5866,
+    "cache_creation_tokens": 656
+  }
+}

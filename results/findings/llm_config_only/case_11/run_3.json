@@ -1,0 +1,35 @@
+{
+  "findings": [
+    {
+      "object": "br_compute_priority",
+      "category": "wrong_value",
+      "explanation": "The priority matrix never yields P1. Impact 1 with urgency 1 maps to P2, so the highest-severity combination is downgraded. As a result no incident can ever reach P1. This leaves the P1 SLAs and the P1 on-call notification with nothing to trigger them. 1-1 should most likely map to P1.",
+      "confidence": "medium"
+    },
+    {
+      "object": "br_notify_oncall_p1",
+      "category": "unreachable",
+      "explanation": "The rule fires only when priority is P1. The compute-priority matrix never produces P1, so the on-call notification can never run, unless priority is set manually.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011457,
+    "num_turns": 2,
+    "duration_ms": 7353,
+    "stop_reason": "tool_use",
+    "terminal_reason": "completed",
+    "session_id": "0489fc8f-6d8f-48e9-b71d-561826ba3cc7",
+    "input_tokens": 2,
+    "output_tokens": 837,
+    "cache_read_tokens": 4670,
+    "cache_creation_tokens": 654
+  }
+}
